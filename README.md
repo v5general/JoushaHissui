@@ -4,7 +4,9 @@ CK3 1.21.2 (Florin) 本地个人音乐 Mod。中文及日文名为「盛者必�
 
 ## 2.0：加载画面、军记与一门兴亡
 
-仍使用同一个 `heike_music.mod`。已有 43 首 OST 的安装不必重跑音乐脚本。只想用文学提示和决议也不需要音频或截图。不要把加载截图或音频随工程打包。Mod 自身不改主菜单、GUI、主题配色、Steam 成就或游戏安装文件。
+仍使用同一个 `heike_music.mod`。已有 43 首 OST 的安装不必重跑音乐脚本。只想用文学提示和决议也不需要音频或截图。不要把加载截图或音频随工程打包。Mod 自身不改主菜单、全局主题配色、Steam 成就或游戏安装文件。
+
+封面使用项目根目录的方形 `thumbnail.png`（1024 × 1024），和截图一样只在本地保留。Paradox Launcher 2026.15 的本地播放集可能仍显示默认磁盘图标；`picture` 声明不保证刷新列表缩略图。封面与游戏载入画面相互独立。
 
 ### 本地截图
 
@@ -14,15 +16,17 @@ CK3 1.21.2 (Florin) 本地个人音乐 Mod。中文及日文名为「盛者必�
 uv run build_screens.py
 ```
 
-支持 PNG、JPEG、WebP、BMP、TIFF。按 EXIF 方向读取，等比缩放到 3840×2160 的 16:9 画布内，必要时补黑边，不修改原图。转换为原版样本使用的 DXT1 DDS。游戏自己的 `centercrop` 可能在非 16:9 屏幕裁边。多图同权，由游戏选取，不保证连续两次不同。脚本按最终纹理去重，每次用当前目录的有效集合更新；移走不想使用的图后重跑。完全没有有效图片时退出 2，不清空旧成果，不创建空覆盖。
+支持 PNG、JPEG、WebP、BMP、TIFF。按 EXIF 方向读取，等比缩放到 3840×2160 的 16:9 画布内，必要时补黑边，不修改原图。转换为原版样本使用的 DXT1 DDS。非 16:9 屏幕可能裁边。
 
-成功后只对 `gfx/interface/illustrations/loading_screens` 启用 `replace_path`，同时更新项目和已安装的同路径启动器描述。若还未安装，先按下文安装，或把 `descriptor.mod` 复制到 CK3 用户 `mod` 目录并命名 `heike_music.mod`，末尾补一行 `path="C:/Mods/JoushaHissui"`（实际路径用正斜杠）。要恢复其他 Mod 和原版的图池，运行 `uv run build_screens.py --remove`；保留本地原图。独占开启时遮蔽较早加载的同目录图片；东方王朝另加图池，Shogunate 也替换此目录，本 Mod 需排在其后，避免其他后加载的图池混入。进度条不变。
+默认以素材目录根下的 `平家一门.png` 作为启动首图。可用 `uv run build_screens.py --first "月下一门.png"` 更换，路径相对于当前素材目录；每次重建时都要传入自选文件名。默认首图不存在且未指定时，启动和剧本继续共用随机池。选定首图后，它及其重复图不会进入剧本或读档图池；至少应另外保留一张有效图，其余图片同权，不保证连续两次不同。脚本按最终纹理去重；随机池为空时退出 2，保留上次结果。
+
+成功后只对 `gfx/interface/illustrations/loading_screens` 启用 `replace_path`，同时更新项目和已安装的同路径启动器描述。若还未安装，先按下文安装，或把 `descriptor.mod` 复制到 CK3 用户 `mod` 目录并命名 `heike_music.mod`，末尾补一行 `path="C:/Mods/JoushaHissui"`（实际路径用正斜杠）。要恢复原版和其他 Mod 的首图及图池，运行 `uv run build_screens.py --remove`；保留本地原图。东方王朝另加图池，Shogunate 也替换此目录，本 Mod 需排在其后，避免其他后加载的图池混入。启用固定首图时，不要同时使用其他覆盖 `gui/preload/frontend_loadingscreen.gui` 的 Mod。进度条不变。
 
 ### 文学加载提示
 
 引文档案为 `sources/hogen.json`、`sources/heiji.json` 和 `sources/heike.json`。底本：[丸岡桂、松下大三郎共編《國文大觀》第八卷，板倉屋書房，明治三十七年](https://dl.ndl.go.jp/pid/991360)，[馆藏与公版标记](https://www.dl.ndl.go.jp/api/iiif/991360/manifest.json)。记录唯一 ID、书名、底本、卷章、影印页、日语摘句、简中及英语自译、核验标记。影印链接的末尾数字是数字馆藏图号，不是纸本页码。日文保留古典语法，适当整理标点及字形，不用动画台词。中文、英文引文后所列章节是底本定位信息。挑战事件是另写的叙事，不是古籍引文。
 
-核对底本后才可标记 `verified: true`。运行 `uv run --no-project python build_tips.py` 重新生成简中、日语、英语 `localization/<语言>/replace/` 里的提示。脚本拒绝未核验或重复条目；脚本检查格式，不能代替人工目验影印页。三部书分别 15、15、30 条，均衡复用到本机 1.21.2 的 151 个 `LOADING_TIP_0` 至 `LOADING_TIP_150` 键。原生 `[GetLoadTip]` 在读取存档时显示，启动初始化页没有提示框；未新增 UI。不要同时使用其他替换同一批提示的 Mod。
+核对底本后才可标记 `verified: true`。运行 `uv run --no-project python build_tips.py` 重新生成简中、日语、英语 `localization/<语言>/replace/` 里的提示。脚本拒绝未核验或重复条目；脚本检查格式，不能代替人工目验影印页。三部书分别 15、15、30 条，均衡复用到本机 1.21.2 的 151 个 `LOADING_TIP_0` 至 `LOADING_TIP_150` 键。生成新世界或读取存档时，右下角显示暖白正文，书名和卷章用较小的浅褐字另起一行；画面向角落自然渐暗，没有边框。启动初始化页不显示语录。不要同时使用其他替换同一批提示或 `gui/frontend_loadingscreen_savegame.gui` 的 Mod。
 
 ### 开启盛者必衰
 

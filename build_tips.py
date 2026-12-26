@@ -50,7 +50,7 @@ def main():
         lines = [f'l_{language}:']
         for slot in range(SLOTS):
             item = rows[slot * 17 % len(rows)]
-            text = item[lang] + '\n' + citation(item, lang)
+            text = item[lang] + '\n#size:18;color:{0.87,0.81,0.74} ' + citation(item, lang) + '#!'
             lines.append(f' LOADING_TIP_{slot}: {json.dumps(text, ensure_ascii=False)} # {item["id"]}')
         path = ROOT / f'localization/{language}/replace/heike_tips_l_{language}.yml'
         path.parent.mkdir(parents=True, exist_ok=True)

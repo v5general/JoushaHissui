@@ -7,4 +7,5 @@ tags={
 	"Events"
 }
 name="盛者必衰"
+picture="thumbnail.png"
 supported_version="1.21.*"

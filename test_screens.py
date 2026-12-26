@@ -9,6 +9,7 @@ import stat
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -120,6 +121,50 @@ class ScreenTest(unittest.TestCase):
         (revised / 'scene.png').unlink()
         self.assertEqual(screens.build(self.root, self.installed), 2)
         self.assertEqual(list(self.pool.glob('*.dds')), [texture])
+
+    @patch.object(screens, 'SIZE', (64, 36))
+    def test_startup_is_excluded_even_when_duplicated(self):
+        first = self.source / screens.DEFAULT_FIRST
+        copy = self.source / '00-copy.png'
+        other = self.source / 'other.png'
+        Image.new('RGB', (16, 9), 'red').save(first)
+        copy.write_bytes(first.read_bytes())
+        Image.new('RGB', (16, 9), 'blue').save(other)
+
+        startup = self.root / screens.STARTUP_TEXTURE
+        startup_gui = self.root / screens.STARTUP_GUI
+        self.assertEqual(screens.build(self.root, self.installed), 0)
+        self.assertTrue(startup_gui.is_file())
+        self.assert_colors(startup, (255, 0, 0), (0, 0, 255))
+
+        self.assertEqual(screens.build(self.root, self.installed, first='other.png'), 0)
+        self.assert_colors(startup, (0, 0, 255), (255, 0, 0))
+        before = {p: p.read_bytes() for p in (startup, startup_gui, *self.pool.iterdir())}
+        with self.assertRaisesRegex(ValueError, 'Startup image not found'):
+            screens.build(self.root, self.installed, first='missing.png')
+        other.write_bytes(b'not a png')
+        self.assertEqual(screens.build(self.root, self.installed), 2)
+        self.assertEqual({p: p.read_bytes() for p in before}, before)
+
+        first.unlink()
+        self.assertEqual(screens.build(self.root, self.installed), 0)
+        self.assertFalse(startup.exists())
+        self.assertFalse(startup_gui.exists())
+        self.assertEqual(screens.build(self.root, self.installed, first='00-copy.png'), 2)
+
+        Image.new('RGB', (16, 9), 'blue').save(other)
+        self.assertEqual(screens.build(self.root, self.installed, first='other.png'), 0)
+        self.assertEqual(screens.build(self.root, self.installed, remove=True), 0)
+        self.assertFalse(startup.exists())
+        self.assertFalse(startup_gui.exists())
+        self.assertFalse(self.pool.exists())
+
+    def assert_colors(self, startup, first, random):
+        texture, = self.pool.glob('*.dds')
+        with Image.open(startup) as image:
+            self.assertEqual(image.getpixel((32, 18))[:3], first)
+        with Image.open(texture) as image:
+            self.assertEqual(image.getpixel((32, 18))[:3], random)
 
     def test_refresh_without_launcher(self):
         self.installed.unlink()

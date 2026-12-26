@@ -1,7 +1,10 @@
 /.work/
 /assets/loading/
 /assets/revise/
+/thumbnail.png
 /gfx/interface/illustrations/loading_screens/
+/gfx/interface/illustrations/heike_startup.dds
+/gui/preload/frontend_loadingscreen.gui
 __pycache__/
 .venv/
 /music/heike2021/
