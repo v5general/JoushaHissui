@@ -1,0 +1,152 @@
+﻿l_english:
+ LOADING_TIP_0: "I will neither stand beside my father nor go with my brother.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_01
+ LOADING_TIP_1: "If this monk remains in power for long, he will bring the state to ruin and throw the realm into turmoil.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_03
+ LOADING_TIP_2: "Anyone outside this house is unworthy of the name of man.\n— The Tale of the Heike · 巻第一「禿童の事」" # heike_05
+ LOADING_TIP_3: "The capital had become a place without a master.\n— The Tale of the Heike · 巻第八「山門御幸の事」" # heike_22
+ LOADING_TIP_4: "How much less do I know of the arts of war! I leave the matter entirely to you.\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_09
+ LOADING_TIP_5: "What good fortune! I, Yoshihira, am heir to the main line of the Minamoto, and you to that of the Taira.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_11
+ LOADING_TIP_6: "He could not even make out its shape, so it was hard to tell where to aim.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_13
+ LOADING_TIP_7: "She was like a fish on dry land, like a bird parted from its nest.\n— The Tale of the Heike · 灌頂巻「女院御しゆつけの事」" # heike_30
+ LOADING_TIP_8: "Whenever it concerns me, Nobuyori, he will even call fire water.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_02
+ LOADING_TIP_9: "Even the valiant perish in the end, no different from dust before the wind.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_04
+ LOADING_TIP_10: "On the twenty-fifth day of the seventh month of Juei 2, the last of the Taira left the capital.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_21
+ LOADING_TIP_11: "I, Yoshitomo, will march against them and settle the contest at once.\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_08
+ LOADING_TIP_12: "The seventeen warriors set their sights on the enemy commander.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_10
+ LOADING_TIP_13: "It is to put down those who defy imperial commands.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_12
+ LOADING_TIP_14: "Night after night the moon shines in, but the one who would gaze at it until dawn is gone.\n— The Tale of the Heike · 灌頂巻「女院御しゆつけの事」" # heike_29
+ LOADING_TIP_15: "He conducts all affairs of state, great and small, just as he pleases.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_01
+ LOADING_TIP_16: "It does not last. It is but a dream on a spring night.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_03
+ LOADING_TIP_17: "They thought how far they had come, yet still their tears knew no end.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_20
+ LOADING_TIP_18: "Yoshitomo has mastered the secrets of war. He must surely be planning to attack tonight.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_07
+ LOADING_TIP_19: "All were Minamoto troops, and they raised more than twenty white banners.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_09
+ LOADING_TIP_20: "With no means to rise, I pass my days beneath the trees, gathering nuts.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_11
+ LOADING_TIP_21: "Beneath the waves there is a capital, too.\n— The Tale of the Heike · 巻第十一「先帝の御入水の事」" # heike_28
+ LOADING_TIP_22: "Were you to slay your father in a private quarrel, then indeed the sin would be yours.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_15
+ LOADING_TIP_23: "The colour of the twin sal trees’ blossoms reveals the law that the mighty must decline.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_02
+ LOADING_TIP_24: "Yesterday over a hundred thousand horsemen rode abreast at the eastern pass. Today just over seven thousand cast off on the western sea.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_19
+ LOADING_TIP_25: "The conduct of battle should be left to warriors. What can come of plans made by those who know nothing of it?\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_06
+ LOADING_TIP_26: "What doubt can there be that we shall vanquish the enemy?\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_08
+ LOADING_TIP_27: "It is written that a tree that bears fruit twice must suffer at the root.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_10
+ LOADING_TIP_28: "Tell me, nun, where are you taking me?\n— The Tale of the Heike · 巻第十一「先帝の御入水の事」" # heike_27
+ LOADING_TIP_29: "If I disobey the imperial command for fear of sin, I shall at once be guilty of defying the throne.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_14
+ LOADING_TIP_30: "In the sound of the bells of Gion Shōja echoes the impermanence of all things.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_01
+ LOADING_TIP_31: "Even to share a tree’s shade bespeaks a bond in a former life. Deeper still the ties of those who drink from one stream.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_18
+ LOADING_TIP_32: "Night raids are for your private quarrels, when ten or twenty horsemen fight among themselves.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_05
+ LOADING_TIP_33: "The era is Heiji, the capital Heian, and we are the Heishi. All three names accord in the sign for peace.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_07
+ LOADING_TIP_34: "Take my head, I beg you.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_09
+ LOADING_TIP_35: "Though I am a woman, I will not fall into enemy hands. I shall go with my sovereign.\n— The Tale of the Heike · 巻第十一「先帝の御入水の事」" # heike_26
+ LOADING_TIP_36: "If I obey this order and slay my father, the magistrate, I shall commit one of the five grave sins.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_13
+ LOADING_TIP_37: "Without loosing a single arrow, the Taira fled back to the capital.\n— The Tale of Heiji · 巻第三「頼朝挙義兵并平家対治の事」" # heiji_15
+ LOADING_TIP_38: "Morning and evening, there seemed to be nothing to do but prepare for war.\n— The Tale of the Heike · 巻第六「経の島の事」" # heike_17
+ LOADING_TIP_39: "What doubt can there be that we shall settle the contest before daybreak?\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_04
+ LOADING_TIP_40: "It was by strategy that Fan Li overthrew the state of Wu and Zhang Liang brought Xiang Yu to ruin.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_06
+ LOADING_TIP_41: "To escape the sin of failing my father, I must stand a disloyal rebel before my sovereign.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_08
+ LOADING_TIP_42: "Had I not been born to a house of warriors, why should I now have to witness such misery?\n— The Tale of the Heike · 巻第九「あつもりさいごの事」" # heike_25
+ LOADING_TIP_43: "How should an uncle differ from a father? Carry out the execution at once.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_12
+ LOADING_TIP_44: "Once Yoritomo entered Musashi, not a blade of grass nor a tree in the eight provinces failed to bend before him.\n— The Tale of Heiji · 巻第三「頼朝挙義兵并平家対治の事」" # heiji_14
+ LOADING_TIP_45: "His body turned to a fleeting wisp of smoke and rose into the sky over the capital…\n— The Tale of the Heike · 巻第六（入道の遺言と死）" # heike_16
+ LOADING_TIP_46: "Tametomo alone held this vital gate, for all the realm acknowledged his valor.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_03
+ LOADING_TIP_47: "Though they say battles are decided by strategy rather than numbers, the few cannot stand against the many.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_05
+ LOADING_TIP_48: "From my first court rank to my present offices of minister and general, I owe all to my sovereign’s grace.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_07
+ LOADING_TIP_49: "Alas, there is no calling so bitter as that of a man who bears bow and arrow.\n— The Tale of the Heike · 巻第九「あつもりさいごの事」" # heike_24
+ LOADING_TIP_50: "Does not one who scorns the authority of the court defy the will of Heaven?\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_11
+ LOADING_TIP_51: "He gave the order: “Shoot his horse and strike him down where he falls!”\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_13
+ LOADING_TIP_52: "Send a force at once, strike off Yoritomo’s head, and hang it before my tomb.\n— The Tale of the Heike · 巻第六（入道の遺言と死）" # heike_15
+ LOADING_TIP_53: "Let them come a thousand strong or ten thousand. I shall clear one whole front with my arrows.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_02
+ LOADING_TIP_54: "However strong the battle line, how could I fail to break it?\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_04
+ LOADING_TIP_55: "Not only did he reach the height of glory himself, but his whole house prospered with him.\n— The Tale of the Heike · 巻第一「わが身のいぐわの事」" # heike_06
+ LOADING_TIP_56: "You have a worthy foe in me. Even if I give no name, take my head and ask who I am.\n— The Tale of the Heike · 巻第九「あつもりさいごの事」" # heike_23
+ LOADING_TIP_57: "He who acts first masters others. He who delays is mastered by them.\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_10
+ LOADING_TIP_58: "My own son though he is, how splendidly Yoshihira charged!\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_12
+ LOADING_TIP_59: "People of the day marvelled that Lord Yorimasa excelled not only in the arts of war but also in poetry.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_14
+ LOADING_TIP_60: "I will neither stand beside my father nor go with my brother.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_01
+ LOADING_TIP_61: "If this monk remains in power for long, he will bring the state to ruin and throw the realm into turmoil.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_03
+ LOADING_TIP_62: "Anyone outside this house is unworthy of the name of man.\n— The Tale of the Heike · 巻第一「禿童の事」" # heike_05
+ LOADING_TIP_63: "The capital had become a place without a master.\n— The Tale of the Heike · 巻第八「山門御幸の事」" # heike_22
+ LOADING_TIP_64: "How much less do I know of the arts of war! I leave the matter entirely to you.\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_09
+ LOADING_TIP_65: "What good fortune! I, Yoshihira, am heir to the main line of the Minamoto, and you to that of the Taira.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_11
+ LOADING_TIP_66: "He could not even make out its shape, so it was hard to tell where to aim.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_13
+ LOADING_TIP_67: "She was like a fish on dry land, like a bird parted from its nest.\n— The Tale of the Heike · 灌頂巻「女院御しゆつけの事」" # heike_30
+ LOADING_TIP_68: "Whenever it concerns me, Nobuyori, he will even call fire water.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_02
+ LOADING_TIP_69: "Even the valiant perish in the end, no different from dust before the wind.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_04
+ LOADING_TIP_70: "On the twenty-fifth day of the seventh month of Juei 2, the last of the Taira left the capital.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_21
+ LOADING_TIP_71: "I, Yoshitomo, will march against them and settle the contest at once.\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_08
+ LOADING_TIP_72: "The seventeen warriors set their sights on the enemy commander.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_10
+ LOADING_TIP_73: "It is to put down those who defy imperial commands.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_12
+ LOADING_TIP_74: "Night after night the moon shines in, but the one who would gaze at it until dawn is gone.\n— The Tale of the Heike · 灌頂巻「女院御しゆつけの事」" # heike_29
+ LOADING_TIP_75: "He conducts all affairs of state, great and small, just as he pleases.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_01
+ LOADING_TIP_76: "It does not last. It is but a dream on a spring night.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_03
+ LOADING_TIP_77: "They thought how far they had come, yet still their tears knew no end.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_20
+ LOADING_TIP_78: "Yoshitomo has mastered the secrets of war. He must surely be planning to attack tonight.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_07
+ LOADING_TIP_79: "All were Minamoto troops, and they raised more than twenty white banners.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_09
+ LOADING_TIP_80: "With no means to rise, I pass my days beneath the trees, gathering nuts.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_11
+ LOADING_TIP_81: "Beneath the waves there is a capital, too.\n— The Tale of the Heike · 巻第十一「先帝の御入水の事」" # heike_28
+ LOADING_TIP_82: "Were you to slay your father in a private quarrel, then indeed the sin would be yours.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_15
+ LOADING_TIP_83: "The colour of the twin sal trees’ blossoms reveals the law that the mighty must decline.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_02
+ LOADING_TIP_84: "Yesterday over a hundred thousand horsemen rode abreast at the eastern pass. Today just over seven thousand cast off on the western sea.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_19
+ LOADING_TIP_85: "The conduct of battle should be left to warriors. What can come of plans made by those who know nothing of it?\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_06
+ LOADING_TIP_86: "What doubt can there be that we shall vanquish the enemy?\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_08
+ LOADING_TIP_87: "It is written that a tree that bears fruit twice must suffer at the root.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_10
+ LOADING_TIP_88: "Tell me, nun, where are you taking me?\n— The Tale of the Heike · 巻第十一「先帝の御入水の事」" # heike_27
+ LOADING_TIP_89: "If I disobey the imperial command for fear of sin, I shall at once be guilty of defying the throne.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_14
+ LOADING_TIP_90: "In the sound of the bells of Gion Shōja echoes the impermanence of all things.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_01
+ LOADING_TIP_91: "Even to share a tree’s shade bespeaks a bond in a former life. Deeper still the ties of those who drink from one stream.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_18
+ LOADING_TIP_92: "Night raids are for your private quarrels, when ten or twenty horsemen fight among themselves.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_05
+ LOADING_TIP_93: "The era is Heiji, the capital Heian, and we are the Heishi. All three names accord in the sign for peace.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_07
+ LOADING_TIP_94: "Take my head, I beg you.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_09
+ LOADING_TIP_95: "Though I am a woman, I will not fall into enemy hands. I shall go with my sovereign.\n— The Tale of the Heike · 巻第十一「先帝の御入水の事」" # heike_26
+ LOADING_TIP_96: "If I obey this order and slay my father, the magistrate, I shall commit one of the five grave sins.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_13
+ LOADING_TIP_97: "Without loosing a single arrow, the Taira fled back to the capital.\n— The Tale of Heiji · 巻第三「頼朝挙義兵并平家対治の事」" # heiji_15
+ LOADING_TIP_98: "Morning and evening, there seemed to be nothing to do but prepare for war.\n— The Tale of the Heike · 巻第六「経の島の事」" # heike_17
+ LOADING_TIP_99: "What doubt can there be that we shall settle the contest before daybreak?\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_04
+ LOADING_TIP_100: "It was by strategy that Fan Li overthrew the state of Wu and Zhang Liang brought Xiang Yu to ruin.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_06
+ LOADING_TIP_101: "To escape the sin of failing my father, I must stand a disloyal rebel before my sovereign.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_08
+ LOADING_TIP_102: "Had I not been born to a house of warriors, why should I now have to witness such misery?\n— The Tale of the Heike · 巻第九「あつもりさいごの事」" # heike_25
+ LOADING_TIP_103: "How should an uncle differ from a father? Carry out the execution at once.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_12
+ LOADING_TIP_104: "Once Yoritomo entered Musashi, not a blade of grass nor a tree in the eight provinces failed to bend before him.\n— The Tale of Heiji · 巻第三「頼朝挙義兵并平家対治の事」" # heiji_14
+ LOADING_TIP_105: "His body turned to a fleeting wisp of smoke and rose into the sky over the capital…\n— The Tale of the Heike · 巻第六（入道の遺言と死）" # heike_16
+ LOADING_TIP_106: "Tametomo alone held this vital gate, for all the realm acknowledged his valor.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_03
+ LOADING_TIP_107: "Though they say battles are decided by strategy rather than numbers, the few cannot stand against the many.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_05
+ LOADING_TIP_108: "From my first court rank to my present offices of minister and general, I owe all to my sovereign’s grace.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_07
+ LOADING_TIP_109: "Alas, there is no calling so bitter as that of a man who bears bow and arrow.\n— The Tale of the Heike · 巻第九「あつもりさいごの事」" # heike_24
+ LOADING_TIP_110: "Does not one who scorns the authority of the court defy the will of Heaven?\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_11
+ LOADING_TIP_111: "He gave the order: “Shoot his horse and strike him down where he falls!”\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_13
+ LOADING_TIP_112: "Send a force at once, strike off Yoritomo’s head, and hang it before my tomb.\n— The Tale of the Heike · 巻第六（入道の遺言と死）" # heike_15
+ LOADING_TIP_113: "Let them come a thousand strong or ten thousand. I shall clear one whole front with my arrows.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_02
+ LOADING_TIP_114: "However strong the battle line, how could I fail to break it?\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_04
+ LOADING_TIP_115: "Not only did he reach the height of glory himself, but his whole house prospered with him.\n— The Tale of the Heike · 巻第一「わが身のいぐわの事」" # heike_06
+ LOADING_TIP_116: "You have a worthy foe in me. Even if I give no name, take my head and ask who I am.\n— The Tale of the Heike · 巻第九「あつもりさいごの事」" # heike_23
+ LOADING_TIP_117: "He who acts first masters others. He who delays is mastered by them.\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_10
+ LOADING_TIP_118: "My own son though he is, how splendidly Yoshihira charged!\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_12
+ LOADING_TIP_119: "People of the day marvelled that Lord Yorimasa excelled not only in the arts of war but also in poetry.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_14
+ LOADING_TIP_120: "I will neither stand beside my father nor go with my brother.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_01
+ LOADING_TIP_121: "If this monk remains in power for long, he will bring the state to ruin and throw the realm into turmoil.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_03
+ LOADING_TIP_122: "Anyone outside this house is unworthy of the name of man.\n— The Tale of the Heike · 巻第一「禿童の事」" # heike_05
+ LOADING_TIP_123: "The capital had become a place without a master.\n— The Tale of the Heike · 巻第八「山門御幸の事」" # heike_22
+ LOADING_TIP_124: "How much less do I know of the arts of war! I leave the matter entirely to you.\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_09
+ LOADING_TIP_125: "What good fortune! I, Yoshihira, am heir to the main line of the Minamoto, and you to that of the Taira.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_11
+ LOADING_TIP_126: "He could not even make out its shape, so it was hard to tell where to aim.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_13
+ LOADING_TIP_127: "She was like a fish on dry land, like a bird parted from its nest.\n— The Tale of the Heike · 灌頂巻「女院御しゆつけの事」" # heike_30
+ LOADING_TIP_128: "Whenever it concerns me, Nobuyori, he will even call fire water.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_02
+ LOADING_TIP_129: "Even the valiant perish in the end, no different from dust before the wind.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_04
+ LOADING_TIP_130: "On the twenty-fifth day of the seventh month of Juei 2, the last of the Taira left the capital.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_21
+ LOADING_TIP_131: "I, Yoshitomo, will march against them and settle the contest at once.\n— The Tale of Hōgen · 巻第一「主上東三條殿へ行幸の事 附官軍勢ぞろへの事」" # hogen_08
+ LOADING_TIP_132: "The seventeen warriors set their sights on the enemy commander.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_10
+ LOADING_TIP_133: "It is to put down those who defy imperial commands.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_12
+ LOADING_TIP_134: "Night after night the moon shines in, but the one who would gaze at it until dawn is gone.\n— The Tale of the Heike · 灌頂巻「女院御しゆつけの事」" # heike_29
+ LOADING_TIP_135: "He conducts all affairs of state, great and small, just as he pleases.\n— The Tale of Heiji · 巻第一「信頼謀反の事」" # heiji_01
+ LOADING_TIP_136: "It does not last. It is but a dream on a spring night.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_03
+ LOADING_TIP_137: "They thought how far they had come, yet still their tears knew no end.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_20
+ LOADING_TIP_138: "Yoshitomo has mastered the secrets of war. He must surely be planning to attack tonight.\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_07
+ LOADING_TIP_139: "All were Minamoto troops, and they raised more than twenty white banners.\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_09
+ LOADING_TIP_140: "With no means to rise, I pass my days beneath the trees, gathering nuts.\n— The Tale of the Heike · 巻第四「鵺の事」" # heike_11
+ LOADING_TIP_141: "Beneath the waves there is a capital, too.\n— The Tale of the Heike · 巻第十一「先帝の御入水の事」" # heike_28
+ LOADING_TIP_142: "Were you to slay your father in a private quarrel, then indeed the sin would be yours.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_15
+ LOADING_TIP_143: "The colour of the twin sal trees’ blossoms reveals the law that the mighty must decline.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_02
+ LOADING_TIP_144: "Yesterday over a hundred thousand horsemen rode abreast at the eastern pass. Today just over seven thousand cast off on the western sea.\n— The Tale of the Heike · 巻第七「福原たちの事」" # heike_19
+ LOADING_TIP_145: "The conduct of battle should be left to warriors. What can come of plans made by those who know nothing of it?\n— The Tale of Hōgen · 巻第一「新院御所門々かためいくさ評定の事」" # hogen_06
+ LOADING_TIP_146: "What doubt can there be that we shall vanquish the enemy?\n— The Tale of Heiji · 巻第二「待賢門軍附信頼没落の事」" # heiji_08
+ LOADING_TIP_147: "It is written that a tree that bears fruit twice must suffer at the root.\n— The Tale of the Heike · 巻第二「烽火の事」" # heike_10
+ LOADING_TIP_148: "Tell me, nun, where are you taking me?\n— The Tale of the Heike · 巻第十一「先帝の御入水の事」" # heike_27
+ LOADING_TIP_149: "If I disobey the imperial command for fear of sin, I shall at once be guilty of defying the throne.\n— The Tale of Hōgen · 巻第二「ためよしさいごの事」" # hogen_14
+ LOADING_TIP_150: "In the sound of the bells of Gion Shōja echoes the impermanence of all things.\n— The Tale of the Heike · 巻第一「祇園しやうじやの事」" # heike_01

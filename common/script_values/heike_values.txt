@@ -1,0 +1,21 @@
+﻿# Counties in non-overlapping sub-realms. Shares are percentages of one coherent snapshot.
+heike_royal_counties = 20
+heike_ducal_counties = 15
+heike_ducal_rulers = 3
+heike_crisis_share = 75
+heike_military_share = 60
+heike_major_share = 60
+heike_fall_share = 20
+heike_scattered_share = 50
+heike_remnant_share = 50
+heike_strong_share = 80
+heike_exile_checks = 2
+heike_decline_checks = 3
+heike_recovery_checks = 5
+heike_stability_checks = 30
+
+heike_percent_remaining = { value = var:heike_land multiply = 100 divide = var:heike_peak_land }
+heike_percent_lost = { value = 100 subtract = var:heike_remaining min = 0 }
+heike_percent_core = { value = var:heike_largest multiply = 100 divide = var:heike_land }
+heike_percent_army = { value = var:heike_army multiply = 100 divide = var:heike_peak_army }
+heike_last_calendar_year = { value = current_year subtract = 1 }

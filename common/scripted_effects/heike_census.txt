@@ -1,0 +1,96 @@
+﻿# Dynasty scope. Count each county once, at its highest landed dynastic liege.
+# Save the largest outer domain's ruler as the political centre, not the current player.
+heike_census = {
+	save_scope_as = heike_line
+	set_variable = { name = heike_land value = 0 }
+	set_variable = { name = heike_rulers value = 0 }
+	set_variable = { name = heike_branches value = 0 }
+	set_variable = { name = heike_rank value = 0 }
+	set_variable = { name = heike_largest value = 0 }
+	set_variable = { name = heike_army value = 0 }
+	set_variable = { name = heike_concentration value = 0 }
+	set_variable = { name = heike_fame value = dynasty_prestige_level }
+	every_dynasty_member = {
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			sub_realm_size > 0
+			exists = capital_county
+			primary_title = { is_landless_type_title = no tier >= tier_county }
+		}
+		save_scope_as = heike_member
+		scope:heike_line = {
+			change_variable = { name = heike_rulers add = 1 }
+			if = {
+				limit = { var:heike_rank < scope:heike_member.primary_title.tier }
+				set_variable = { name = heike_rank value = scope:heike_member.primary_title.tier }
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					any_liege_or_above = {
+						dynasty ?= scope:heike_line
+						is_landed = yes
+						primary_title = { is_landless_type_title = no tier >= tier_county }
+					}
+				}
+			}
+			scope:heike_line = {
+				change_variable = { name = heike_land add = scope:heike_member.sub_realm_size }
+				change_variable = { name = heike_branches add = 1 }
+				if = {
+					limit = { var:heike_largest < scope:heike_member.sub_realm_size }
+					set_variable = { name = heike_largest value = scope:heike_member.sub_realm_size }
+					set_variable = { name = heike_army value = scope:heike_member.current_military_strength }
+					scope:heike_member = { save_scope_as = heike_core }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:heike_land > 0 }
+		set_variable = { name = heike_concentration value = heike_percent_core }
+	}
+}
+
+heike_peak = {
+	set_variable = { name = heike_peak_year value = current_year }
+	set_variable = { name = heike_peak_land value = var:heike_land }
+	set_variable = { name = heike_peak_largest value = var:heike_largest }
+	set_variable = { name = heike_peak_army value = var:heike_army }
+	set_variable = { name = heike_peak_rank value = var:heike_rank }
+	set_variable = { name = heike_peak_rulers value = var:heike_rulers }
+	set_variable = { name = heike_peak_fame value = var:heike_fame }
+	set_variable = { name = heike_seat value = scope:heike_core.capital_county }
+	set_variable = { name = heike_title value = scope:heike_core.primary_title }
+	set_variable = { name = heike_peak_lord value = scope:heike_core }
+	set_variable = { name = heike_home value = 1 }
+	set_variable = { name = heike_crown value = 1 }
+	set_variable = { name = heike_remaining value = 100 }
+	set_variable = { name = heike_loss value = 0 }
+}
+
+# A change of capital, occupation or appointment of a non-dynastic vassal is not expulsion.
+heike_compare = {
+	set_variable = { name = heike_remaining value = heike_percent_remaining }
+	set_variable = { name = heike_loss value = heike_percent_lost }
+	set_variable = { name = heike_home value = 0 }
+	set_variable = { name = heike_crown value = 0 }
+	if = {
+		limit = {
+			exists = var:heike_seat.holder
+			var:heike_seat.holder = {
+				OR = {
+					dynasty ?= scope:heike_line
+					any_liege_or_above = { dynasty ?= scope:heike_line }
+				}
+			}
+		}
+		set_variable = { name = heike_home value = 1 }
+	}
+	if = {
+		limit = { exists = var:heike_title.holder var:heike_title.holder.dynasty ?= scope:heike_line }
+		set_variable = { name = heike_crown value = 1 }
+	}
+}

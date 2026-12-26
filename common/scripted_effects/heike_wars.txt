@@ -1,0 +1,6 @@
+﻿heike_record_defeat = {
+	if = {
+		limit = { var:heike_chapter >= 1 }
+		set_variable = { name = heike_defeat value = 1 }
+	}
+}

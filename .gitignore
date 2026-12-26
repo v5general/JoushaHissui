@@ -1,4 +1,6 @@
 /.work/
+/assets/loading/
+/gfx/interface/illustrations/loading_screens/
 __pycache__/
 .venv/
 /music/heike2021/

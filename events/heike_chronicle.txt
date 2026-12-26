@@ -1,0 +1,173 @@
+﻿namespace = heike
+
+heike.0001 = {
+	type = character_event
+	title = heike.0001.t
+	desc = heike.0001.desc
+	theme = dynasty
+	left_portrait = root
+	option = { name = heike.0001.a }
+}
+heike.0010 = {
+	type = character_event
+	title = heike.0010.t
+	desc = heike.0010.desc
+	theme = realm
+	left_portrait = root
+	option = { name = heike.continue }
+}
+heike.0020 = {
+	type = character_event
+	title = heike.0020.t
+	desc = heike.0020.desc
+	theme = dynasty
+	left_portrait = root
+	option = { name = heike.continue }
+}
+heike.0030 = {
+	type = character_event
+	title = heike.0030.t
+	desc = heike.0030.desc
+	theme = realm
+	left_portrait = root
+	option = { name = heike.continue }
+}
+
+# Review has two native pages, so that the longest translation still fits.
+heike.0100 = {
+	type = character_event
+	title = heike_review_decision
+	theme = dynasty
+	trigger = { is_ai = no dynasty = { has_variable = heike_active } }
+	desc = {
+		desc = heike.intro
+		first_valid = {
+			triggered_desc = { trigger = { dynasty = { var:heike_chapter = 3 } } desc = heike.0030.t }
+			triggered_desc = { trigger = { dynasty = { var:heike_chapter = 2 } } desc = heike.0020.t }
+			triggered_desc = { trigger = { dynasty = { var:heike_chapter = 1 } } desc = heike.0010.t }
+			desc = heike.rising
+		}
+		desc = heike.figures
+		triggered_desc = { trigger = { dynasty = { var:heike_chapter >= 1 } } desc = heike.peak }
+		desc = heike.now
+		triggered_desc = { trigger = { dynasty = { var:heike_chapter >= 1 } } desc = heike.decline }
+		triggered_desc = { trigger = { is_landless_adventurer = yes } desc = heike.adventurer }
+	}
+	option = { name = heike.close is_cancel_option = yes }
+	option = { name = heike.next trigger_event = heike.0101 }
+	option = { name = heike.stop trigger_event = heike.0102 }
+}
+
+heike.0101 = {
+	type = character_event
+	title = heike.next
+	theme = dynasty
+	trigger = { is_ai = no dynasty = { has_variable = heike_active } }
+	desc = {
+		desc = heike.crises
+		triggered_desc = { trigger = { dynasty = { var:heike_chapter < 2 } } desc = heike.quiet }
+		triggered_desc = { trigger = { dynasty = { var:heike_death = 1 } } desc = heike.death }
+		triggered_desc = { trigger = { dynasty = { var:heike_dispute = 1 } } desc = heike.dispute }
+		triggered_desc = { trigger = { dynasty = { var:heike_revolt = 1 } } desc = heike.revolt }
+		triggered_desc = { trigger = { dynasty = { var:heike_defeat = 1 } } desc = heike.defeat }
+		triggered_desc = { trigger = { dynasty = { var:heike_dispossessed = 1 } } desc = heike.title_loss }
+		triggered_desc = { trigger = { dynasty = { var:heike_defection = 1 } } desc = heike.army_loss }
+		triggered_desc = { trigger = { dynasty = { var:heike_losses = 1 } } desc = heike.land_loss }
+		triggered_desc = { trigger = { dynasty = { var:heike_flight = 1 } } desc = heike.flight }
+		first_valid = {
+			triggered_desc = { trigger = { dynasty = { var:heike_chapter = 3 var:heike_home = 1 } } desc = heike.returned }
+			triggered_desc = { trigger = { dynasty = { var:heike_chapter = 3 } } desc = heike.exiled }
+			desc = heike.no_exile
+		}
+		desc = heike.streaks
+		first_valid = {
+			triggered_desc = { trigger = { dynasty = { heike_can_fall = yes } } desc = heike.0201.t }
+			triggered_desc = { trigger = { dynasty = { heike_can_scatter = yes } } desc = heike.0202.t }
+			triggered_desc = { trigger = { dynasty = { heike_can_fade = yes } } desc = heike.0203.t }
+			triggered_desc = { trigger = { dynasty = { heike_can_recover = yes } } desc = heike.0204.t }
+			triggered_desc = { trigger = { dynasty = { heike_can_endure = yes } } desc = heike.0205.t }
+			desc = heike.pending
+		}
+	}
+	option = { name = heike.close is_cancel_option = yes }
+	option = {
+		name = heike.finish
+		ai_chance = { base = 0 }
+		trigger = {
+			dynasty = {
+				has_variable = heike_active
+				OR = {
+					heike_can_fall = yes
+					heike_can_scatter = yes
+					heike_can_fade = yes
+					heike_can_recover = yes
+					heike_can_endure = yes
+				}
+			}
+		}
+		hidden_effect = {
+			heike_observe = yes
+			if = { limit = { dynasty = { heike_can_fall = yes } } heike_finish = { RESULT = 1 EVENT = heike.0201 } }
+			else_if = { limit = { dynasty = { heike_can_scatter = yes } } heike_finish = { RESULT = 2 EVENT = heike.0202 } }
+			else_if = { limit = { dynasty = { heike_can_fade = yes } } heike_finish = { RESULT = 3 EVENT = heike.0203 } }
+			else_if = { limit = { dynasty = { heike_can_recover = yes } } heike_finish = { RESULT = 4 EVENT = heike.0204 } }
+			else_if = { limit = { dynasty = { heike_can_endure = yes } } heike_finish = { RESULT = 5 EVENT = heike.0205 } }
+			else = { trigger_event = heike.0100 }
+		}
+	}
+}
+
+heike.0102 = {
+	type = character_event
+	title = heike.stop
+	desc = heike.stop_desc
+	theme = dynasty
+	trigger = { is_ai = no dynasty = { has_variable = heike_active } }
+	option = { name = heike.close is_cancel_option = yes }
+	option = {
+		name = heike.stop_confirm
+		ai_chance = { base = 0 }
+		hidden_effect = { dynasty = { remove_variable = heike_active } }
+	}
+}
+
+heike.0201 = {
+	type = character_event
+	title = heike.0201.t
+	desc = heike.0201.desc
+	theme = dynasty
+	left_portrait = root
+	option = { name = heike.end }
+}
+heike.0202 = {
+	type = character_event
+	title = heike.0202.t
+	desc = heike.0202.desc
+	theme = family
+	left_portrait = root
+	option = { name = heike.end }
+}
+heike.0203 = {
+	type = character_event
+	title = heike.0203.t
+	desc = heike.0203.desc
+	theme = realm
+	left_portrait = root
+	option = { name = heike.end }
+}
+heike.0204 = {
+	type = character_event
+	title = heike.0204.t
+	desc = heike.0204.desc
+	theme = dynasty
+	left_portrait = root
+	option = { name = heike.end }
+}
+heike.0205 = {
+	type = character_event
+	title = heike.0205.t
+	desc = heike.0205.desc
+	theme = realm
+	left_portrait = root
+	option = { name = heike.end }
+}

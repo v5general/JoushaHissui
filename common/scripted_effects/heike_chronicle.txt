@@ -1,0 +1,196 @@
+﻿# Character scope: decisions and the yearly player pulse share one dynasty record.
+heike_begin = {
+	dynasty = {
+		set_variable = heike_active
+		set_variable = { name = heike_chapter value = 0 }
+		# Before the first peak even an eager tooltip evaluation must have safe numeric operands.
+		set_variable = { name = heike_home value = 0 }
+		set_variable = { name = heike_crown value = 0 }
+		set_variable = { name = heike_remaining value = 0 }
+		set_variable = { name = heike_peak_rank value = 0 }
+		set_variable = { name = heike_started value = current_date }
+		set_variable = { name = heike_year value = current_year }
+		set_variable = { name = heike_month value = current_month }
+		set_variable = { name = heike_day value = current_day }
+		set_variable = { name = heike_last_year value = current_year }
+		set_variable = { name = heike_ending value = 0 }
+		if = { limit = { has_variable = heike_end_date } remove_variable = heike_end_date }
+		if = { limit = { has_variable = heike_extinct_date } remove_variable = heike_extinct_date }
+		if = { limit = { has_variable = heike_peak_lord } remove_variable = heike_peak_lord }
+		if = { limit = { has_variable = heike_title } remove_variable = heike_title }
+		if = { limit = { has_variable = heike_seat } remove_variable = heike_seat }
+		set_variable = { name = heike_major value = 0 }
+		set_variable = { name = heike_death value = 0 }
+		set_variable = { name = heike_dispute value = 0 }
+		set_variable = { name = heike_revolt value = 0 }
+		set_variable = { name = heike_defeat value = 0 }
+		set_variable = { name = heike_dispossessed value = 0 }
+		set_variable = { name = heike_defection value = 0 }
+		set_variable = { name = heike_losses value = 0 }
+		set_variable = { name = heike_flight value = 0 }
+		heike_reset_streaks = yes
+		heike_census = yes
+		set_variable = { name = heike_start_land value = var:heike_land }
+		set_variable = { name = heike_start_rank value = var:heike_rank }
+		set_variable = { name = heike_start_army value = var:heike_army }
+		set_variable = { name = heike_start_rulers value = var:heike_rulers }
+		set_variable = { name = heike_start_fame value = var:heike_fame }
+	}
+	trigger_event = heike.0001
+	heike_check_apex = yes
+}
+
+heike_check_apex = {
+	if = {
+		limit = { dynasty = { var:heike_chapter = 0 heike_at_apex = yes } }
+		dynasty = {
+			heike_peak = yes
+			set_variable = { name = heike_chapter value = 1 }
+			set_variable = { name = heike_first_apex value = current_year }
+		}
+		trigger_event = heike.0010
+	}
+}
+
+heike_observe = {
+	dynasty = { heike_census = yes }
+	if = {
+		limit = { dynasty = { var:heike_chapter = 0 } }
+		heike_check_apex = yes
+	}
+	else = {
+		dynasty = {
+			heike_compare = yes
+			if = {
+				limit = { exists = var:heike_title.holder var:heike_title.holder = { is_in_civil_war = yes dynasty ?= scope:heike_line } }
+				set_variable = { name = heike_revolt value = 1 }
+			}
+			if = {
+				limit = { var:heike_crown = 0 }
+				set_variable = { name = heike_dispossessed value = 1 }
+				set_variable = { name = heike_major value = 1 }
+			}
+			if = {
+				limit = { var:heike_remaining <= heike_crisis_share }
+				set_variable = { name = heike_losses value = 1 }
+			}
+			if = {
+				limit = { var:heike_remaining <= heike_major_share }
+				set_variable = { name = heike_major value = 1 }
+			}
+			if = {
+				limit = { var:heike_peak_army > 0 }
+				if = {
+					limit = { heike_percent_army <= heike_military_share }
+					set_variable = { name = heike_defection value = 1 }
+				}
+			}
+			if = {
+				limit = { var:heike_home = 0 }
+				set_variable = { name = heike_flight value = 1 }
+			}
+			if = {
+				limit = { var:heike_home = 1 }
+				set_variable = { name = heike_away value = 0 }
+			}
+			# A review may break a streak, never advance one.
+			if = { limit = { NOT = { heike_in_decline = yes } } set_variable = { name = heike_fall_years value = 0 } }
+			if = { limit = { NOT = { heike_in_fragments = yes } } set_variable = { name = heike_split_years value = 0 } }
+			if = { limit = { NOT = { heike_in_twilight = yes } } set_variable = { name = heike_fade_years value = 0 } }
+			if = { limit = { NOT = { heike_in_recovery = yes } } set_variable = { name = heike_recovery_years value = 0 } }
+			if = { limit = { NOT = { heike_in_stability = yes } } set_variable = { name = heike_stable_years value = 0 } }
+		}
+		if = {
+			limit = {
+				dynasty = {
+					var:heike_chapter = 1
+					OR = {
+						var:heike_death = 1
+						var:heike_dispute = 1
+						var:heike_revolt = 1
+						var:heike_defeat = 1
+						var:heike_dispossessed = 1
+						var:heike_defection = 1
+						var:heike_losses = 1
+						var:heike_flight = 1
+					}
+				}
+			}
+			dynasty = { set_variable = { name = heike_chapter value = 2 } }
+			trigger_event = heike.0020
+		}
+		else_if = {
+			limit = {
+				dynasty = {
+					var:heike_chapter = 1
+					heike_at_apex = yes
+					var:heike_rank >= var:heike_peak_rank
+					var:heike_land >= var:heike_peak_land
+					OR = { var:heike_land > var:heike_peak_land var:heike_rank > var:heike_peak_rank }
+				}
+			}
+			dynasty = { heike_peak = yes }
+		}
+	}
+}
+
+# Dynasty scope. At most one observation per calendar year, even in co-op.
+heike_reset_streaks = {
+	set_variable = { name = heike_away value = 0 }
+	set_variable = { name = heike_fall_years value = 0 }
+	set_variable = { name = heike_split_years value = 0 }
+	set_variable = { name = heike_fade_years value = 0 }
+	set_variable = { name = heike_recovery_years value = 0 }
+	set_variable = { name = heike_stable_years value = 0 }
+}
+heike_count_streak = {
+	if = {
+		limit = { $CONDITION$ = yes }
+		change_variable = { name = $COUNTER$ add = 1 }
+	}
+	else = { set_variable = { name = $COUNTER$ value = 0 } }
+}
+
+heike_new_year = {
+	dynasty = {
+		if = {
+			limit = { var:heike_last_year < heike_last_calendar_year }
+			heike_reset_streaks = yes
+		}
+		set_variable = { name = heike_last_year value = current_year }
+	}
+	heike_observe = yes
+	if = {
+		limit = { dynasty = { var:heike_chapter >= 1 var:heike_first_apex < current_year } }
+		dynasty = {
+			if = {
+				limit = { var:heike_home = 0 }
+				change_variable = { name = heike_away add = 1 }
+			}
+		}
+		if = {
+			limit = { dynasty = { var:heike_chapter = 2 var:heike_away >= heike_exile_checks } }
+			dynasty = {
+				set_variable = { name = heike_chapter value = 3 }
+				set_variable = { name = heike_major value = 1 }
+			}
+			trigger_event = heike.0030
+		}
+		dynasty = {
+			heike_count_streak = { CONDITION = heike_in_decline COUNTER = heike_fall_years }
+			heike_count_streak = { CONDITION = heike_in_fragments COUNTER = heike_split_years }
+			heike_count_streak = { CONDITION = heike_in_twilight COUNTER = heike_fade_years }
+			heike_count_streak = { CONDITION = heike_in_recovery COUNTER = heike_recovery_years }
+			heike_count_streak = { CONDITION = heike_in_stability COUNTER = heike_stable_years }
+		}
+	}
+}
+
+heike_finish = {
+	dynasty = {
+		remove_variable = heike_active
+		set_variable = { name = heike_ending value = $RESULT$ }
+		set_variable = { name = heike_end_date value = current_date }
+	}
+	trigger_event = $EVENT$
+}

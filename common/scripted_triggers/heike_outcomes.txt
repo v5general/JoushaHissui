@@ -1,0 +1,55 @@
+﻿# Evaluated in dynasty scope. A high title without a territorial base does not qualify.
+heike_at_apex = {
+	OR = {
+		AND = { var:heike_rank >= tier_kingdom var:heike_land >= heike_royal_counties }
+		AND = { var:heike_rank >= tier_duchy var:heike_land >= heike_ducal_counties var:heike_rulers >= heike_ducal_rulers }
+	}
+}
+
+# Start counting the first year of loss, but require confirmed exile to finish.
+heike_in_decline = {
+	var:heike_chapter >= 2
+	var:heike_remaining <= heike_fall_share
+	var:heike_rank < tier_kingdom
+	var:heike_home = 0
+}
+heike_in_fragments = {
+	var:heike_chapter >= 2
+	var:heike_crown = 0
+	var:heike_branches >= 2
+	var:heike_concentration <= heike_scattered_share
+}
+heike_in_twilight = {
+	var:heike_chapter >= 2
+	var:heike_land > 0
+	var:heike_remaining <= heike_remnant_share
+	OR = {
+		var:heike_rank < var:heike_peak_rank
+		AND = { var:heike_home = 0 var:heike_away >= heike_exile_checks }
+	}
+	NOR = { heike_in_decline = yes heike_in_fragments = yes }
+}
+heike_is_strong = {
+	var:heike_remaining >= heike_strong_share
+	var:heike_rank >= var:heike_peak_rank
+}
+heike_in_recovery = {
+	var:heike_chapter >= 2
+	var:heike_major = 1
+	heike_is_strong = yes
+	NOT = { heike_in_fragments = yes }
+}
+heike_in_stability = {
+	var:heike_chapter >= 1
+	var:heike_major = 0
+	var:heike_home = 1
+	var:heike_crown = 1
+	heike_is_strong = yes
+}
+
+# Recheck the live condition too: a decision never cashes in an obsolete streak.
+heike_can_fall = { heike_in_decline = yes var:heike_chapter = 3 var:heike_away >= heike_exile_checks var:heike_fall_years >= heike_decline_checks }
+heike_can_scatter = { heike_in_fragments = yes var:heike_split_years >= heike_decline_checks NOT = { heike_can_fall = yes } }
+heike_can_fade = { heike_in_twilight = yes var:heike_fade_years >= heike_decline_checks }
+heike_can_recover = { heike_in_recovery = yes var:heike_recovery_years >= heike_recovery_checks }
+heike_can_endure = { heike_in_stability = yes var:heike_stable_years >= heike_stability_checks }

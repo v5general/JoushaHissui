@@ -1,0 +1,93 @@
+﻿# Only append child on-actions; never replace a vanilla effect or event list.
+yearly_global_pulse = { on_actions = { heike_yearly } }
+heike_yearly = {
+	effect = {
+		every_player = {
+			limit = { exists = dynasty dynasty = { has_variable = heike_active } }
+			if = {
+				limit = { dynasty = { var:heike_last_year < current_year } }
+				heike_new_year = yes
+			}
+		}
+	}
+}
+
+# These hooks only mark facts. The next census resolves consequences, after succession settles.
+on_death = { on_actions = { heike_death_record } }
+heike_death_record = {
+	trigger = { exists = dynasty dynasty = { has_variable = heike_active } }
+	effect = {
+		if = {
+			limit = {
+				dynasty = { var:heike_chapter >= 1 }
+				OR = { this = dynasty.var:heike_peak_lord dynasty.var:heike_title.holder ?= this }
+			}
+			dynasty = { set_variable = { name = heike_death value = 1 } }
+		}
+		# on_death can fire before root is marked dead. No political ending on extinction.
+		dynasty = {
+			if = {
+				limit = { NOT = { any_dynasty_member = { is_alive = yes this != root } } }
+				set_variable = { name = heike_extinct_date value = current_date }
+				remove_variable = heike_active
+			}
+		}
+	}
+}
+
+# A landed title can leave the dynasty and return before the next annual census.
+# Only a real new holder counts here; destruction is checked during the census.
+on_title_lost = { on_actions = { heike_title_transfer } }
+heike_title_transfer = {
+	trigger = {
+		exists = scope:new_holder
+		exists = dynasty
+		dynasty = { has_variable = heike_active }
+	}
+	effect = {
+		if = {
+			limit = {
+				dynasty = { var:heike_chapter >= 1 }
+				scope:title = dynasty.var:heike_title
+				NOT = { scope:new_holder.dynasty ?= root.dynasty }
+			}
+			dynasty = {
+				set_variable = { name = heike_dispossessed value = 1 }
+				set_variable = { name = heike_major value = 1 }
+			}
+		}
+	}
+}
+
+on_war_started = { on_actions = { heike_civil_war } }
+heike_civil_war = {
+	trigger = {
+		exists = scope:war
+		scope:war = { is_civil_war = yes }
+		exists = scope:defender.dynasty
+		scope:defender.dynasty = { has_variable = heike_active }
+	}
+	effect = {
+		scope:defender.dynasty = {
+			if = {
+				limit = { var:heike_chapter >= 1 }
+				set_variable = { name = heike_revolt value = 1 }
+				if = {
+					limit = { exists = scope:war.claimant.dynasty scope:war.claimant.dynasty = this }
+					set_variable = { name = heike_dispute value = 1 }
+				}
+			}
+		}
+	}
+}
+
+on_war_won_attacker = { on_actions = { heike_defender_defeated } }
+on_war_won_defender = { on_actions = { heike_attacker_defeated } }
+heike_defender_defeated = {
+	trigger = { exists = scope:defender.dynasty scope:defender.dynasty = { has_variable = heike_active } }
+	effect = { scope:defender.dynasty = { heike_record_defeat = yes } }
+}
+heike_attacker_defeated = {
+	trigger = { exists = scope:attacker.dynasty scope:attacker.dynasty = { has_variable = heike_active } }
+	effect = { scope:attacker.dynasty = { heike_record_defeat = yes } }
+}

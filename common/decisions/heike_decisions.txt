@@ -1,0 +1,36 @@
+﻿heike_begin_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	decision_group_type = decisions
+	ai_check_interval = 0
+	should_create_alert = { always = no }
+	is_shown = {
+		is_ai = no
+		exists = dynasty
+		NOT = { dynasty = { has_variable = heike_active } }
+	}
+	effect = {
+		custom_tooltip = heike_begin_effect
+		hidden_effect = { heike_begin = yes }
+	}
+	ai_will_do = { base = 0 }
+}
+
+heike_review_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	decision_group_type = decisions
+	ai_check_interval = 0
+	should_create_alert = { always = no }
+	is_shown = {
+		is_ai = no
+		exists = dynasty
+		dynasty = { has_variable = heike_active }
+	}
+	effect = {
+		custom_tooltip = heike_review_effect
+		hidden_effect = {
+			heike_observe = yes
+			trigger_event = heike.0100
+		}
+	}
+	ai_will_do = { base = 0 }
+}
