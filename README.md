@@ -8,7 +8,7 @@ CK3 1.21.2 (Florin) 本地个人音乐 Mod。中文及日文名为「盛者必�
 
 ### 本地截图
 
-关闭游戏和启动器，将有权使用的静态截图放进项目下的 `assets/loading/`，允许子目录。PowerShell 中运行：
+关闭游戏和启动器，将有权使用的静态截图放进项目下的 `assets/loading/`（本机为 `C:\Mods\JoushaHissui\assets\loading\`），允许子目录。在项目根目录打开 PowerShell，运行：
 
 ```powershell
 uv run build_screens.py
@@ -16,7 +16,7 @@ uv run build_screens.py
 
 支持 PNG、JPEG、WebP、BMP、TIFF。按 EXIF 方向读取，等比缩放到 3840×2160 的 16:9 画布内，必要时补黑边，不修改原图。转换为原版样本使用的 DXT1 DDS。游戏自己的 `centercrop` 可能在非 16:9 屏幕裁边。多图同权，由游戏选取，不保证连续两次不同。脚本按最终纹理去重，每次用当前目录的有效集合更新；移走不想使用的图后重跑。完全没有有效图片时退出 2，不清空旧成果，不创建空覆盖。
 
-成功后只对 `gfx/interface/illustrations/loading_screens` 启用 `replace_path`，同时更新项目和已安装的同路径启动器描述。若还未安装，先按下文安装，或把 `descriptor.mod` 复制到 CK3 用户 `mod` 目录并命名 `heike_music.mod`，末尾补一行 `path="C:/Mods/heike_music"`（实际路径用正斜杠）。要恢复其他 Mod 和原版的图池，运行 `uv run build_screens.py --remove`；保留本地原图。独占开启时遮蔽较早加载的同目录图片；东方王朝另加图池，Shogunate 也替换此目录，本 Mod 需排在其后，避免其他后加载的图池混入。进度条不变。
+成功后只对 `gfx/interface/illustrations/loading_screens` 启用 `replace_path`，同时更新项目和已安装的同路径启动器描述。若还未安装，先按下文安装，或把 `descriptor.mod` 复制到 CK3 用户 `mod` 目录并命名 `heike_music.mod`，末尾补一行 `path="C:/Mods/JoushaHissui"`（实际路径用正斜杠）。要恢复其他 Mod 和原版的图池，运行 `uv run build_screens.py --remove`；保留本地原图。独占开启时遮蔽较早加载的同目录图片；东方王朝另加图池，Shogunate 也替换此目录，本 Mod 需排在其后，避免其他后加载的图池混入。进度条不变。
 
 ### 文学加载提示
 
@@ -82,7 +82,7 @@ uv run build.py 'C:\Music\ExampleAlbum' --install
 
 ```powershell
 $ck3 = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Paradox Interactive\Crusader Kings III'
-Select-String -LiteralPath "$ck3\logs\error.log" -Pattern 'heike2021|heike_music|music_player_categories|music/in_game|\.ogg|FMOD'
+Select-String -LiteralPath "$ck3\logs\error.log" -Pattern 'heike2021|heike_music|JoushaHissui|music_player_categories|music/in_game|\.ogg|FMOD'
 ```
 
 若类别缺失，检查是否有有效音源、播放集与加载顺序。卸载只需从播放集移除并移走外部 `heike_music.mod`。离线音频管线回归测试：`uv run --no-project --with ffmpeg-binaries==1.1.0 python test_build.py`。仅在临时目录使用测试信号，不安装测试音频。
