@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pillow==12.2.0"]
 # ///
-"""Import local screenshots from assets/loading into the CK3 loading screen pool."""
+"""Build CK3 loading screens from assets/revise, or assets/loading if revise is absent."""
 
 import argparse
 import ctypes
@@ -147,17 +147,20 @@ def _current(pool):
 
 
 def build(root, installed, remove=False):
-    source = root / 'assets/loading'
     pool = root / SCREENS
     with tempfile.TemporaryDirectory(prefix='.heike-screens-', dir=root.parent) as folder:
         stage = Path(folder) / 'new'
         stage.mkdir()
         keys = set()
         if not remove:
-            source.mkdir(parents=True, exist_ok=True)
+            source = root / 'assets/revise'
+            if not source.exists():
+                source = root / 'assets/loading'
+                source.mkdir(parents=True, exist_ok=True)
+            print(f'Loading screens from {source.relative_to(root)}')
             keys = _stage(source, stage)
             if not keys:
-                print('No usable images in assets/loading. Previous settings preserved.')
+                print('No usable images. Previous settings preserved.')
                 return 2
         edits = list(_descriptor_edits(root, installed, not remove))
         previous = _current(pool)

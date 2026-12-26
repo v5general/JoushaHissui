@@ -107,6 +107,20 @@ class ScreenTest(unittest.TestCase):
         for path, expected in saved.items():
             self.assertEqual((path.stat().st_mtime_ns, path.read_bytes()), expected)
 
+    def test_revisions_exclude_originals_even_when_emptied(self):
+        revised = self.root / 'assets/revise'
+        revised.mkdir()
+        Image.new('RGB', (16, 9), 'red').save(self.source / 'scene.png')
+        Image.new('RGB', (16, 9), 'green').save(self.source / 'other.png')
+        Image.new('RGB', (16, 9), 'blue').save(revised / 'scene.png')
+        self.assertEqual(screens.build(self.root, self.installed), 0)
+        texture, = self.pool.glob('*.dds')
+        with Image.open(texture) as image:
+            self.assertEqual(image.getpixel((1920, 1080)), (0, 0, 255, 255))
+        (revised / 'scene.png').unlink()
+        self.assertEqual(screens.build(self.root, self.installed), 2)
+        self.assertEqual(list(self.pool.glob('*.dds')), [texture])
+
     def test_refresh_without_launcher(self):
         self.installed.unlink()
         photo = self.source / 'photo.png'

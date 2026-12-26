@@ -1,3 +1,4 @@
+replace_path="gfx/interface/illustrations/loading_screens"
 version="2.0.0"
 tags={
 	"Music"

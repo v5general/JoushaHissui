@@ -8,7 +8,7 @@ CK3 1.21.2 (Florin) 本地个人音乐 Mod。中文及日文名为「盛者必�
 
 ### 本地截图
 
-关闭游戏和启动器，将有权使用的静态截图放进项目下的 `assets/loading/`（本机为 `C:\Mods\JoushaHissui\assets\loading\`），允许子目录。在项目根目录打开 PowerShell，运行：
+关闭游戏和启动器。将有权使用的修订图放进 `assets/revise/`。只要该目录存在，脚本就只读取其中的图片（含子目录），不会混入 `assets/loading/` 的原图；目录为空或没有有效图片时保留上次成果。仅当 `assets/revise/` 不存在时才读取 `assets/loading/`。联系表和对照图请放在素材目录之外。在项目根目录打开 PowerShell，运行：
 
 ```powershell
 uv run build_screens.py
