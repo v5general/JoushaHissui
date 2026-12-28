@@ -165,12 +165,14 @@ uv run tools/build_screens.py --remove
 導入済みなら最初のコマンドを使います。取り込みと同時に `JoushaHissui.mod` も登録する場合は、代わりに二つ目を使います。例のパスは実際の音源フォルダーに置き換えてください。
 
 ```powershell
-uv run tools/build.py 'C:\Music\ExampleAlbum'
+uv run tools/build.py "$HOME\Music\CK3-OST"
 
-uv run tools/build.py 'C:\Music\ExampleAlbum' --install
+uv run tools/build.py "$HOME\Music\CK3-OST" --install
 ```
 
-省略時の検索先は `C:\Music\CK3-OST` です。出力の `Valid` と、`.work/report.json` の除外項目や警告を確認してください。初回に有効な曲がない場合は空のアルバムを作りません。終了コード `2` は有効な曲がない場合と引数に誤りがある場合の両方で返ります。
+アルバムのフォルダーを引数で指定するか、プロジェクト内に `.work/music-source.txt` を作り、絶対パスを引用符なしで 1 行、UTF-8 で保存します。設定は手元だけに残ります。引数が優先され、どちらもなければ検索せずに終了します。
+
+出力の `Valid` と、`.work/report.json` の除外項目や警告を確認してください。初回に有効な曲がない場合は空のアルバムを作りません。終了コード `2` は有効な曲がない場合と引数に誤りがある場合の両方で返ります。
 
 ゲーム標準の音楽プレイヤーでカテゴリーや曲を選択できます。自動選曲中はイベントが割り込むことがあります。曲の一覧は再生順を固定するものではなく、メインメニューの音楽も変わりません。
 

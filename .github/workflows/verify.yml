@@ -26,6 +26,8 @@ jobs:
         run: |
           uv run --no-project python tools/build_tips.py
           git diff --exit-code -- localization
+      - name: Check privacy hooks against a local remote
+        run: uv run --no-project python tests/test_git_privacy.py
       - name: Check release boundaries
         run: uv run --no-project python tests/test_release.py
       - name: Build and extract a clean release

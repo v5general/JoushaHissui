@@ -104,6 +104,21 @@ class ImportTest(unittest.TestCase):
                          ['the beginning', 'requiem phases', 'Gion shoja (inst)'])
         self.check_pack(rows)
 
+    def test_source_is_local_and_explicit_album_takes_priority(self):
+        config = self.pack / '.work/music-source.txt'
+        with self.assertRaisesRegex(ValueError, 'album directory'):
+            build.music_source(self.pack, None)
+        config.parent.mkdir()
+        for invalid in ('', 'relative-folder'):
+            config.write_text(invalid, 'utf-8')
+            with self.assertRaisesRegex(ValueError, 'absolute'):
+                build.music_source(self.pack, None)
+        album = self.src / '平家 OST'
+        album.mkdir()
+        config.write_text(str(album) + '\n', 'utf-8-sig')
+        self.assertEqual(build.music_source(self.pack, None), album.resolve())
+        self.assertEqual(build.music_source(self.pack, self.src), self.src.resolve())
+
     def test_source_checkout_keeps_local_cover_on_upgrade(self):
         descriptor = self.pack / 'descriptor.mod'
         template = self.pack / build.TEMPLATE

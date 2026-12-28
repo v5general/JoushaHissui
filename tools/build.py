@@ -20,7 +20,6 @@ from ffmpeg import FFMPEG_PATH, FFPROBE_PATH
 from build_descriptor import TEMPLATE, apply_edits, launcher_directory, local_edits, registration as launcher_registration
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path('C:/Music/CK3-OST')
 ALBUM = 'heike2021_soundtrack'
 # PCCG-02079: the local release restarts track numbering without DISCNUMBER.
 DISC_TWO = {
@@ -230,12 +229,28 @@ def install(root, directory):
     return path
 
 
+def music_source(root, explicit):
+    if explicit is not None:
+        return explicit.expanduser().resolve()
+    config = root / '.work/music-source.txt'
+    if not config.is_file():
+        raise ValueError('Pass an album directory or put its absolute path in .work/music-source.txt')
+    source = Path(config.read_text('utf-8-sig').strip()).expanduser()
+    if not source.is_absolute():
+        raise ValueError('Expected one absolute album directory in .work/music-source.txt')
+    return source.resolve()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', nargs='?', type=Path, default=SOURCE)
+    parser.add_argument('source', nargs='?', type=Path, help='Album directory (default: .work/music-source.txt)')
     parser.add_argument('--install', action='store_true', help='Register this folder with Paradox Launcher on Windows')
     args = parser.parse_args()
-    report = build(ROOT, args.source.resolve())
+    try:
+        source = music_source(ROOT, args.source)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    report = build(ROOT, source)
     if args.install:
         print(install(ROOT, launcher_directory()))
     rows = report['tracks']

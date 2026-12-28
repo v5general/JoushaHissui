@@ -164,12 +164,14 @@ Use a dedicated album folder outside the project. Supply independently playable 
 Use the first command after the quick start. Use the second instead to register `JoushaHissui.mod` during import. Replace the example folder with your own.
 
 ```powershell
-uv run tools/build.py 'C:\Music\ExampleAlbum'
+uv run tools/build.py "$HOME\Music\CK3-OST"
 
-uv run tools/build.py 'C:\Music\ExampleAlbum' --install
+uv run tools/build.py "$HOME\Music\CK3-OST" --install
 ```
 
-The default source is `C:\Music\CK3-OST`. Check `Valid` and review skips and warnings in `.work/report.json`. A first import with no usable tracks won't create an empty album. Exit code `2` can mean no valid tracks or invalid arguments.
+Pass your album folder explicitly, or save its absolute path as one unquoted UTF-8 line in `.work/music-source.txt` (create `.work/` if needed). This setting stays on your machine. An explicit folder takes priority. Without either, the importer stops before scanning.
+
+Check `Valid` and review skips and warnings in `.work/report.json`. A first import with no usable tracks won't create an empty album. Exit code `2` can mean no valid tracks or invalid arguments.
 
 In the native player, enable the category or individual tracks. Events can interrupt automatic playback. The list order doesn't force playback order, and the main menu music is unchanged.
 

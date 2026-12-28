@@ -164,13 +164,15 @@ uv run tools/build_screens.py --remove
 
 ```powershell
 # 已完成快速安装：将示例路径换成实际音源目录
-uv run tools/build.py 'C:\Music\ExampleAlbum'
+uv run tools/build.py "$HOME\Music\CK3-OST"
 
 # 尚未注册到启动器：导入时一并创建 JoushaHissui.mod
-uv run tools/build.py 'C:\Music\ExampleAlbum' --install
+uv run tools/build.py "$HOME\Music\CK3-OST" --install
 ```
 
-省略目录时默认扫描 `C:\Music\CK3-OST`。检查命令输出的 `Valid` 数量和 `.work/report.json` 中跳过的文件与警告。首次没有可用曲目时，播放器不会出现空专辑；状态码 `2` 也可能表示参数错误。
+可直接传入专辑目录，或在项目下新建 `.work/music-source.txt`，用 UTF-8 写入一行不带引号的绝对路径。该配置只留在本机。命令行目录优先，两者都没有时脚本会停止，不会扫描其他目录。
+
+检查命令输出的 `Valid` 数量和 `.work/report.json` 中跳过的文件与警告。首次没有可用曲目时，播放器不会出现空专辑；状态码 `2` 也可能表示参数错误。
 
 进入游戏后，在原生音乐播放器里勾选独立分类或单曲。音乐参与游戏自动选曲，允许事件打断；列表顺序不代表实际播放顺序。不会替换主菜单音乐。
 

@@ -4,6 +4,7 @@ The tags below mark private development milestones, not public releases.
 
 ## Unreleased
 
+- Keep the optional album directory local and add Git checks for private files, paths and common credential formats.
 - License original, separable Python tooling and tests under MIT and original guides and badges under CC BY 4.0. Include both license texts in the ZIP. These grants do not cover the playable mod as a whole.
 - Maintain one checkout: `tools/build_release.py --sync-local` synchronizes shared metadata and badges while keeping local settings out of the ZIP.
 - Show Japanese and English names together in the launcher. Use `JoushaHissui.mod` for new registrations and recognize paths without a trailing newline.
