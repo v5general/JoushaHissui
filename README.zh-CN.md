@@ -125,7 +125,7 @@
 **可选：右下角文学提示与固定首图。** 将下方路径换成自己 CK3 安装目录下包含 `gui/` 的 `game` 文件夹。在首次设置固定首图前或 CK3 更新后运行。脚本只读取游戏原文件，在本地生成界面。已有可用界面无需重建。不运行也能使用原版排版的文学提示与随机背景。
 
 ```powershell
-uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
+uv run --no-project python tools/build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
 ```
 
 <details>
@@ -136,13 +136,13 @@ uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common
 3. 运行以下命令。成功后，脚本会自动更新项目描述文件和指向本项目的启动器副本。
 
 ```powershell
-uv run build_screens.py
+uv run tools/build_screens.py
 ```
 
 也可以用相对于素材目录的路径指定首图。每次重建都要带上这个参数：
 
 ```powershell
-uv run build_screens.py --first "月下一门.png"
+uv run tools/build_screens.py --first "月下一门.png"
 ```
 
 图片按 EXIF 方向等比缩放到 3840 × 2160，必要时补黑边，输出 DXT1 DDS。首图和它的重复图不会进入随机图库，其余图片去重后等权抽取，可能连续出现同一张。没有可用随机图时，脚本以状态码 `2` 退出，保留上次成果。
@@ -150,7 +150,7 @@ uv run build_screens.py --first "月下一门.png"
 恢复原版或其他 Mod 的加载背景，保留本地原图：
 
 ```powershell
-uv run build_screens.py --remove
+uv run tools/build_screens.py --remove
 ```
 
 如需私人封面，将 `thumbnail.png`（1024 × 1024）放在项目根目录，只在根目录的 `descriptor.mod` 中加入 `picture="thumbnail.png"`，再[同步本机配置](#开发与验证)。
@@ -164,10 +164,10 @@ uv run build_screens.py --remove
 
 ```powershell
 # 已完成快速安装：将示例路径换成实际音源目录
-uv run build.py 'C:\Music\ExampleAlbum'
+uv run tools/build.py 'C:\Music\ExampleAlbum'
 
 # 尚未注册到启动器：导入时一并创建 JoushaHissui.mod
-uv run build.py 'C:\Music\ExampleAlbum' --install
+uv run tools/build.py 'C:\Music\ExampleAlbum' --install
 ```
 
 省略目录时默认扫描 `C:\Music\CK3-OST`。检查命令输出的 `Valid` 数量和 `.work/report.json` 中跳过的文件与警告。首次没有可用曲目时，播放器不会出现空专辑；状态码 `2` 也可能表示参数错误。
@@ -207,7 +207,7 @@ uv run build.py 'C:\Music\ExampleAlbum' --install
 **本机游玩和发行共用一个项目。** 玩法文件直接在当前目录修改。版本号、名称、标签和兼容的 CK3 版本只改 [distribution/descriptor.mod](distribution/descriptor.mod)。关闭游戏和启动器后运行：
 
 ```powershell
-uv run --no-project python build_release.py --sync-local
+uv run --no-project python tools/build_release.py --sync-local
 ```
 
 这条命令同步本机描述文件、Windows 启动器注册和版本徽章，再在 `dist/` 生成干净的 ZIP，不处理素材或存档。只想打包时去掉 `--sync-local`。分享前须核对内容和授权，不要发布工作目录或私有 Git 历史。
@@ -219,7 +219,7 @@ uv run --no-project python build_release.py --sync-local
 | 决议与叙事 | [开启和回顾](common/decisions/heike_decisions.txt) · [事件与选项](events/heike_chronicle.txt) · [简中文本](localization/simp_chinese/heike_chronicle_l_simp_chinese.yml) |
 | 宗族统计 | [年度与战争事件](common/on_action/heike_chronicle.txt) · [领地清点](common/scripted_effects/heike_census.txt) · [篇章推进](common/scripted_effects/heike_chronicle.txt) |
 | 结局平衡 | [数值阈值](common/script_values/heike_values.txt) · [结局条件](common/scripted_triggers/heike_outcomes.txt) |
-| 文学与视听 | [引文档案](sources/) · [提示生成](build_tips.py) · [加载背景](build_screens.py) · [音乐导入](build.py) |
+| 文学与视听 | [引文档案](sources/) · [提示生成](tools/build_tips.py) · [加载背景](tools/build_screens.py) · [音乐导入](tools/build.py) |
 
 <details>
 <summary>重新生成三语提示、运行离线测试</summary>
@@ -228,12 +228,12 @@ uv run --no-project python build_release.py --sync-local
 
 ```powershell
 # 更新引文后重新生成三语加载提示
-uv run --no-project python build_tips.py
+uv run --no-project python tools/build_tips.py
 
 # 分别检查结局边界、背景生成与移除、音频导入
-uv run --no-project python test_chronicle.py
-uv run test_screens.py
-uv run --no-project --with ffmpeg-binaries==1.1.0 python test_build.py
+uv run --no-project python tests/test_chronicle.py
+uv run tests/test_screens.py
+uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py
 ```
 
 结局测试读取实际触发器，不模拟游戏引擎。背景和音乐测试使用临时目录，不会将测试素材安装到游戏中。

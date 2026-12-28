@@ -125,7 +125,7 @@
 **任意：右下の軍記表示と起動画像の固定。** 下のパスを CK3 の `gui/` が入っている `game` フォルダーに置き換えます。初めて起動画像を固定する前や CK3 更新後に実行します。ゲーム本体には書き込まず、必要な画面を手元で生成します。今の画面が使えるなら再生成は不要です。実行しなくても、標準のレイアウトで軍記を読め、ランダム背景も使えます。
 
 ```powershell
-uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
+uv run --no-project python tools/build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
 ```
 
 <details>
@@ -136,13 +136,13 @@ uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common
 3. 次のコマンドを実行します。成功すると、プロジェクトの `descriptor.mod` と、この場所を指すランチャー用のファイルが更新されます。
 
 ```powershell
-uv run build_screens.py
+uv run tools/build_screens.py
 ```
 
 別の画像を指定する場合は、画像フォルダーからの相対パスを使います。再生成のたびに指定してください。
 
 ```powershell
-uv run build_screens.py --first "月下一门.png"
+uv run tools/build_screens.py --first "月下一门.png"
 ```
 
 EXIF の向きと縦横比を保って 3840 × 2160 に収め、必要なら黒帯を加え、DXT1 DDS 形式で出力します。起動用画像と重複する画像は抽選対象になりません。残りは重複を除いて同じ確率で選ぶため、同じ画像が続くこともあります。抽選用の画像が 1 枚もない場合は終了コード `2` で停止し、前回の結果を残します。
@@ -150,7 +150,7 @@ EXIF の向きと縦横比を保って 3840 × 2160 に収め、必要なら黒�
 元画像を残したまま、標準または他の Mod の背景に戻すには、次を実行します。
 
 ```powershell
-uv run build_screens.py --remove
+uv run tools/build_screens.py --remove
 ```
 
 個人用の表紙は `thumbnail.png`（1024 × 1024）をルートに置きます。ルートの `descriptor.mod` だけに `picture="thumbnail.png"` を追加し、[ローカル設定を同期](#開発と検証)します。
@@ -165,9 +165,9 @@ uv run build_screens.py --remove
 導入済みなら最初のコマンドを使います。取り込みと同時に `JoushaHissui.mod` も登録する場合は、代わりに二つ目を使います。例のパスは実際の音源フォルダーに置き換えてください。
 
 ```powershell
-uv run build.py 'C:\Music\ExampleAlbum'
+uv run tools/build.py 'C:\Music\ExampleAlbum'
 
-uv run build.py 'C:\Music\ExampleAlbum' --install
+uv run tools/build.py 'C:\Music\ExampleAlbum' --install
 ```
 
 省略時の検索先は `C:\Music\CK3-OST` です。出力の `Valid` と、`.work/report.json` の除外項目や警告を確認してください。初回に有効な曲がない場合は空のアルバムを作りません。終了コード `2` は有効な曲がない場合と引数に誤りがある場合の両方で返ります。
@@ -207,7 +207,7 @@ All Under Heaven や Shogunate は必須ではありません。どちらかと�
 **プレイと配布に同じ作業フォルダーを使います。** ゲーム内容はその場で編集します。バージョン、名前、タグ、対応する CK3 のバージョンは [distribution/descriptor.mod](distribution/descriptor.mod) だけで変更します。ゲームとランチャーを終了してから実行してください。
 
 ```powershell
-uv run --no-project python build_release.py --sync-local
+uv run --no-project python tools/build_release.py --sync-local
 ```
 
 ローカルの設定、Windows のランチャー登録、バージョンバッジを同期し、`dist/` に配布用 ZIP を作成します。素材とセーブには触れません。ZIP だけを作る場合は `--sync-local` を省きます。共有前に内容と権利を確認し、作業フォルダーや非公開の Git 履歴は公開しないでください。
@@ -219,7 +219,7 @@ uv run --no-project python build_release.py --sync-local
 | ディシジョンと物語 | [開始と振り返り](common/decisions/heike_decisions.txt) · [イベント](events/heike_chronicle.txt) · [日本語テキスト](localization/japanese/heike_chronicle_l_japanese.yml) |
 | 一門の記録 | [年次処理と戦争](common/on_action/heike_chronicle.txt) · [所領の集計](common/scripted_effects/heike_census.txt) · [章の進行](common/scripted_effects/heike_chronicle.txt) |
 | 結末の調整 | [しきい値](common/script_values/heike_values.txt) · [結末の条件](common/scripted_triggers/heike_outcomes.txt) |
-| 軍記と演出 | [出典](sources/) · [ヒント生成](build_tips.py) · [背景](build_screens.py) · [音楽](build.py) |
+| 軍記と演出 | [出典](sources/) · [ヒント生成](tools/build_tips.py) · [背景](tools/build_screens.py) · [音楽](tools/build.py) |
 
 <details>
 <summary>3 言語のヒントの再生成とオフラインテスト</summary>
@@ -228,12 +228,12 @@ uv run --no-project python build_release.py --sync-local
 
 ```powershell
 # 引文の更新後に 3 言語のヒントを再生成
-uv run --no-project python build_tips.py
+uv run --no-project python tools/build_tips.py
 
 # 結末の境界条件、背景の生成と削除、音声の取り込みを検証
-uv run --no-project python test_chronicle.py
-uv run test_screens.py
-uv run --no-project --with ffmpeg-binaries==1.1.0 python test_build.py
+uv run --no-project python tests/test_chronicle.py
+uv run tests/test_screens.py
+uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py
 ```
 
 結末のテストは実際の判定条件を読み込みますが、ゲームエンジンは再現しません。画像と音声のテストでは一時フォルダーを使い、テスト素材をインストールしません。

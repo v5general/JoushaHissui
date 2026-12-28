@@ -7,7 +7,7 @@ import tempfile
 from contextlib import ExitStack
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 START = 'gui/preload/frontend_loadingscreen.gui'
 SAVE = 'gui/frontend_loadingscreen_savegame.gui'
 TEMPLATE = 'assets/templates/heike_startup.gui'

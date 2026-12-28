@@ -2,12 +2,14 @@
 import os
 import re
 import shutil
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
 from zipfile import ZipFile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import build_release as release
 
 

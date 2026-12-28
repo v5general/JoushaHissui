@@ -19,7 +19,7 @@ Source: 国立国会図書館 National Diet Library, JAPAN. The [IIIF manifest f
 
 ## Music and artwork
 
-`build.py` uses 13 disc-two titles to sort tracks when disc tags are missing. The reference album is Kensuke Ushio's *The Heike Story* soundtrack, PCCG-02079 ([Pony Canyon catalogue](https://www.ponycanyon.co.jp/music/PCCG000002079); [VGMdb track listing](https://vgmdb.net/album/115421)). The titles are identification metadata, not a license to the compositions or recordings.
+`tools/build.py` uses 13 disc-two titles to sort tracks when disc tags are missing. The reference album is Kensuke Ushio's *The Heike Story* soundtrack, PCCG-02079 ([Pony Canyon catalogue](https://www.ponycanyon.co.jp/music/PCCG000002079); [VGMdb track listing](https://vgmdb.net/album/115421)). The titles are identification metadata, not a license to the compositions or recordings.
 
 Use only media you have permission to use. Keep audio, imported track lists, illustrations, screenshots, cover art and converted textures local. The clean ZIP contains none of these assets.
 

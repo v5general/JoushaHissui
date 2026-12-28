@@ -124,7 +124,7 @@ Both are optional. Install [uv](https://docs.astral.sh/uv/getting-started/instal
 **Optional right-aligned tips and fixed startup image.** To prepare these layouts, point the command below at your own CK3 `game` folder (the one containing `gui/`). It reads the game's files without editing them. Run it before building a fixed startup image, or after a CK3 update. Existing working layouts need no rebuild. Without it, tips use the game's layout and rotating backgrounds still work.
 
 ```powershell
-uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
+uv run --no-project python tools/build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
 ```
 
 <details>
@@ -135,13 +135,13 @@ uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common
 3. Run the command below. On success, the script updates the project descriptor and any installed copy pointing to this folder.
 
 ```powershell
-uv run build_screens.py
+uv run tools/build_screens.py
 ```
 
 To choose another startup image, give its path relative to the active image folder. Repeat the option on every rebuild:
 
 ```powershell
-uv run build_screens.py --first "月下一门.png"
+uv run tools/build_screens.py --first "月下一门.png"
 ```
 
 The script respects EXIF orientation, fits images into 3840 × 2160 with black padding where needed and writes DXT1 DDS files. The startup image and its duplicates stay out of the random pool. Other unique images have equal weight and may repeat. If the pool would be empty, the script exits with code `2` and keeps the previous build.
@@ -149,7 +149,7 @@ The script respects EXIF orientation, fits images into 3840 × 2160 with black p
 Restore the game's or another mod's backgrounds without deleting your source images:
 
 ```powershell
-uv run build_screens.py --remove
+uv run tools/build_screens.py --remove
 ```
 
 For a private launcher cover, put `thumbnail.png` (1024 × 1024) in the project root. Add `picture="thumbnail.png"` to the root `descriptor.mod` only, then [sync the installation](#development).
@@ -164,9 +164,9 @@ Use a dedicated album folder outside the project. Supply independently playable 
 Use the first command after the quick start. Use the second instead to register `JoushaHissui.mod` during import. Replace the example folder with your own.
 
 ```powershell
-uv run build.py 'C:\Music\ExampleAlbum'
+uv run tools/build.py 'C:\Music\ExampleAlbum'
 
-uv run build.py 'C:\Music\ExampleAlbum' --install
+uv run tools/build.py 'C:\Music\ExampleAlbum' --install
 ```
 
 The default source is `C:\Music\CK3-OST`. Check `Valid` and review skips and warnings in `.work/report.json`. A first import with no usable tracks won't create an empty album. Exit code `2` can mean no valid tracks or invalid arguments.
@@ -206,7 +206,7 @@ Unofficial, non-commercial mod. Not affiliated with or endorsed by Paradox Inter
 **One checkout for play and distribution.** Edit the gameplay files in place. Change the mod version, name, tags and supported CK3 version only in [distribution/descriptor.mod](distribution/descriptor.mod). Close CK3 and its launcher, then run:
 
 ```powershell
-uv run --no-project python build_release.py --sync-local
+uv run --no-project python tools/build_release.py --sync-local
 ```
 
 This updates the local descriptor, Windows launcher registration and version badges, then builds a clean ZIP in `dist/`. It leaves local media and saves alone. Omit `--sync-local` to package only. Review rights before sharing; never upload the working directory or private Git history.
@@ -218,7 +218,7 @@ Write commit subjects and bodies, annotated tag messages, and GitHub release tit
 | Decisions and narrative | [Decisions](common/decisions/heike_decisions.txt) · [Events](events/heike_chronicle.txt) · [English text](localization/english/heike_chronicle_l_english.yml) |
 | Dynasty records | [Annual and wartime hooks](common/on_action/heike_chronicle.txt) · [Census](common/scripted_effects/heike_census.txt) · [Chapters](common/scripted_effects/heike_chronicle.txt) |
 | Balance | [Thresholds](common/script_values/heike_values.txt) · [Endings](common/scripted_triggers/heike_outcomes.txt) |
-| Literature and media | [Sources](sources/) · [Tips](build_tips.py) · [Backgrounds](build_screens.py) · [Music](build.py) |
+| Literature and media | [Sources](sources/) · [Tips](tools/build_tips.py) · [Backgrounds](tools/build_screens.py) · [Music](tools/build.py) |
 
 <details>
 <summary>Rebuild the tips in all three languages and run offline tests</summary>
@@ -227,12 +227,12 @@ Scan numbers refer to digital images, not printed pages. Set `verified: true` on
 
 ```powershell
 # Regenerate all three languages after editing the sources
-uv run --no-project python build_tips.py
+uv run --no-project python tools/build_tips.py
 
 # Test ending thresholds, background installation and removal, and audio import
-uv run --no-project python test_chronicle.py
-uv run test_screens.py
-uv run --no-project --with ffmpeg-binaries==1.1.0 python test_build.py
+uv run --no-project python tests/test_chronicle.py
+uv run tests/test_screens.py
+uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py
 ```
 
 The ending tests read the actual triggers without simulating the game engine. The image and audio tests use temporary folders and don't install test assets.

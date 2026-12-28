@@ -16,7 +16,7 @@ from PIL import Image, ImageOps
 
 from build_descriptor import TEMPLATE, apply_edits, launcher_directory, registration, targets_root
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SCREENS = 'gfx/interface/illustrations/loading_screens'
 SETTINGS = 'heike_loadscreens.txt'
 DEFAULT_FIRST = '平家一门.png'
@@ -207,7 +207,7 @@ def build(root, installed, remove=False, *, first=None):
         if featured is not None:
             template = root / STARTUP_TEMPLATE
             if not template.is_file():
-                raise ValueError('Fixed startup requires build_gui.py --game <CK3 game directory> first')
+                raise ValueError('Fixed startup requires tools/build_gui.py --game <CK3 game directory> first')
             gui_data = template.read_bytes()
             if not gui_data.startswith(GENERATED):
                 raise ValueError(f'Invalid local startup template: {template}')

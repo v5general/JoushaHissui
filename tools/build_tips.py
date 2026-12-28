@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 BOOKS = {'hogen': ('保元物語', 15), 'heiji': ('平治物語', 15), 'heike': ('平家物語', 30)}
 LANGUAGES = {'japanese': 'ja', 'simp_chinese': 'zh', 'english': 'en'}
 SLOTS = 151

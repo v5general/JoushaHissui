@@ -4,7 +4,7 @@ The tags below mark private development milestones, not public releases.
 
 ## Unreleased
 
-- Maintain one checkout: `build_release.py --sync-local` synchronizes shared metadata and badges while keeping local settings out of the ZIP.
+- Maintain one checkout: `tools/build_release.py --sync-local` synchronizes shared metadata and badges while keeping local settings out of the ZIP.
 - Show Japanese and English names together in the launcher. Use `JoushaHissui.mod` for new registrations and recognize paths without a trailing newline.
 - Prefer revised artwork and allow a fixed startup image separate from the rotating loading screens. Generate optional GUI layouts locally from CK3 instead of distributing game-derived files.
 - Add English, Simplified Chinese and Japanese player guides and a clean ZIP builder. The packaged descriptor leaves the game's backgrounds in place by default.

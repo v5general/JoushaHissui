@@ -24,24 +24,24 @@ jobs:
       - name: Check the generated loading tips
         if: runner.os == 'Linux'
         run: |
-          uv run --no-project python build_tips.py
+          uv run --no-project python tools/build_tips.py
           git diff --exit-code -- localization
       - name: Check release boundaries
-        run: uv run --no-project python test_release.py
+        run: uv run --no-project python tests/test_release.py
       - name: Build and extract a clean release
         shell: bash
         run: |
-          uv run --no-project python build_release.py
+          uv run --no-project python tools/build_release.py
           uv run --no-project python -m zipfile -e dist/JoushaHissui-*.zip dist
       - name: Check packaged gameplay
         working-directory: dist/JoushaHissui
-        run: uv run --no-project python test_chronicle.py
+        run: uv run --no-project python tests/test_chronicle.py
       - name: Check packaged GUI generator
         working-directory: dist/JoushaHissui
-        run: uv run --no-project python test_gui.py
+        run: uv run --no-project python tests/test_gui.py
       - name: Check packaged screenshot importer
         working-directory: dist/JoushaHissui
-        run: uv run test_screens.py
+        run: uv run tests/test_screens.py
       - name: Check packaged audio importer
         working-directory: dist/JoushaHissui
-        run: uv run --no-project --with ffmpeg-binaries==1.1.0 python test_build.py
+        run: uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py

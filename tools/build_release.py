@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZipInfo
 
 from build_descriptor import TEMPLATE, apply_edits, launcher_directory, local_edits, public_fields, registration
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 MOD = 'JoushaHissui'
 
 # Never glob a working installation, even under common/ or localization/.
@@ -31,8 +31,10 @@ FILES = (
     'LICENSE.md', 'THIRD_PARTY_NOTICES.md', 'CONTRIBUTING.md', 'CHANGELOG.md',
     'docs/badges/ck3.svg', 'docs/badges/endings.svg',
     'docs/badges/passages.svg', 'docs/badges/version.svg',
-    'build.py', 'build_descriptor.py', 'build_gui.py', 'build_release.py', 'build_screens.py', 'build_tips.py',
-    'test_build.py', 'test_chronicle.py', 'test_gui.py', 'test_release.py', 'test_screens.py',
+    'tools/build.py', 'tools/build_descriptor.py', 'tools/build_gui.py',
+    'tools/build_release.py', 'tools/build_screens.py', 'tools/build_tips.py',
+    'tests/test_build.py', 'tests/test_chronicle.py', 'tests/test_gui.py',
+    'tests/test_release.py', 'tests/test_screens.py',
 )
 
 

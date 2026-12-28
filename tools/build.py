@@ -19,7 +19,7 @@ from ffmpeg import FFMPEG_PATH, FFPROBE_PATH
 
 from build_descriptor import TEMPLATE, apply_edits, launcher_directory, local_edits, registration as launcher_registration
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path('C:/Music/CK3-OST')
 ALBUM = 'heike2021_soundtrack'
 # PCCG-02079: the local release restarts track numbering without DISCNUMBER.

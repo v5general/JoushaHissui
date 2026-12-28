@@ -8,7 +8,7 @@ Neither proposal is in force. Adoption requires an explicit decision by the rele
 
 | Material | Proposed scope |
 | --- | --- |
-| Python tools and tests (`build*.py`, `test*.py`) | [MIT](https://opensource.org/license/mit) for original, separable tooling code only. Excludes third-party data, game content, dependencies and generated output. |
+| Python tools and tests (`tools/build*.py`, `tests/test*.py`) | [MIT](https://opensource.org/license/mit) for original, separable tooling code only. Excludes third-party data, game content, dependencies and generated output. |
 | Documentation and graphics (`README*.md`, contributor guide, changelog, `docs/badges/*.svg`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for original prose and graphics only. Excludes quoted material, trademarks and third-party artwork. |
 
 ## Outside both proposals
