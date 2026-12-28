@@ -41,11 +41,11 @@ Three generations after your grandfather won the crown, another family wears it.
    path="C:/Mods/JoushaHissui"
    ```
 
-5. Under **All installed mods**, add **Josha Hissui** to your active playset and enable it. The launcher displays the same Japanese title in every language. To find it, copy the [name from `descriptor.mod`](descriptor.mod#L9) without the quotation marks and paste it into the search box. In game, choose **Decisions → Begin Josha Hissui → Invite the biwa player**.
+5. Under **All installed mods**, search for **Josha Hissui**. The launcher shows a bilingual title in every language. Add the mod to your active playset and enable it. In game, choose **Decisions → Begin Josha Hissui → Invite the biwa player**.
 
 **The First Note** marks the start of your chronicle. If you only want the loading tips, skip the decision.
 
-Already using `heike_music.mod` at the same path? Keep your existing registration and check the loading screen setting in both files. If the English music category still has its old name, [import your complete music folder](#custom-backgrounds-and-music) again.
+Already using `heike_music.mod` at the same path? Keep your registration. If the launcher still shows the old title, copy the `name` line from [descriptor.mod](descriptor.mod) into `heike_music.mod`, replacing the old `name` line and keeping `path` intact. Check the loading screen setting in both files. If the English music category still has its old name, [import your complete music folder](#custom-backgrounds-and-music) again.
 
 ## The dynasty chronicle
 
