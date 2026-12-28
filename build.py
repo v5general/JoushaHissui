@@ -224,7 +224,10 @@ def install(root, directory):
     line = f'path="{root.as_posix()}"'
     if path.exists() and line not in path.read_text('utf-8-sig').splitlines():
         raise ValueError(f'Refusing to replace an unrelated descriptor: {path}')
-    save(path, (root / 'descriptor.mod').read_text('utf-8').rstrip() + '\n' + line + '\n')
+    descriptor = root / 'descriptor.mod'
+    if not descriptor.exists():
+        save(descriptor, (root / 'distribution/descriptor.mod').read_text('utf-8'))
+    save(path, descriptor.read_text('utf-8').rstrip() + '\n' + line + '\n')
     return path
 
 

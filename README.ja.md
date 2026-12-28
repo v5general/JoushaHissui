@@ -8,7 +8,7 @@
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
 
 <p align="center">
-  <a href="descriptor.mod"><img src="docs/badges/version.svg" alt="Mod v2.0.0"></a>
+  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="Mod v2.0.0"></a>
   <a href="#導入手順"><img src="docs/badges/ck3.svg" alt="CK3 1.21.x"></a>
   <a href="#五つの結末"><img src="docs/badges/endings.svg" alt="5 つの結末"></a>
   <a href="#軍記と演出"><img src="docs/badges/passages.svg" alt="軍記から 60 節"></a>
@@ -28,14 +28,9 @@
 
 **一門の盛衰を記録し、ロード画面で軍記を読むだけなら、Python も音源も画像も不要です。** 以下は Windows 版 CK3 1.21.2（Florin）でのローカル導入手順です。
 
-1. ゲームと Paradox Launcher を終了します。リポジトリをクローンするか、ZIP を展開し、`descriptor.mod` が入ったフォルダーを `C:\Mods\JoushaHissui` など、今後も使う場所に置きます。
-2. **初回導入時に背景画像を用意しない場合**は、[descriptor.mod](descriptor.mod) をテキストエディターで開き、次の行を削除して保存します。この行は標準のロード画像を差し替える指定ですが、リポジトリには差し替え用の画像が含まれていません。
-
-   ```text
-   replace_path="gfx/interface/illustrations/loading_screens"
-   ```
-
-3. 編集した `descriptor.mod` を Windows の「ドキュメント」内の `Paradox Interactive\Crusader Kings III\mod` に**コピー**し、コピー先のファイル名を `JoushaHissui.mod` に変更します。
+1. ゲームと Paradox Launcher を終了します。配布用 ZIP を `C:\Mods\JoushaHissui` などの固定の場所に展開します。`common/` と `events/` のある場所が Mod のルートです。
+2. 配布用 ZIP には標準の背景を使う `descriptor.mod` が入っています。**ソースから新規導入する場合のみ**、[distribution/descriptor.mod](distribution/descriptor.mod) を同じ名前でルートにコピーします。既存のローカル設定は上書きしないでください。
+3. ルートの `descriptor.mod` を Windows の「ドキュメント」内の `Paradox Interactive\Crusader Kings III\mod` にコピーし、コピー先の名前を `JoushaHissui.mod` に変えます。
 4. **コピー先のファイル**の末尾に改行を入れ、実際のフォルダーのパスを追記します。区切りには `/` を使います。
 
    ```text
@@ -46,7 +41,7 @@
 
 「琵琶の初音」が表示されたら、記録の始まりです。ロード画面の軍記だけを読みたい場合は、ディシジョンを実行する必要はありません。
 
-**旧版からの更新**：すでにこのプロジェクトを指す `.mod` ファイルがある場合は、新しく作らずに `JoushaHissui.mod` に改名します。`path` は残し、`name` を [descriptor.mod](descriptor.mod) に合わせ、両方のファイルで背景の設定を確認します。ランチャーを開き直し、プレイセットと読み込み順を確認してください。英語版の音楽プレイヤーに旧名が残っている場合は、元のアルバム全体を[もう一度取り込んでください](#背景と音楽の設定)。
+**以前のセーブを続ける場合**は、導入先、登録ファイル名、素材、プレイセットの順序を変えないでください。配布用 ZIP で上書きしたり、二重に有効化したりしないでください。イベント ID と一門の変数は変わりません。改名前のセーブでは旧名の Mod が不足と表示される場合があります。使用中の Mod を確認してから読み込み、一門の記録を確かめて別名で保存してください。
 
 ## 一門の盛衰
 
@@ -117,7 +112,7 @@
 
 ### ロード画面で読む軍記物語
 
-シナリオ開始時やセーブデータの読み込み中に、画面右下に軍記の一節と書名・巻章が表示されます。起動直後の初期化画面には表示されません。ゲームの言語を切り替えると、日本語の原文、簡体字中国語訳、英訳を読めます。
+シナリオ開始時やセーブデータの読み込み中に、ロード画面に軍記の一節と書名・巻章が表示されます。起動直後の初期化画面には表示されません。ゲームの言語を切り替えると、日本語の原文、簡体字中国語訳、英訳を読めます。
 
 [『保元物語』](sources/hogen.json) から 15 節、[『平治物語』](sources/heiji.json) から 15 節、[『平家物語』](sources/heike.json) から 30 節。計 60 節をゲーム内の 151 個のヒント枠に割り当てています。一門の盛衰を描くイベントは、プレイヤーのために書き下ろした物語です。
 
@@ -126,6 +121,12 @@
 ### 背景と音楽の設定
 
 どちらも任意です。[uv](https://docs.astral.sh/uv/getting-started/installation/) を導入し、ゲームとランチャーを閉じて、プロジェクト直下で PowerShell を開きます。初回実行時に uv が Python 3.11 以降と必要なライブラリを用意します。
+
+**任意：右下の軍記表示と起動画像の固定。** 下のパスを CK3 の `gui/` が入っている `game` フォルダーに置き換えます。初めて起動画像を固定する前や CK3 更新後に実行します。ゲーム本体には書き込まず、必要な画面を手元で生成します。今の画面が使えるなら再生成は不要です。実行しなくても、標準のレイアウトで軍記を読め、ランダム背景も使えます。
+
+```powershell
+uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
+```
 
 <details>
 <summary>起動時の一枚を固定し、ロード時の背景をランダムにする</summary>
@@ -152,7 +153,7 @@ EXIF の向きと縦横比を保って 3840 × 2160 に収め、必要なら黒�
 uv run build_screens.py --remove
 ```
 
-ランチャーの表紙にはプロジェクト直下の `thumbnail.png`（1024 × 1024）を使います。ロード画面とは別の画像で、ランチャーによっては標準アイコンのままになることがあります。
+個人用の表紙は `thumbnail.png`（1024 × 1024）をルートに置き、ローカルの両方の設定に `picture="thumbnail.png"` を追加します。配布用テンプレートは変更しません。
 
 </details>
 
@@ -200,6 +201,10 @@ All Under Heaven や Shogunate は必須ではありません。どちらかと�
 **アンインストール**するには、プレイセットから外し、「ドキュメント」内の外部ファイル `JoushaHissui.mod` を移動します。ゲームのインストール先を編集する必要はありません。
 
 ## 開発と検証
+
+本作は非公式・非営利の Mod です。Paradox Interactive との提携や同社の公認はありません。[ライセンスの状況](LICENSE.md) · [第三者の権利](THIRD_PARTY_NOTICES.md) · [貢献ガイド](CONTRIBUTING.md) · [変更履歴](CHANGELOG.md)
+
+`uv run --no-project python build_release.py` で指定ファイルだけを収めた配布候補を `dist/` に作成します。共有前に内容と権利を確認してください。作業フォルダーや非公開の Git 履歴は公開しないでください。
 
 コミットの件名と本文、タグの注釈、GitHub リリースのタイトルとリリースノートは英語で記述します。バージョンタグは `vMAJOR.MINOR.PATCH` 形式とし、プレイヤー向けガイドとゲーム内テキストは引き続き英語・簡体字中国語・日本語の 3 言語で提供します。
 

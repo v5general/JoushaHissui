@@ -133,6 +133,13 @@ class ScreenTest(unittest.TestCase):
 
         startup = self.root / screens.STARTUP_TEXTURE
         startup_gui = self.root / screens.STARTUP_GUI
+        with self.assertRaisesRegex(ValueError, 'build_gui.py'):
+            screens.build(self.root, self.installed)
+        self.assertFalse(self.pool.exists())
+        self.assertEqual(self.installed.read_bytes(), self.external)
+        template = self.root / screens.STARTUP_TEMPLATE
+        template.parent.mkdir(parents=True)
+        template.write_bytes(screens.GENERATED + b'\nwidget = { name = "load_screen" }\n')
         self.assertEqual(screens.build(self.root, self.installed), 0)
         self.assertTrue(startup_gui.is_file())
         self.assert_colors(startup, (255, 0, 0), (0, 0, 255))
@@ -165,6 +172,18 @@ class ScreenTest(unittest.TestCase):
             self.assertEqual(image.getpixel((32, 18))[:3], first)
         with Image.open(texture) as image:
             self.assertEqual(image.getpixel((32, 18))[:3], random)
+
+    @patch.object(screens, 'SIZE', (64, 36))
+    def test_first_import_from_checkout_does_not_edit_public_template(self):
+        self.installed.unlink()
+        template = self.root / 'distribution/descriptor.mod'
+        template.parent.mkdir()
+        self.descriptor.rename(template)
+        Image.new('RGB', (16, 9), 'blue').save(self.source / 'first.png')
+        self.assertEqual(screens.build(self.root, self.installed), 0)
+        self.assertIn(screens.SCREENS, self.descriptor.read_text('utf-8-sig'))
+        self.assertEqual(template.read_bytes(), self.project)
+        self.assertFalse(self.installed.exists())
 
     def test_refresh_without_launcher(self):
         self.installed.unlink()

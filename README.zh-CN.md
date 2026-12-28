@@ -8,7 +8,7 @@
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 
 <p align="center">
-  <a href="descriptor.mod"><img src="docs/badges/version.svg" alt="模组 v2.0.0"></a>
+  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="模组 v2.0.0"></a>
   <a href="#快速安装"><img src="docs/badges/ck3.svg" alt="CK3 1.21.x"></a>
   <a href="#五种结局"><img src="docs/badges/endings.svg" alt="5 种结局"></a>
   <a href="#文学与视听"><img src="docs/badges/passages.svg" alt="60 则摘句"></a>
@@ -28,14 +28,9 @@
 
 **只玩宗族挑战、阅读加载提示，不需要 Python、音乐或图片。** 以下为 Windows 本地安装步骤，游戏版本以 CK3 1.21.2 为准。
 
-1. 关闭游戏和 Paradox Launcher。下载并解压仓库，或用 Git 克隆。将包含 `descriptor.mod` 的目录放在固定位置，例如 `C:\Mods\JoushaHissui`。
-2. **首次安装且没有自备背景时**，用文本编辑器打开项目中的 [descriptor.mod](descriptor.mod)，删除下面这一行并保存。仓库不含本地图库，保留这行会让 Mod 替换原版图库。
-
-   ```text
-   replace_path="gfx/interface/illustrations/loading_screens"
-   ```
-
-3. 将处理好的 `descriptor.mod` **复制**到 Windows「文档」下的 `Paradox Interactive\Crusader Kings III\mod` 目录，副本改名为 `JoushaHissui.mod`。
+1. 关闭游戏和 Paradox Launcher。将干净发行包解压到固定位置，例如 `C:\Mods\JoushaHissui`。包含 `common/` 和 `events/` 的目录就是 Mod 根目录。
+2. 发行包已带有使用原版背景的 `descriptor.mod`。**仅在首次从源码安装时**，把 [distribution/descriptor.mod](distribution/descriptor.mod) 复制到项目根目录，文件名仍为 `descriptor.mod`。不要覆盖已有的本地配置。
+3. 将根目录的 `descriptor.mod` 复制到 Windows「文档」下的 `Paradox Interactive\Crusader Kings III\mod` 目录，副本改名为 `JoushaHissui.mod`。
 4. 在**副本**末尾另起一行写入实际项目路径，使用正斜杠。例如：
 
    ```text
@@ -46,7 +41,7 @@
 
 看到「琵琶初响」就表示兴亡录已开卷。英文界面的开启决议叫 **Begin Josha Hissui**。只想阅读加载提示，可以跳过游戏内决议。
 
-**从旧版升级**：如果已有 `.mod` 文件指向本项目，直接将它改名为 `JoushaHissui.mod`，不要重复创建。保留原有 `path`，按 [descriptor.mod](descriptor.mod) 更新 `name`，核对两份文件的图库设置。重新打开启动器后检查播放集和加载顺序。若英文播放器仍显示旧分类名，用原来的完整音源目录重新运行一次[音乐导入](#自定义背景与音乐可选)即可。
+**继续旧存档？** 保留原来的安装目录、注册文件名、素材和播放集顺序。不要用干净发行包覆盖私人版，也不要同时启用两份。事件 ID 与宗族变量不变。更名前保存的旧档可能提示缺少旧文件名；请先核对启用的 Mod，进入游戏后回顾一门兴亡，确认无误再另存新档。
 
 ## 宗族兴亡录
 
@@ -117,7 +112,7 @@
 
 ### 军记物语选读
 
-进入剧本或读取存档时，画面右下角会显示一则军记文学摘句，附书名和卷章。启动初始化页不显示摘句。切换游戏语言即可阅读日文原文、简中或英文译文。
+进入剧本或读取存档时，加载画面会显示一则军记文学摘句，附书名和卷章。启动初始化页不显示摘句。切换游戏语言即可阅读日文原文、简中或英文译文。
 
 选文来自[《保元物语》](sources/hogen.json)（15 则）、[《平治物语》](sources/heiji.json)（15 则）和[《平家物语》](sources/heike.json)（30 则），共 60 则，分配到游戏的 151 个加载提示位。兴亡录中的事件则是为玩家宗族创作的故事。
 
@@ -126,6 +121,12 @@
 ### 自定义背景与音乐（可选）
 
 以下操作需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)。关闭游戏与启动器，在项目根目录打开 PowerShell。首次运行时，uv 会为脚本准备 Python 3.11+ 和相应依赖。
+
+**可选：右下角文学提示与固定首图。** 将下方路径换成自己 CK3 安装目录下包含 `gui/` 的 `game` 文件夹。在首次设置固定首图前或 CK3 更新后运行。脚本只读取游戏原文件，在本地生成界面。已有可用界面无需重建。不运行也能使用原版排版的文学提示与随机背景。
+
+```powershell
+uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
+```
 
 <details>
 <summary>设置固定启动首图和随机加载背景</summary>
@@ -152,7 +153,7 @@ uv run build_screens.py --first "月下一门.png"
 uv run build_screens.py --remove
 ```
 
-启动器封面另用项目根目录的 `thumbnail.png`（1024 × 1024）。它不参与加载图轮换，启动器也可能仍显示默认图标。
+如需私人封面，将 `thumbnail.png`（1024 × 1024）放在项目根目录，并在两份本地描述文件中加入 `picture="thumbnail.png"`，不要修改发行模板。
 
 </details>
 
@@ -200,6 +201,10 @@ uv run build.py 'C:\Music\ExampleAlbum' --install
 **卸载**：从播放集移除本 Mod，移走「文档」下的外部 `JoushaHissui.mod`。无需修改游戏安装目录。
 
 ## 开发与验证
+
+本项目为非官方、非商业 Mod，与 Paradox Interactive 无隶属关系，未获其背书。[授权状态](LICENSE.md) · [第三方声明](THIRD_PARTY_NOTICES.md) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+
+运行 `uv run --no-project python build_release.py`，按文件白名单在 `dist/` 生成候选包。分享前须核对包内容和授权。不要发布本地工作目录或私有 Git 历史。
 
 提交标题与正文、标签注释、GitHub Release 标题与发布说明统一使用英文。版本标签采用 `vMAJOR.MINOR.PATCH` 格式。玩家指南和游戏内文本继续维护英、中、日三语版本。
 

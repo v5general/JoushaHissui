@@ -1,0 +1,47 @@
+name: Verify
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          python-version: '3.11'
+          enable-cache: false
+      - name: Check the generated loading tips
+        if: runner.os == 'Linux'
+        run: |
+          uv run --no-project python build_tips.py
+          git diff --exit-code -- localization
+      - name: Check release boundaries
+        run: uv run --no-project python test_release.py
+      - name: Build and extract a clean release
+        shell: bash
+        run: |
+          uv run --no-project python build_release.py
+          uv run --no-project python -m zipfile -e dist/JoushaHissui-*.zip dist
+      - name: Check packaged gameplay
+        working-directory: dist/JoushaHissui
+        run: uv run --no-project python test_chronicle.py
+      - name: Check packaged GUI generator
+        working-directory: dist/JoushaHissui
+        run: uv run --no-project python test_gui.py
+      - name: Check packaged screenshot importer
+        working-directory: dist/JoushaHissui
+        run: uv run test_screens.py
+      - name: Check packaged audio importer
+        working-directory: dist/JoushaHissui
+        run: uv run --no-project --with ffmpeg-binaries==1.1.0 python test_build.py

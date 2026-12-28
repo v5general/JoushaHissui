@@ -1,0 +1,31 @@
+# Contributing to Jōsha Hissui
+
+This repository and its history are private. Keep changes in the private review process. Submit only material you have permission to contribute, identify its source and flag any uncertain rights. See [Licensing status](LICENSE.md) and [Third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Making changes
+
+- Write commit subjects and bodies, annotated tag messages, release titles and release notes in English. Use `vMAJOR.MINOR.PATCH` for release tags. Record changes under **Unreleased** in [the changelog](CHANGELOG.md).
+- Keep player guides and gameplay text aligned in English, Simplified Chinese and Japanese. Preserve existing event IDs, saved variables and localization keys. Save CK3 localization as UTF-8 with BOM.
+- Edit literary passages in `sources/*.json`, not the generated tips. Check the cited scan before setting `verified` to `true`, then regenerate all three languages with `uv run --no-project python build_tips.py`.
+- Edit `distribution/descriptor.mod` for distribution defaults. Keep the active `descriptor.mod`, launcher registration, game-derived GUI, local media, generated media files, logs and saves out of Git.
+
+## Checks
+
+Run from the project root with [uv](https://docs.astral.sh/uv/) and Python 3.11 or later. The image and audio tests use separate dependencies; no personal assets or game files are required.
+
+```powershell
+uv run --no-project python test_chronicle.py
+uv run --no-project python test_gui.py
+uv run test_screens.py
+uv run --no-project --with ffmpeg-binaries==1.1.0 python test_build.py
+uv run --no-project python test_release.py
+uv run --no-project python build_release.py
+```
+
+Report what changed, which checks ran and any untested behavior. For gameplay changes, use a separate test profile and disposable saves. Check a fresh start, save and reload, succession and all three languages. Automated checks do not exercise the CK3 engine.
+
+## Preparing a release candidate
+
+Inspect the ZIP in `dist/` in a clean directory. Check that its root descriptor matches `distribution/descriptor.mod` and that the mod works with stock backgrounds and no imported music. Review the archive contents and rights before requesting a publication decision.
+
+Never upload the working directory, private Git history, a repository snapshot or a launcher copy with local assets. `.gitignore` does not control launcher uploads. Building the allowlisted ZIP neither publishes it nor grants permission to do so.

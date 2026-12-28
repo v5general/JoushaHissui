@@ -7,7 +7,7 @@
 <p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 
 <p align="center">
-  <a href="descriptor.mod"><img src="docs/badges/version.svg" alt="Mod v2.0.0"></a>
+  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="Mod v2.0.0"></a>
   <a href="#quick-start"><img src="docs/badges/ck3.svg" alt="CK3 1.21.x"></a>
   <a href="#five-endings"><img src="docs/badges/endings.svg" alt="5 endings"></a>
   <a href="#literature-and-media"><img src="docs/badges/passages.svg" alt="60 passages"></a>
@@ -27,14 +27,9 @@ Three generations after your grandfather won the crown, another family wears it.
 
 **The chronicle and literary loading tips work without Python, music or images.** These instructions cover a local installation on Windows for CK3 1.21.2 (Florin).
 
-1. Close CK3 and the Paradox Launcher. Clone the repository or extract the ZIP. Give the folder containing `descriptor.mod` a permanent home, such as `C:\Mods\JoushaHissui`.
-2. **On a fresh install without custom backgrounds**, open [descriptor.mod](descriptor.mod) in a text editor and remove the following line. It replaces the game's loading screens, but the repository doesn't include a set of images.
-
-   ```text
-   replace_path="gfx/interface/illustrations/loading_screens"
-   ```
-
-3. **Copy** the edited `descriptor.mod` to `Paradox Interactive\Crusader Kings III\mod` under your Windows Documents folder. Rename the copy `JoushaHissui.mod`.
+1. Close CK3 and the Paradox Launcher. Extract the clean ZIP to a permanent location such as `C:\Mods\JoushaHissui`. The mod folder contains `common/` and `events/`.
+2. The ZIP already has a `descriptor.mod` that uses the game's backgrounds. **For a fresh source checkout only**, copy [distribution/descriptor.mod](distribution/descriptor.mod) to the project root as `descriptor.mod`. Never overwrite an existing local descriptor.
+3. Copy the root `descriptor.mod` to `Paradox Interactive\Crusader Kings III\mod` under Windows Documents. Rename that copy `JoushaHissui.mod`.
 4. Append a new line to **the copy** pointing to your actual mod folder. Use forward slashes:
 
    ```text
@@ -45,7 +40,7 @@ Three generations after your grandfather won the crown, another family wears it.
 
 **The First Note** marks the start of your chronicle. If you only want the loading tips, skip the decision.
 
-**Upgrading?** If a `.mod` file already points to this project, rename it to `JoushaHissui.mod` instead of creating a duplicate. Keep its `path`, update `name` from [descriptor.mod](descriptor.mod) and check the loading screen setting in both files. Reopen the launcher and check your playset and load order. If the English music category still has its old name, [import your complete music folder](#custom-backgrounds-and-music) again.
+**Continuing a campaign?** Keep your working folder, descriptor filename, media and playset order. Don't extract a clean ZIP over that installation or enable both copies. Existing saves keep their event IDs and dynasty variables. A save made before a descriptor rename may list the old filename as missing. Check the active mods before loading; save to a new slot after checking your chronicle.
 
 ## The dynasty chronicle
 
@@ -116,7 +111,7 @@ For example, falling from 30 counties to 18 is a major crisis. Return to 24, rec
 
 ### Tales of war
 
-When you start a scenario or load a save, a passage appears in the lower right with its book and chapter. The initial startup screen stays clear. Switch the game language to read the classical Japanese or the Simplified Chinese and English translations.
+When you start a scenario or load a save, a passage appears on the loading screen with its book and chapter. The initial startup screen stays clear. Switch the game language to read the classical Japanese or the Simplified Chinese and English translations.
 
 The 151 loading tip slots draw on 60 passages: 15 from [The Tale of Hōgen](sources/hogen.json), 15 from [The Tale of Heiji](sources/heiji.json) and 30 from [The Tale of the Heike](sources/heike.json). The chronicle events are original stories written for your dynasty.
 
@@ -125,6 +120,12 @@ The source is [Kokubun Taikan, vol. 8](https://dl.ndl.go.jp/pid/991360), edited 
 ### Custom backgrounds and music
 
 Both are optional. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), close the game and launcher, then open PowerShell in the project root. On first run, uv prepares Python 3.11+ and the script's dependencies.
+
+**Optional right-aligned tips and fixed startup image.** To prepare these layouts, point the command below at your own CK3 `game` folder (the one containing `gui/`). It reads the game's files without editing them. Run it before building a fixed startup image, or after a CK3 update. Existing working layouts need no rebuild. Without it, tips use the game's layout and rotating backgrounds still work.
+
+```powershell
+uv run --no-project python build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
+```
 
 <details>
 <summary>Set a fixed startup image and a rotating set of loading screens</summary>
@@ -151,7 +152,7 @@ Restore the game's or another mod's backgrounds without deleting your source ima
 uv run build_screens.py --remove
 ```
 
-The launcher cover is a separate `thumbnail.png` (1024 × 1024) in the project root. The launcher may still show its default icon.
+For a private launcher cover, put `thumbnail.png` (1024 × 1024) in the project root and add `picture="thumbnail.png"` to both local descriptors, not the distribution template.
 
 </details>
 
@@ -199,6 +200,10 @@ Neither All Under Heaven nor Shogunate is required. If you use either, place **J
 **To uninstall**, remove the mod from the playset and move the external `JoushaHissui.mod` out of the Documents mod folder. Leave the game installation alone.
 
 ## Development
+
+Unofficial, non-commercial mod. Not affiliated with or endorsed by Paradox Interactive. [Licensing status](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+`uv run --no-project python build_release.py` writes a clean candidate to `dist/` from an explicit file list. Review its contents and permissions before sharing. Never publish the working directory or the private Git history.
 
 Write commit subjects and bodies, annotated tag messages, and GitHub release titles and notes in English. Use `vMAJOR.MINOR.PATCH` for release tags. Keep the player guides and in-game text in all three languages.
 

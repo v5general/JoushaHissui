@@ -17,7 +17,7 @@ class ImportTest(unittest.TestCase):
         self.pack, self.src = base / 'pack', base / 'input'
         self.src.mkdir()
         self.pack.mkdir()
-        shutil.copyfile(build.ROOT / 'descriptor.mod', self.pack / 'descriptor.mod')
+        shutil.copyfile(build.ROOT / 'distribution/descriptor.mod', self.pack / 'descriptor.mod')
 
     def signal(self, name, frequency, rate=44100, channels=2, title='曲名', number=1, disc=1):
         path = self.src / name
@@ -99,6 +99,21 @@ class ImportTest(unittest.TestCase):
         self.assertEqual([row['title'] for row in rows],
                          ['the beginning', 'requiem phases', 'Gion shoja (inst)'])
         self.check_pack(rows)
+
+    def test_source_checkout_uses_public_defaults_only_for_first_install(self):
+        descriptor = self.pack / 'descriptor.mod'
+        template = self.pack / 'distribution/descriptor.mod'
+        template.parent.mkdir()
+        descriptor.rename(template)
+        public = template.read_bytes()
+        directory = self.pack.parent / 'mod'
+        installed = build.install(self.pack, directory)
+        self.assertEqual(descriptor.read_bytes(), public)
+        self.assertNotIn('replace_path', installed.read_text('utf-8'))
+        descriptor.write_bytes(b'picture="thumbnail.png"\n' + public)
+        build.install(self.pack, directory)
+        self.assertIn('picture="thumbnail.png"', installed.read_text('utf-8'))
+        self.assertEqual(template.read_bytes(), public)
 
     def test_no_audio_and_install(self):
         (self.src / '会员.ncm').touch()

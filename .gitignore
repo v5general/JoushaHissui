@@ -1,3 +1,8 @@
+# Machine-local installation. Public builds start from distribution/descriptor.mod.
+/descriptor.mod
+/assets/templates/heike_startup.gui
+/gui/frontend_loadingscreen_savegame.gui
+/dist/
 /.work/
 /assets/loading/
 /assets/revise/
