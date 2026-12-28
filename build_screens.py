@@ -104,7 +104,7 @@ def _installed():
     docs = ctypes.create_unicode_buffer(260)
     if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, docs) != 0:
         raise OSError('Cannot locate Windows Documents')
-    return Path(docs.value) / 'Paradox Interactive/Crusader Kings III/mod/heike_music.mod'
+    return Path(docs.value) / 'Paradox Interactive/Crusader Kings III/mod/JoushaHissui.mod'
 
 
 def _descriptor_edits(root, installed, enable):

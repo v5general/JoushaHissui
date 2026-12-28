@@ -34,7 +34,7 @@ Three generations after your grandfather won the crown, another family wears it.
    replace_path="gfx/interface/illustrations/loading_screens"
    ```
 
-3. **Copy** the edited `descriptor.mod` to `Paradox Interactive\Crusader Kings III\mod` under your Windows Documents folder. Rename the copy `heike_music.mod`. This legacy filename registers the whole mod, including the chronicle.
+3. **Copy** the edited `descriptor.mod` to `Paradox Interactive\Crusader Kings III\mod` under your Windows Documents folder. Rename the copy `JoushaHissui.mod`.
 4. Append a new line to **the copy** pointing to your actual mod folder. Use forward slashes:
 
    ```text
@@ -45,7 +45,7 @@ Three generations after your grandfather won the crown, another family wears it.
 
 **The First Note** marks the start of your chronicle. If you only want the loading tips, skip the decision.
 
-Already using `heike_music.mod` at the same path? Keep your registration. If the launcher still shows the old title, copy the `name` line from [descriptor.mod](descriptor.mod) into `heike_music.mod`, replacing the old `name` line and keeping `path` intact. Check the loading screen setting in both files. If the English music category still has its old name, [import your complete music folder](#custom-backgrounds-and-music) again.
+**Upgrading?** If a `.mod` file already points to this project, rename it to `JoushaHissui.mod` instead of creating a duplicate. Keep its `path`, update `name` from [descriptor.mod](descriptor.mod) and check the loading screen setting in both files. Reopen the launcher and check your playset and load order. If the English music category still has its old name, [import your complete music folder](#custom-backgrounds-and-music) again.
 
 ## The dynasty chronicle
 
@@ -160,7 +160,7 @@ The launcher cover is a separate `thumbnail.png` (1024 × 1024) in the project r
 
 Use a dedicated album folder outside the project. Supply independently playable files you have permission to use, such as FLAC, MP3, WAV, OGG or M4A. The script scans subfolders without filtering by artist. It does not download music or decrypt NCM files.
 
-Use the first command after the quick start. Use the second instead to register `heike_music.mod` during import. Replace the example folder with your own.
+Use the first command after the quick start. Use the second instead to register `JoushaHissui.mod` during import. Replace the example folder with your own.
 
 ```powershell
 uv run build.py 'C:\Music\ExampleAlbum'
@@ -190,15 +190,17 @@ Neither All Under Heaven nor Shogunate is required. If you use either, place **J
 
 | Symptom | What to check |
 | --- | --- |
-| The launcher can't find the mod | The external file must be `heike_music.mod`, not `.mod.txt`. Update `path` after moving the folder. The scripts will not overwrite a descriptor pointing elsewhere. |
+| The launcher can't find the mod | The external file must be `JoushaHissui.mod`, not `.mod.txt`. Update `path` after moving the folder. The scripts will not overwrite a descriptor pointing elsewhere. |
 | No decision to begin | Enable the playset and choose a character with a dynasty. If someone has already started the chronicle, look for **Review the Rise and Fall of Our Line** instead. |
 | Blank or unchanging backgrounds | Without custom images, check `replace_path` in both descriptors. Otherwise check the random pool and look for conflicts with `gui/preload/frontend_loadingscreen.gui`. |
 | Missing literary passages | Check for other mods replacing `LOADING_TIP_*` or `gui/frontend_loadingscreen_savegame.gui`. |
 | No music category | Confirm valid tracks in the report, then check load order and overrides of music definitions or categories. |
 
-**To uninstall**, remove the mod from the playset and move the external `heike_music.mod` out of the Documents mod folder. Leave the game installation alone.
+**To uninstall**, remove the mod from the playset and move the external `JoushaHissui.mod` out of the Documents mod folder. Leave the game installation alone.
 
 ## Development
+
+Write commit subjects and bodies, annotated tag messages, and GitHub release titles and notes in English. Use `vMAJOR.MINOR.PATCH` for release tags. Keep the player guides and in-game text in all three languages.
 
 | Area | Files |
 | --- | --- |

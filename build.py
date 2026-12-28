@@ -220,11 +220,11 @@ def build(root, source):
 
 
 def install(root, directory):
-    path = directory / 'heike_music.mod'
-    line = f'path="{root.as_posix()}"\n'
-    if path.exists() and line not in path.read_text('utf-8-sig').splitlines(keepends=True):
+    path = directory / 'JoushaHissui.mod'
+    line = f'path="{root.as_posix()}"'
+    if path.exists() and line not in path.read_text('utf-8-sig').splitlines():
         raise ValueError(f'Refusing to replace an unrelated descriptor: {path}')
-    save(path, (root / 'descriptor.mod').read_text('utf-8').rstrip() + '\n' + line)
+    save(path, (root / 'descriptor.mod').read_text('utf-8').rstrip() + '\n' + line + '\n')
     return path
 
 

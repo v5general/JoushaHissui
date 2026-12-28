@@ -35,7 +35,7 @@
    replace_path="gfx/interface/illustrations/loading_screens"
    ```
 
-3. 将处理好的 `descriptor.mod` **复制**到 Windows「文档」下的 `Paradox Interactive\Crusader Kings III\mod` 目录，副本改名为 `heike_music.mod`。这是沿用的启动器文件名，包含整套玩法。
+3. 将处理好的 `descriptor.mod` **复制**到 Windows「文档」下的 `Paradox Interactive\Crusader Kings III\mod` 目录，副本改名为 `JoushaHissui.mod`。
 4. 在**副本**末尾另起一行写入实际项目路径，使用正斜杠。例如：
 
    ```text
@@ -46,7 +46,7 @@
 
 看到「琵琶初响」就表示兴亡录已开卷。英文界面的开启决议叫 **Begin Josha Hissui**。只想阅读加载提示，可以跳过游戏内决议。
 
-旧版用户若已注册同一路径的 `heike_music.mod`，无需重复安装。若启动器仍显示旧名，用 [descriptor.mod](descriptor.mod) 中的 `name` 行替换 `heike_music.mod` 中的同一行，保留原有 `path`。更新后请核对图库设置。若英文播放器仍显示旧分类名，用原来的完整音源目录重新运行一次[音乐导入](#自定义背景与音乐可选)即可。
+**从旧版升级**：如果已有 `.mod` 文件指向本项目，直接将它改名为 `JoushaHissui.mod`，不要重复创建。保留原有 `path`，按 [descriptor.mod](descriptor.mod) 更新 `name`，核对两份文件的图库设置。重新打开启动器后检查播放集和加载顺序。若英文播放器仍显示旧分类名，用原来的完整音源目录重新运行一次[音乐导入](#自定义背景与音乐可选)即可。
 
 ## 宗族兴亡录
 
@@ -165,7 +165,7 @@ uv run build_screens.py --remove
 # 已完成快速安装：将示例路径换成实际音源目录
 uv run build.py 'C:\Music\ExampleAlbum'
 
-# 尚未注册到启动器：导入时一并创建 heike_music.mod
+# 尚未注册到启动器：导入时一并创建 JoushaHissui.mod
 uv run build.py 'C:\Music\ExampleAlbum' --install
 ```
 
@@ -191,15 +191,17 @@ uv run build.py 'C:\Music\ExampleAlbum' --install
 
 | 现象 | 优先检查 |
 | --- | --- |
-| 启动器找不到 Mod | 检查外部文件是否叫 `heike_music.mod`，而非 `.mod.txt`。项目移动后要更新 `path`；脚本不会覆盖指向其他目录的同名文件。 |
+| 启动器找不到 Mod | 检查外部文件是否叫 `JoushaHissui.mod`，而非 `.mod.txt`。项目移动后要更新 `path`；脚本不会覆盖指向其他目录的同名文件。 |
 | 找不到开启决议 | 确认播放集已启用、玩家角色有宗族。若同宗已开卷，决议会变成「回顾一门兴亡」。 |
 | 背景空白或不轮换 | 没有自备图库时，检查两个描述文件中的 `replace_path`。有图库时，确认随机池未空，固定首图没有与其他 Mod 的 `gui/preload/frontend_loadingscreen.gui` 冲突。 |
 | 文学提示被覆盖 | 检查其他 Mod 是否替换了 `LOADING_TIP_*` 或 `gui/frontend_loadingscreen_savegame.gui`。 |
 | 播放器没有新分类 | 先看导入报告是否有有效曲目，再检查加载顺序和其他 Mod 对音乐定义、分类的覆盖。 |
 
-**卸载**：从播放集移除本 Mod，移走「文档」下的外部 `heike_music.mod`。无需修改游戏安装目录。
+**卸载**：从播放集移除本 Mod，移走「文档」下的外部 `JoushaHissui.mod`。无需修改游戏安装目录。
 
 ## 开发与验证
+
+提交标题与正文、标签注释、GitHub Release 标题与发布说明统一使用英文。版本标签采用 `vMAJOR.MINOR.PATCH` 格式。玩家指南和游戏内文本继续维护英、中、日三语版本。
 
 | 要调整的内容 | 入口 |
 | --- | --- |

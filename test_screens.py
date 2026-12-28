@@ -26,7 +26,7 @@ class ScreenTest(unittest.TestCase):
         self.source.mkdir(parents=True)
         self.pool = self.root / 'gfx/interface/illustrations/loading_screens'
         self.descriptor = self.root / 'descriptor.mod'
-        self.installed = self.base / 'heike_music.mod'
+        self.installed = self.base / 'JoushaHissui.mod'
         self.project = 'name="盛者必衰"\r\nreplace_path="some/other/path"'.encode('utf-8-sig')
         self.external = f'name="Local name"\npath="{self.root.as_posix()}"\n'.encode()
         self.descriptor.write_bytes(self.project)

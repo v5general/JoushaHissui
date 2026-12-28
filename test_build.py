@@ -109,8 +109,13 @@ class ImportTest(unittest.TestCase):
         self.check_pack([])
         directory = self.pack.parent / 'mod'
         launcher = build.install(self.pack, directory)
-        self.assertIn(f'path="{self.pack.as_posix()}"', launcher.read_text('utf-8'))
+        self.assertEqual(launcher, directory / 'JoushaHissui.mod')
+        registered = launcher.read_text('utf-8')
+        self.assertIn(f'path="{self.pack.as_posix()}"', registered)
         build.install(self.pack, directory)
+        launcher.write_text(registered.rstrip('\n'), 'utf-8')
+        build.install(self.pack, directory)
+        self.assertEqual(launcher.read_text('utf-8'), registered)
         launcher.write_text('path="other"', 'utf-8')
         with self.assertRaises(ValueError):
             build.install(self.pack, directory)
