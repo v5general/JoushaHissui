@@ -1,52 +1,69 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/banners/autumn-still.gif">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/banners/spring-still.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banners/autumn.gif">
+  <img src="docs/banners/spring.gif" width="100%" alt="A shaven-headed monk rests a biwa on his lap and gazes across the bay. In spring the scroll is blank. By the autumn of his life, it holds the story of a dynasty.">
+</picture>
+
 <h1 align="center">Jōsha Hissui — The Impermanence of All Things</h1>
 
-<p align="center">
-  A dynasty chronicle for Crusader Kings III, inspired by <em>The Tale of the Heike</em>.
-</p>
-
-<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
+<p align="center"><em>The visitor lays his biwa across his knees and asks which ancestor I wish to hear about. I lay a blank sheet before him.</em></p>
 
 <p align="center">
-  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="Mod version"></a>
+  <a href="CHANGELOG.md"><img src="docs/badges/version.svg" alt="Mod version"></a>
   <a href="#quick-start"><img src="docs/badges/ck3.svg" alt="Supported CK3 version"></a>
   <a href="#five-endings"><img src="docs/badges/endings.svg" alt="5 endings"></a>
   <a href="#literature-and-media"><img src="docs/badges/passages.svg" alt="60 passages"></a>
 </p>
 
-<p align="center"><a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#the-dynasty-chronicle">The dynasty chronicle</a> &nbsp;·&nbsp; <a href="#five-endings">Five endings</a> &nbsp;·&nbsp; <a href="#literature-and-media">Literature and media</a> &nbsp;·&nbsp; <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp; <a href="#development">Development</a> &nbsp;·&nbsp; <a href="LICENSE.md">Licenses</a></p>
+<p align="center">
+  A dynasty chronicle for <strong>Crusader Kings III</strong>, inspired by <em>The Tale of the Heike</em>.
+</p>
+
+<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
+
+<p align="center"><a href="#quick-start">Install</a> &nbsp;·&nbsp; <a href="#the-dynasty-chronicle">Gameplay</a> &nbsp;·&nbsp; <a href="#literature-and-media">Literature &amp; media</a> &nbsp;·&nbsp; <a href="#compatibility">Troubleshooting</a> &nbsp;·&nbsp; <a href="#development">Contribute</a> &nbsp;·&nbsp; <a href="LICENSE.md">Licenses</a></p>
 
 ---
 
-> The visitor lays his biwa across his knees and asks which ancestor I wish to hear about. I lay a blank sheet before him.
+**What survives a lost crown?** Your heir rules a single county, but a cousin across the strait still holds a kingdom. The biwa player counts them both.
 
-Three generations after your grandfather won the crown, another family wears it. The old capital is gone, but two cadet branches still hold land across the strait. Do you close the book here, or give your heirs a chance to take the city back?
-
-**Josha Hissui** follows your entire dynasty across generations. Start with any character who belongs to a dynasty, on any map, in any culture. The biwa player records what happens. He won't start a war or kill a ruler to give the story a tragic ending.
+Start a chronicle with any dynasty. Watch its branches rise, scatter and return across generations. The mod records the wars you fight without forcing a defeat. Choose one of [five endings](#five-endings) when the time comes, or leave the next page to your heir. Your campaign continues either way.
 
 ## Quick start
 
-**The chronicle and literary loading tips work without Python, music or images.** These instructions cover a local installation on Windows for CK3 1.21.2 (Florin).
+**CK3 1.21.x on Windows.** No Python, music or images required. You can play without *All Under Heaven* or *Shogunate*.
 
-1. Close CK3 and the Paradox Launcher. Extract the clean ZIP to a permanent location such as `C:\Mods\JoushaHissui`. The mod folder contains `common/` and `events/`.
-2. The ZIP already has a `descriptor.mod` that uses the game's backgrounds. **For a fresh source checkout only**, copy [distribution/descriptor.mod](distribution/descriptor.mod) to the project root as `descriptor.mod`. Never overwrite an existing local descriptor.
-3. Copy the root `descriptor.mod` to `Paradox Interactive\Crusader Kings III\mod` under Windows Documents. Rename that copy `JoushaHissui.mod`.
-4. Append a new line to **the copy** pointing to your actual mod folder. Use forward slashes:
+<details>
+<summary><strong>Already playing? Continue a save without reinstalling</strong></summary>
+
+Keep your current folder, launcher filename, local media and playset order. Don’t unpack a clean ZIP over a working installation or enable two copies. If a save lists an old mod filename as missing, check that the current entry points to the same folder. Load the save, choose **Review the Rise and Fall of Our Line** and check the start date before saving to a new slot.
+
+</details>
+
+### First install
+
+1. **Find the mod folder.** Close CK3 and the launcher. On GitHub, use **Code → Download ZIP** and extract it. Move the folder containing `common/` and `events/` to a permanent location, such as `C:\Mods\JoushaHissui`.
+2. **Look for `descriptor.mod` in that folder.** If missing, copy [distribution/descriptor.mod](distribution/descriptor.mod) there. A ZIP built by the packaging tool already includes it. Never overwrite an existing copy.
+3. **Register the mod.** Copy the root `descriptor.mod` into `Documents\Paradox Interactive\Crusader Kings III\mod` and rename **that copy** `JoushaHissui.mod`. Append a line to it with your actual mod folder, using forward slashes:
 
    ```text
    path="C:/Mods/JoushaHissui"
    ```
 
-5. Under **All installed mods**, search for **Josha Hissui**. The launcher shows a bilingual title in every language. Add the mod to your active playset and enable it. In game, choose **Decisions → Begin Josha Hissui → Invite the biwa player**.
+4. **Enable it.** Search for **Josha Hissui** in **All installed mods**, add it to your active playset and turn it on. If you use *All Under Heaven* or *Shogunate*, place this mod below it.
 
-**The First Note** marks the start of your chronicle. If you only want the loading tips, skip the decision.
+### Start the chronicle
 
-**Continuing a campaign?** Keep your working folder, descriptor filename, media and playset order. Don't extract a clean ZIP over that installation or enable both copies. Existing saves keep their event IDs and dynasty variables. A save made before a descriptor rename may list the old filename as missing. Check the active mods before loading; save to a new slot after checking your chronicle.
+Choose any character with a dynasty, regardless of culture or map. Open **Decisions → Begin Josha Hissui → Invite the biwa player**. When **The First Note** appears, the chronicle has begun. If you only want the loading tips, skip this decision.
 
 ## The dynasty chronicle
 
-### Whose story is it?
+> Tonight the musician plays an earlier passage again. His fingers move as before, yet the sound has changed.
+>
+> — *Signs of Change*
 
-The record belongs to **the dynasty, including its cadet branches**. Your heir may be down to a single county while a distant cousin still rules a kingdom. Both count. A successor of the same dynasty picks up the story; switching dynasties leaves the record behind. In multiplayer, members of the same dynasty share one chronicle and any of them can end it.
+Open **Decisions → Review the Rise and Fall of Our Line** after a succession or a lost war. Compare the dynasty at the start, at its peak and today. The review is free, has no cooldown and never adds a year to a streak.
 
 | Chapter | What the chronicle records |
 | --- | --- |
@@ -55,17 +72,12 @@ The record belongs to **the dynasty, including its cadet branches**. Your heir m
 | Signs of Change | The first crisis after the peak, such as a ruler's death, a succession struggle, a defeat or a loss of land. The last peak before the crisis becomes the benchmark for future generations. |
 | The Flight from the Capital | Two consecutive annual counts find the old capital outside dynastic rule. If you retake it, the record remembers both the flight and the return. |
 
-### When do you close the book?
-
-Choose **Decisions → Review the Rise and Fall of Our Line** at any time. There is no cost or cooldown.
-
-- **Compare generations.** The first page shows the dynasty at the start, at its peak and today. Check the old capital, principal title, largest realm and share of territory lost.
-- **Look for a turning point.** Open **Crises and Endings** to review past events, control of the capital and consecutive years towards each ending. Reviewing updates the figures without adding a year.
-- **Finish or carry on.** When an ending is available, choose **Let this be the final chapter** or keep playing. Today's ending may no longer be available next year. Finishing the chronicle doesn't end your campaign.
-- **Start afresh.** Select **Abandon the Chronicle** on the first page and confirm. No ending is awarded. A new chronicle starts from the dynasty's circumstances on the day you open it.
+- **Who inherits the chronicle?** A successor of the same dynasty continues it. Switching dynasties leaves it behind. In multiplayer, players of the same dynasty share a chronicle and any of them can end it.
+- **How close is an ending?** Open **Crises and Endings** to check the capital, past crises and consecutive years towards each ending. You can wait, but an ending can slip away if conditions change.
+- **How do I finish?** Choose **Let this be the final chapter** when an ending is available. To start over without an ending, confirm **Abandon the Chronicle** on the first page. The next chronicle begins from that day’s circumstances.
 
 <details>
-<summary>Counting land, reaching a peak and recognising a major crisis</summary>
+<summary><strong>Counting land, reaching a peak and recognising a major crisis</strong></summary>
 
 **Territory.** The census counts landed rulers of count rank or higher. A duke serving a king of the same dynasty counts as a ruler, but their counties count only once. Separate realms follow the chain of allegiance, not the number of houses in the family tree.
 
@@ -91,7 +103,7 @@ Before the first crisis, a new count replaces the peak if it still qualifies, ne
 You can lose the crown and build a new power base in exile. Or keep the realm intact for so long that the biwa player gives up waiting for your fall.
 
 <details>
-<summary>Reveal ending names and requirements (spoilers)</summary>
+<summary><strong>Reveal ending names and requirements (spoilers)</strong></summary>
 
 Shares refer to counties held now as a percentage of peak counties unless stated otherwise. Years are consecutive annual counts. Conditions are checked again when you finish.
 
@@ -109,26 +121,34 @@ For example, falling from 30 counties to 18 is a major crisis. Return to 24, rec
 
 ## Literature and media
 
-### Tales of war
+Read a passage with its book and chapter as you start a scenario or load a save. The initial startup screen stays clear. Switch the game language to read the Japanese original or its English or Simplified Chinese translation.
 
-When you start a scenario or load a save, a passage appears on the loading screen with its book and chapter. The initial startup screen stays clear. Switch the game language to read the classical Japanese or the Simplified Chinese and English translations.
+<details>
+<summary><strong>Read the original sources and translations</strong></summary>
 
 The 151 loading tip slots draw on 60 passages: 15 from [The Tale of Hōgen](sources/hogen.json), 15 from [The Tale of Heiji](sources/heiji.json) and 30 from [The Tale of the Heike](sources/heike.json). The chronicle events are original stories written for your dynasty.
 
 The source is [Kokubun Taikan, vol. 8](https://dl.ndl.go.jp/pid/991360), edited by Maruoka Katsura and Matsushita Daisaburō (Itakuraya Shobō, 1904). Each entry records the chapter, scan number, original text, translations and verification status. [Library record and public domain notice](https://dl.ndl.go.jp/api/iiif/991360/manifest.json).
 
-### Custom backgrounds and music
+</details>
 
-Both are optional. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), close the game and launcher, then open PowerShell in the project root. On first run, uv prepares Python 3.11+ and the script's dependencies.
+### Optional backgrounds and music
 
-**Optional right-aligned tips and fixed startup image.** To prepare these layouts, point the command below at your own CK3 `game` folder (the one containing `gui/`). It reads the game's files without editing them. Run it before building a fixed startup image, or after a CK3 update. Existing working layouts need no rebuild. Without it, tips use the game's layout and rotating backgrounds still work.
+For the optional tools, install [uv](https://docs.astral.sh/uv/getting-started/installation/), close CK3 and its launcher, and open PowerShell in the mod folder. On first use, uv prepares Python 3.11+ and the required packages.
+
+<details>
+<summary><strong>Place literary tips at the lower right or prepare a fixed startup image</strong></summary>
+
+To prepare these layouts, point the command below at your own CK3 `game` folder (the one containing `gui/`). It reads the game's files without editing them. Run it before building a fixed startup image, or after a CK3 update. Existing working layouts need no rebuild. Without it, tips use the game's layout and rotating backgrounds still work.
 
 ```powershell
 uv run --no-project python tools/build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
 ```
 
+</details>
+
 <details>
-<summary>Set a fixed startup image and a rotating set of loading screens</summary>
+<summary><strong>Set a fixed startup image and a rotating set of loading screens</strong></summary>
 
 1. Put PNG, JPEG, WebP, BMP or TIFF files under `assets/revise/`. Subfolders are included. Only if that directory is absent will the script use `assets/loading/`. It never mixes the two.
 2. For a fixed startup image, name it `平家一门.png` at the top of the active image folder. Supply at least one other distinct image for scenarios and saves. Without a designated image, startup and loading share the same random pool.
@@ -157,7 +177,7 @@ For a private launcher cover, put `thumbnail.png` (1024 × 1024) in the project 
 </details>
 
 <details>
-<summary>Import local music into the native CK3 player</summary>
+<summary><strong>Import local music into the native CK3 player</strong></summary>
 
 Use a dedicated album folder outside the project. Supply independently playable files you have permission to use, such as FLAC, MP3, WAV, OGG or M4A. The script scans subfolders without filtering by artist. It does not download music or decrypt NCM files.
 
@@ -180,7 +200,7 @@ In the native player, enable the category or individual tracks. Events can inter
 - Only the first audio stream is used. OGG Vorbis is copied, Vorbis in other containers is remuxed, and other audio is encoded with FFmpeg `libvorbis -q:a 6`. The script does not request a new sample rate, channel count or gain.
 - Titles come from `title` or the filename without its `Artist - ` prefix. Sorting uses disc number, track number and natural relative filename order. Missing disc tags use the [PCCG-02079 track list](https://vgmdb.net/album/115421) to identify the 13 tracks on disc two.
 - Matching sample rate, channel count and decoded PCM indicate a duplicate. Different recordings with the same title get a warning. Decode failures, silence, format mismatches and duration differences over 0.25 seconds are skipped. Unusual length or volume prompts a listening check.
-- `.work/tracks.json` stores probe results, hashes and levels. Don't edit `.work/`, `music/heike2021/`, `heike2021_*.txt` or `heike2021_l_*.yml` by hand.
+- `.work/tracks.json` stores probe results, hashes and levels. Don't edit this file, `music/heike2021/`, `heike2021_*.txt` or `heike2021_l_*.yml` by hand.
 
 </details>
 
@@ -189,7 +209,7 @@ In the native player, enable the category or individual tracks. Events can inter
 
 ## Compatibility
 
-Neither All Under Heaven nor Shogunate is required. If you use either, place **Josha Hissui** below it in the playset so it loads later. Check the order of any mods that replace entire music or loading screen directories.
+If other mods replace whole music or loading screen folders, check their order in your playset.
 
 | Symptom | What to check |
 | --- | --- |
@@ -203,9 +223,10 @@ Neither All Under Heaven nor Shogunate is required. If you use either, place **J
 
 ## Development
 
-Original, separable Python tools and tests use [MIT](LICENSES/MIT.txt). Original guides and badge artwork use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). **Neither license covers the mod as a whole**, its gameplay scripts, literary translations or third-party assets. See [Licenses](LICENSE.md) for attribution and reuse terms.
+[Contributing guide](CONTRIBUTING.md) · [Test commands](CONTRIBUTING.md#checks) · [Local Git privacy checks](CONTRIBUTING.md#local-git-privacy-checks)
 
-This unofficial, non-commercial mod is not affiliated with or endorsed by Paradox Interactive. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+<details>
+<summary><strong>Project files and local builds</strong></summary>
 
 **One checkout for play and distribution.** Edit the gameplay files in place. Change the mod version, name, tags and supported CK3 version only in [distribution/descriptor.mod](distribution/descriptor.mod). Close CK3 and its launcher, then run:
 
@@ -215,8 +236,6 @@ uv run --no-project python tools/build_release.py --sync-local
 
 This updates the local descriptor, Windows launcher registration and version badges, then builds a clean ZIP in `dist/`. It leaves local media and saves alone. Omit `--sync-local` to package only. Review rights before sharing; never upload the working directory or private Git history.
 
-Write commit subjects and bodies, annotated tag messages, and GitHub release titles and notes in English. Use `vMAJOR.MINOR.PATCH` for release tags. Keep the player guides and in-game text in all three languages.
-
 | Area | Files |
 | --- | --- |
 | Decisions and narrative | [Decisions](common/decisions/heike_decisions.txt) · [Events](events/heike_chronicle.txt) · [English text](localization/english/heike_chronicle_l_english.yml) |
@@ -224,8 +243,10 @@ Write commit subjects and bodies, annotated tag messages, and GitHub release tit
 | Balance | [Thresholds](common/script_values/heike_values.txt) · [Endings](common/scripted_triggers/heike_outcomes.txt) |
 | Literature and media | [Sources](sources/) · [Tips](tools/build_tips.py) · [Backgrounds](tools/build_screens.py) · [Music](tools/build.py) |
 
+</details>
+
 <details>
-<summary>Rebuild the tips in all three languages and run offline tests</summary>
+<summary><strong>Rebuild loading tips and run tests</strong></summary>
 
 Scan numbers refer to digital images, not printed pages. Set `verified: true` only after checking the original. The generator rejects duplicates and unverified entries but cannot proofread quotations.
 
@@ -233,8 +254,10 @@ Scan numbers refer to digital images, not printed pages. Set `verified: true` on
 # Regenerate all three languages after editing the sources
 uv run --no-project python tools/build_tips.py
 
-# Test ending thresholds, background installation and removal, and audio import
+# Test the chronicle, layouts, packaging, backgrounds and audio
 uv run --no-project python tests/test_chronicle.py
+uv run --no-project python tests/test_gui.py
+uv run --no-project python tests/test_release.py
 uv run tests/test_screens.py
 uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py
 ```
@@ -244,7 +267,7 @@ The ending tests read the actual triggers without simulating the game engine. Th
 </details>
 
 <details>
-<summary>In-game checks and log search</summary>
+<summary><strong>In-game checks and log search</strong></summary>
 
 Start with a separate test save and only this mod enabled. Repeat with your usual playset, All Under Heaven and Shogunate separately.
 
@@ -261,3 +284,13 @@ Select-String -LiteralPath "$ck3\logs\error.log" -Pattern 'heike|JoushaHissui|LO
 ```
 
 </details>
+
+## Licenses and credits
+
+Original, separable Python tools and tests use [MIT](LICENSES/MIT.txt). Original guides and badge artwork use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). **Neither license covers the mod as a whole**, its gameplay scripts, literary translations or third-party assets. See [Licenses](LICENSE.md) for attribution and reuse terms.
+
+This is an unofficial, non-commercial mod. Paradox Interactive does not sponsor or endorse it. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Changelog](CHANGELOG.md)
+
+---
+
+<p align="center"><em>When the biwa sounds again, I too will be one of the ancestors in the tale.</em></p>

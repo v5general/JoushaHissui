@@ -57,6 +57,23 @@ class PrivacyTest(unittest.TestCase):
             self.git('commit', '-qm', 'Test', blocked=True)
             self.git('restore', '--staged', name)
 
+    def test_banner_exceptions_require_the_reviewed_bytes_and_path(self):
+        source = Path(__file__).resolve().parents[1] / 'docs/banners'
+        banners = self.root / 'docs/banners'
+        banners.mkdir(parents=True)
+        for name in ('checksums.json', 'spring.gif'):
+            shutil.copyfile(source / name, banners / name)
+        self.git('add', 'docs')
+        (banners / 'checksums.json').write_text('{}', 'utf-8')
+        self.git('commit', '-qm', 'Approved banner')
+        self.git('push', '-q', 'origin', 'main')
+        data = (banners / 'spring.gif').read_bytes()
+        for name, payload in [('private.gif', data), ('autumn.gif', data), ('spring.gif', data + b'private')]:
+            (banners / name).write_bytes(payload)
+            self.git('add', '-f', 'docs/banners/' + name)
+            self.git('commit', '-qm', 'Unapproved image', blocked=True)
+            self.git('restore', '--staged', 'docs/banners/' + name)
+
     def test_new_branch_and_tag_do_not_hide_deleted_private_file(self):
         self.git('push', '-q', 'origin', 'main')
         (self.root / 'secret.pem').touch()

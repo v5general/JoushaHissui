@@ -1,53 +1,68 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/banners/autumn-still.gif">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/banners/spring-still.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banners/autumn.gif">
+  <img src="docs/banners/spring.gif" width="100%" alt="剃髪した法師が琵琶を膝に置き、海の向こうの都を望む。春の日に白紙だった巻物は、法師が年老いた秋の夜、一門の物語で埋まっている。">
+</picture>
 <h1 align="center">盛者必衰 · Josha Hissui</h1>
 
-<p align="center">
-  <em>Jōsha Hissui — The Impermanence of All Things</em><br>
-  『平家物語』にならい、Crusader Kings III であなたの一門の盛衰を語り継ぐ。
-</p>
-
-<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
+<p align="center"><em>客は琵琶を膝に置き、どの代の祖先の話を望むかと尋ねた。私はその前に白い紙を一枚置いた。</em></p>
 
 <p align="center">
-  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="Mod のバージョン"></a>
+  <a href="CHANGELOG.md"><img src="docs/badges/version.svg" alt="Mod のバージョン"></a>
   <a href="#導入手順"><img src="docs/badges/ck3.svg" alt="対応する CK3 のバージョン"></a>
   <a href="#五つの結末"><img src="docs/badges/endings.svg" alt="5 つの結末"></a>
   <a href="#軍記と演出"><img src="docs/badges/passages.svg" alt="軍記から 60 節"></a>
 </p>
 
-<p align="center"><a href="#導入手順">導入手順</a> &nbsp;·&nbsp; <a href="#一門の盛衰">一門の盛衰</a> &nbsp;·&nbsp; <a href="#五つの結末">五つの結末</a> &nbsp;·&nbsp; <a href="#軍記と演出">軍記と演出</a> &nbsp;·&nbsp; <a href="#互換性と対処法">互換性と対処法</a> &nbsp;·&nbsp; <a href="#開発と検証">開発と検証</a> &nbsp;·&nbsp; <a href="LICENSE.md">ライセンス</a></p>
+<p align="center">
+  『平家物語』にならい、Crusader Kings III で一門の盛衰を語り継ぐ Mod です。
+</p>
+
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
+
+<p align="center"><a href="#導入手順">導入手順</a> &nbsp;·&nbsp; <a href="#一門の盛衰">遊び方</a> &nbsp;·&nbsp; <a href="#軍記と演出">軍記と演出</a> &nbsp;·&nbsp; <a href="#互換性と対処法">FAQ</a> &nbsp;·&nbsp; <a href="#開発と検証">開発に参加</a> &nbsp;·&nbsp; <a href="LICENSE.md">ライセンス</a></p>
 
 ---
 
-> 客は琵琶を膝に置き、どの代の祖先の話を望むかと尋ねた。私はその前に白い紙を一枚置いた。
+**王冠を失えば、一門の物語も終わるのでしょうか。** 跡継ぎの手元には、わずか一郡。けれど海峡の向こうでは、遠縁の者が一国を守っています。琵琶法師は、そのどちらも同じ巻に書き留めます。
 
-祖父が勝ち取った王冠は、三代目の今、よその一族の手にある。都も失った。それでも、海峡の向こうでは二つの分家がそれぞれの所領を守っている。ここで筆を置くか。それとも、次の代に旧都奪還の望みを託すか。
-
-『盛者必衰』は、**分家を含む一門の歩みを、世代を越えて書き継ぐ** Mod です。一族に属する人物なら、土地や文化、史実の家柄を問わず始められます。琵琶法師の役目は、起きたことを語ること。物語を悲劇で終わらせるために、戦を起こしたり、当主の命を縮めたりはしません。
+記録を始めた日から、分家を含む一門の歩みを代々書き継ぎます。戦の行方は記しても、物語のために敗戦を仕組むことはありません。やがて[五つの結末](#五つの結末)のいずれかで筆を置くか、次の一頁を子孫に託すかはあなた次第。終章の後もゲームは続きます。
 
 ## 導入手順
 
-**一門の盛衰を記録し、ロード画面で軍記を読むだけなら、Python も音源も画像も不要です。** 以下は Windows 版 CK3 1.21.2（Florin）でのローカル導入手順です。
+**CK3 1.21.x · Windows**。一門の記録とロード画面の軍記に Python や手持ちの素材は不要です。All Under Heaven や Shogunate がなくても遊べます。
 
-1. ゲームと Paradox Launcher を終了します。配布用 ZIP を `C:\Mods\JoushaHissui` などの固定の場所に展開します。`common/` と `events/` のある場所が Mod のルートです。
-2. 配布用 ZIP には標準の背景を使う `descriptor.mod` が入っています。**ソースから新規導入する場合のみ**、[distribution/descriptor.mod](distribution/descriptor.mod) を同じ名前でルートにコピーします。既存のローカル設定は上書きしないでください。
-3. ルートの `descriptor.mod` を Windows の「ドキュメント」内の `Paradox Interactive\Crusader Kings III\mod` にコピーし、コピー先の名前を `JoushaHissui.mod` に変えます。
-4. **コピー先のファイル**の末尾に改行を入れ、実際のフォルダーのパスを追記します。区切りには `/` を使います。
+<details>
+<summary><strong>以前のセーブで遊ぶ方へ：再インストールは不要です</strong></summary>
+
+導入先、登録ファイル名、手元の素材、プレイセットの順序はそのままにしてください。配布用 ZIP で上書きしたり、二重に有効化したりしないでください。旧名の Mod が不足と表示されたら、現在の登録先が以前と同じフォルダーかを確認します。読み込んだら「一門の盛衰を顧みる」で開始日を確かめ、別名で保存してください。
+
+</details>
+
+### 初めて導入する場合
+
+1. **Mod のフォルダーを決めます。** CK3 とランチャーを終了し、GitHub の **Code → Download ZIP** から入手したファイルを展開します。`common/` と `events/` があるフォルダーを `C:\Mods\JoushaHissui` などの固定の場所に置きます。
+2. **直下の `descriptor.mod` を確認します。** なければ [distribution/descriptor.mod](distribution/descriptor.mod) をそこにコピーします。配布ツールで作成した ZIP には最初から入っています。既存の設定は上書きしないでください。
+3. **ランチャーに登録します。** 直下の `descriptor.mod` を Windows の「ドキュメント」にある `Paradox Interactive\Crusader Kings III\mod` にコピーします。**コピー先のファイル**を `JoushaHissui.mod` に改名し、末尾に実際の導入先を 1 行追記します。区切りは `/` です。
 
    ```text
    path="C:/Mods/JoushaHissui"
    ```
 
-5. ランチャーのインストール済み Mod 一覧で **盛者必衰 | Josha Hissui** を探し、使用するプレイセットに追加して有効にします。ゲーム内で **ディシジョン → 盛者必衰の物語を始める → 琵琶法師を招こう** を選びます。
+4. **Mod を有効にします。** ランチャーのインストール済み Mod 一覧から **盛者必衰 | Josha Hissui** を使用中のプレイセットに追加し、有効にします。All Under Heaven や Shogunate と併用する場合は、その下に置きます。
 
-「琵琶の初音」が表示されたら、記録の始まりです。ロード画面の軍記だけを読みたい場合は、ディシジョンを実行する必要はありません。
+### 最初の一巻を開く
 
-**以前のセーブを続ける場合**は、導入先、登録ファイル名、素材、プレイセットの順序を変えないでください。配布用 ZIP で上書きしたり、二重に有効化したりしないでください。イベント ID と一門の変数は変わりません。改名前のセーブでは旧名の Mod が不足と表示される場合があります。使用中の Mod を確認してから読み込み、一門の記録を確かめて別名で保存してください。
+一族に属する人物なら、マップや文化を問わず始められます。**ディシジョン → 盛者必衰の物語を始める → 琵琶法師を招こう** を選び、「琵琶の初音」が表示されれば記録開始です。ロード画面で軍記を読むだけなら、この操作は不要です。
 
 ## 一門の盛衰
 
-### 誰の物語を記すのか
+> 今宵、琵琶法師が先の一節をもう一度弾いた。指づかいは同じなのに、音は違って聞こえた。
+>
+> ――「無常の兆し」
 
-記録は**分家を含む一族全体**のものです。跡継ぎの手元には伯爵領が一つしかなくても、遠縁の者が治める王国は一門の勢力に数えられます。同じ一族の後継者ならそのまま続きを書けますが、別の一族に移っても以前の記録は引き継がれません。マルチプレイでは同族のプレイヤーが一つの記録を共有し、誰でも終章を選べます。
+代替わりや敗戦の後は、**ディシジョン → 一門の盛衰を顧みる** で、記録開始時・最盛期・現在の勢力を比べてみてください。費用も待ち時間もなく、何度開いても年数は増えません。
 
 | 章 | 記録されること |
 | --- | --- |
@@ -56,17 +71,12 @@
 | 無常の兆し | 当主の死、継承争い、敗戦、領土の縮小など、最盛期を迎えてから最初の変事が起きます。以後は変事の前に記した最盛期が比較の基準です。 |
 | 一門都落ち | 2 回続けて年次集計で旧都が一族の支配下にないと確認されます。後に奪還すれば、都落ちと帰還の両方が記録に残ります。 |
 
-### いつ筆を置くか
-
-**ディシジョン → 一門の盛衰を顧みる** から、いつでも巻物を開けます。費用も待ち時間もありません。
-
-- **一門の歩みを見る。** 最初のページで開始時、最盛期、現在の勢力を比べ、旧都、最盛期の主位、最大の領域、所領の減少率を確認できます。
-- **転機を振り返る。** 「変事と結末」には、これまでの危機、旧都の支配状況、各結末の条件を何年続けて満たしているかが表示されます。巻物を開くと現状が更新されますが、年数は増えません。
-- **書き続けるか、終章を選ぶ。** 条件がそろうと「これを終章とする。」を選べます。ひとまず巻を閉じて、続きを見届けることもできます。情勢が変われば選べる結末も変わります。終章を迎えてもゲームは続きます。
-- **新たに書き始める。** 最初のページで「記録を打ち切る」を選び、確認すると結末を定めずに終了します。次に始めるときは、その日の一族の姿が出発点です。
+- **代替わりしても続く？** 同じ一族の跡継ぎなら続きを書けます。別の一族に移ると記録は引き継がれません。マルチプレイでは同族が一巻を共有し、誰でも終章を選べます。
+- **結末まであと何年？** 「変事と結末」で過去の危機、旧都の支配状況、条件を満たした連続年数を確認できます。今は巻を閉じて待つこともできますが、情勢が変われば選べる結末も変わります。
+- **書き終えるには？** 条件がそろったら「これを終章とする。」を選びます。結末を定めずにやり直すには、最初のページで「記録を打ち切る」を選び、確認します。次に始める日の一門の姿が新たな出発点です。
 
 <details>
-<summary>郡の数え方、最盛期、都落ち、重大な危機の判定</summary>
+<summary><strong>郡の数え方、最盛期、都落ち、重大な危機の判定</strong></summary>
 
 **一族の領域**は所領を持つ伯爵以上の領主を対象に数えます。同族の王に仕える公爵も領主の一人ですが、支配下の郡を重複して数えることはありません。互いに従属しない領域の数は、家系図上の分家の数ではなく、主従関係で決まります。
 
@@ -92,7 +102,7 @@
 王冠を失っても、異郷で一門を再興する道が残されています。あるいは、いつまでも栄華を守り抜き、衰亡を語る日を待つ琵琶法師に負けを認めさせることもできます。
 
 <details>
-<summary>結末の名前と条件をすべて見る（ネタバレあり）</summary>
+<summary><strong>結末の名前と条件をすべて見る（ネタバレあり）</strong></summary>
 
 「残存率」は最盛期の郡数に対する現在の郡数の割合です。年数は条件を満たし続けた年次集計の回数で、終章を選んだときにも条件を確認します。
 
@@ -110,26 +120,34 @@
 
 ## 軍記と演出
 
-### ロード画面で読む軍記物語
+シナリオ開始時やセーブの読み込み中に、書名・巻章を添えた軍記の一節が表示されます。起動直後には表示されません。ゲームの言語に合わせて、日本語の原文、簡体字中国語訳、英訳を読めます。
 
-シナリオ開始時やセーブデータの読み込み中に、ロード画面に軍記の一節と書名・巻章が表示されます。起動直後の初期化画面には表示されません。ゲームの言語を切り替えると、日本語の原文、簡体字中国語訳、英訳を読めます。
+<details>
+<summary><strong>収録作品と底本を見る</strong></summary>
 
 [『保元物語』](sources/hogen.json) から 15 節、[『平治物語』](sources/heiji.json) から 15 節、[『平家物語』](sources/heike.json) から 30 節。計 60 節をゲーム内の 151 個のヒント枠に割り当てています。一門の盛衰を描くイベントは、プレイヤーのために書き下ろした物語です。
 
 底本は丸岡桂・松下大三郎共編[『國文大觀』第八巻](https://dl.ndl.go.jp/pid/991360)（板倉屋書房、明治 37 年刊）。各項目に巻章、画像番号、原文、訳文、照合状況を記録しています。[書誌情報と著作権の表示](https://dl.ndl.go.jp/api/iiif/991360/manifest.json)
 
-### 背景と音楽の設定
+</details>
 
-どちらも任意です。[uv](https://docs.astral.sh/uv/getting-started/installation/) を導入し、ゲームとランチャーを閉じて、プロジェクト直下で PowerShell を開きます。初回実行時に uv が Python 3.11 以降と必要なライブラリを用意します。
+### 背景と音楽の設定（任意）
 
-**任意：右下の軍記表示と起動画像の固定。** 下のパスを CK3 の `gui/` が入っている `game` フォルダーに置き換えます。初めて起動画像を固定する前や CK3 更新後に実行します。ゲーム本体には書き込まず、必要な画面を手元で生成します。今の画面が使えるなら再生成は不要です。実行しなくても、標準のレイアウトで軍記を読め、ランダム背景も使えます。
+以下はすべて任意です。[uv](https://docs.astral.sh/uv/getting-started/installation/) を導入し、ゲームとランチャーを閉じて Mod 直下で PowerShell を開きます。初回実行時に uv が Python 3.11 以降と必要なライブラリを用意します。
+
+<details>
+<summary><strong>軍記を右下に表示する・起動画像の固定に必要な画面を作る</strong></summary>
+
+下のパスを CK3 の `gui/` が入っている `game` フォルダーに置き換えます。初めて起動画像を固定する前や CK3 更新後に実行します。ゲーム本体には書き込まず、必要な画面を手元で生成します。今の画面が使えるなら再生成は不要です。実行しなくても、標準のレイアウトで軍記を読め、ランダム背景も使えます。
 
 ```powershell
 uv run --no-project python tools/build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
 ```
 
+</details>
+
 <details>
-<summary>起動時の一枚を固定し、ロード時の背景をランダムにする</summary>
+<summary><strong>起動時の一枚を固定し、ロード時の背景をランダムにする</strong></summary>
 
 1. `assets/revise/` に画像を置きます。サブフォルダーも対象です。このフォルダーが存在しない場合だけ `assets/loading/` を読み込みます。両方の画像が混ざることはありません。対応形式は PNG、JPEG、WebP、BMP、TIFF です。
 2. 起動時の一枚を固定するには、使用する画像フォルダーの直下に `平家一门.png` という名前で置きます。ファイル名の「门」は簡体字です。シナリオやセーブ用には別の画像を少なくとも 1 枚用意します。指定がなければ、起動時も同じ画像群からランダムに選ばれます。
@@ -158,7 +176,7 @@ uv run tools/build_screens.py --remove
 </details>
 
 <details>
-<summary>手元の音楽を CK3 標準のプレイヤーに取り込む</summary>
+<summary><strong>手元の音楽を CK3 標準のプレイヤーに取り込む</strong></summary>
 
 プロジェクトの外にアルバム専用のフォルダーを用意し、利用する権利があり単独で再生できる FLAC、MP3、WAV、OGG、M4A などの音源を入れます。アーティスト名では絞り込まず、サブフォルダーも検索します。音楽のダウンロードや NCM の復号は行いません。
 
@@ -181,7 +199,7 @@ uv run tools/build.py "$HOME\Music\CK3-OST" --install
 - 各ファイルの最初の音声ストリームだけを使います。OGG Vorbis はそのままコピーし、他のコンテナに入った Vorbis は再格納のみ、それ以外は FFmpeg `libvorbis -q:a 6` で変換します。サンプルレート、チャンネル数、ゲインは変更指定しません。
 - 曲名には `title` を優先し、なければファイル名から「アーティスト - 」を除いて使います。ディスク番号、曲番号、相対ファイル名の自然順で並べます。ディスク番号がない場合は [PCCG-02079 の曲目表](https://vgmdb.net/album/115421) を参照して 2 枚目の 13 曲を識別します。
 - サンプルレート、チャンネル数、復号後の PCM が一致する曲は一つにまとめます。同名で音声が異なる場合は警告します。デコード失敗、無音、形式不一致、長さの差が 0.25 秒を超えるものは除外し、長さや音量が極端な曲は試聴を促します。
-- `.work/tracks.json` に解析結果、ハッシュ、音量を保存します。`.work/`、`music/heike2021/`、生成された `heike2021_*.txt` と `heike2021_l_*.yml` は直接編集しないでください。
+- `.work/tracks.json` に解析結果、ハッシュ、音量を保存します。このファイル、`music/heike2021/`、生成された `heike2021_*.txt` と `heike2021_l_*.yml` は直接編集しないでください。
 
 </details>
 
@@ -190,7 +208,7 @@ uv run tools/build.py "$HOME\Music\CK3-OST" --install
 
 ## 互換性と対処法
 
-All Under Heaven や Shogunate は必須ではありません。どちらかと併用する場合は、プレイセットで **盛者必衰をその下**に置き、後から読み込ませます。音楽や背景のフォルダー全体を差し替える別の Mod がある場合も順序を確認してください。
+音楽や背景のフォルダーを丸ごと差し替える Mod がある場合は、プレイセットの順序を確認してください。
 
 | 症状 | 確認すること |
 | --- | --- |
@@ -204,9 +222,10 @@ All Under Heaven や Shogunate は必須ではありません。どちらかと�
 
 ## 開発と検証
 
-独立して利用できる自作の Python ツールとテストには [MIT](LICENSES/MIT.txt) を、独自に作成したガイドとバッジには [CC BY 4.0](LICENSES/CC-BY-4.0.txt) を適用します。**いずれも Mod 全体には適用されません。** ゲーム内のスクリプト、軍記の翻訳、第三者の素材も対象外です。クレジット表記と再利用の条件は[ライセンス](LICENSE.md)をご覧ください。
+[貢献ガイド](CONTRIBUTING.md) · [テスト手順](CONTRIBUTING.md#checks) · [手元の Git でのプライバシー検査](CONTRIBUTING.md#local-git-privacy-checks)
 
-本作は非公式・非営利の Mod です。Paradox Interactive との提携や同社の公認はありません。[第三者の権利](THIRD_PARTY_NOTICES.md) · [貢献ガイド](CONTRIBUTING.md) · [変更履歴](CHANGELOG.md)
+<details>
+<summary><strong>ファイル構成、設定の同期と配布用 ZIP の作成</strong></summary>
 
 **プレイと配布に同じ作業フォルダーを使います。** ゲーム内容はその場で編集します。バージョン、名前、タグ、対応する CK3 のバージョンは [distribution/descriptor.mod](distribution/descriptor.mod) だけで変更します。ゲームとランチャーを終了してから実行してください。
 
@@ -216,8 +235,6 @@ uv run --no-project python tools/build_release.py --sync-local
 
 ローカルの設定、Windows のランチャー登録、バージョンバッジを同期し、`dist/` に配布用 ZIP を作成します。素材とセーブには触れません。ZIP だけを作る場合は `--sync-local` を省きます。共有前に内容と権利を確認し、作業フォルダーや非公開の Git 履歴は公開しないでください。
 
-コミットの件名と本文、タグの注釈、GitHub リリースのタイトルとリリースノートは英語で記述します。バージョンタグは `vMAJOR.MINOR.PATCH` 形式とし、プレイヤー向けガイドとゲーム内テキストは引き続き英語・簡体字中国語・日本語の 3 言語で提供します。
-
 | 項目 | 関連ファイル |
 | --- | --- |
 | ディシジョンと物語 | [開始と振り返り](common/decisions/heike_decisions.txt) · [イベント](events/heike_chronicle.txt) · [日本語テキスト](localization/japanese/heike_chronicle_l_japanese.yml) |
@@ -225,8 +242,10 @@ uv run --no-project python tools/build_release.py --sync-local
 | 結末の調整 | [しきい値](common/script_values/heike_values.txt) · [結末の条件](common/scripted_triggers/heike_outcomes.txt) |
 | 軍記と演出 | [出典](sources/) · [ヒント生成](tools/build_tips.py) · [背景](tools/build_screens.py) · [音楽](tools/build.py) |
 
+</details>
+
 <details>
-<summary>3 言語のヒントの再生成とオフラインテスト</summary>
+<summary><strong>3 言語のヒントの再生成とテスト</strong></summary>
 
 画像番号はデジタル資料のコマ番号で、印刷されたページ番号ではありません。必ず底本と照合してから `verified: true` を設定します。生成スクリプトは重複や未照合の項目を拒否しますが、本文の校合は人の手で行います。
 
@@ -234,8 +253,10 @@ uv run --no-project python tools/build_release.py --sync-local
 # 引文の更新後に 3 言語のヒントを再生成
 uv run --no-project python tools/build_tips.py
 
-# 結末の境界条件、背景の生成と削除、音声の取り込みを検証
+# 結末、画面、配布用 ZIP、背景、音源の取り込みを検証
 uv run --no-project python tests/test_chronicle.py
+uv run --no-project python tests/test_gui.py
+uv run --no-project python tests/test_release.py
 uv run tests/test_screens.py
 uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py
 ```
@@ -245,7 +266,7 @@ uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py
 </details>
 
 <details>
-<summary>ゲーム内の確認項目とログの検索</summary>
+<summary><strong>ゲーム内の確認項目とログの検索</strong></summary>
 
 まずこの Mod だけを有効にしたプレイセットと検証用のセーブデータを使います。その後、普段のプレイセット、All Under Heaven、Shogunate との組み合わせを個別に試します。
 
@@ -262,3 +283,13 @@ Select-String -LiteralPath "$ck3\logs\error.log" -Pattern 'heike|JoushaHissui|LO
 ```
 
 </details>
+
+## ライセンスとクレジット
+
+独立して利用できる自作の Python ツールとテストには [MIT](LICENSES/MIT.txt) を、独自に作成したガイドとバッジには [CC BY 4.0](LICENSES/CC-BY-4.0.txt) を適用します。**いずれも Mod 全体には適用されません。** ゲーム内のスクリプト、軍記の翻訳、第三者の素材も対象外です。クレジット表記と再利用の条件は[ライセンス](LICENSE.md)をご覧ください。
+
+本作は非公式・非営利の Mod です。Paradox Interactive との提携や同社の公認はありません。 [第三者の権利](THIRD_PARTY_NOTICES.md) · [変更履歴](CHANGELOG.md)
+
+---
+
+<p align="center"><em>次に琵琶が鳴るとき、私もまた、語り継がれる先祖の一人になる。</em></p>

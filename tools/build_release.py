@@ -1,5 +1,7 @@
 """Package the public CK3 mod and its sources, never the local installation."""
 import argparse
+import hashlib
+import json
 import re
 import sys
 import tempfile
@@ -11,6 +13,9 @@ from build_descriptor import TEMPLATE, apply_edits, launcher_directory, local_ed
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = 'JoushaHissui'
+BANNER_SUMS = 'docs/banners/checksums.json'
+BANNERS = ('docs/banners/spring.gif', 'docs/banners/autumn.gif',
+           'docs/banners/spring-still.gif', 'docs/banners/autumn-still.gif')
 
 # Never glob a working installation, even under common/ or localization/.
 FILES = (
@@ -28,6 +33,7 @@ FILES = (
       for prefix in ('heike_chronicle', 'replace/heike_tips')),
     'sources/heiji.json', 'sources/heike.json', 'sources/hogen.json',
     'README.md', 'README.ja.md', 'README.zh-CN.md',
+    BANNER_SUMS, *BANNERS,
     'LICENSE.md', 'LICENSES/MIT.txt', 'LICENSES/CC-BY-4.0.txt',
     'THIRD_PARTY_NOTICES.md', 'CONTRIBUTING.md', 'CHANGELOG.md',
     'docs/badges/ck3.svg', 'docs/badges/endings.svg',
@@ -52,6 +58,11 @@ def read_source(root, name):
     if not path.is_file():
         raise ValueError(f'Missing regular release file: {name}')
     data = path.read_bytes()
+    if name in BANNERS:
+        approved = json.loads(read_source(root, BANNER_SUMS))
+        if hashlib.sha256(data).hexdigest() != approved.get(path.name):
+            raise ValueError(f'Unapproved README banner: {name}')
+        return data
     try:
         text = data.decode('utf-8-sig')
     except UnicodeDecodeError as error:

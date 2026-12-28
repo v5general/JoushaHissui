@@ -17,6 +17,8 @@ From the root of a trusted clone, run `uv run --no-project python tools/git_priv
 
 Store the local album path only in `.work/music-source.txt`; never commit that file. The checks are local safeguards, not a guarantee: review staged changes and do not bypass hooks. They do not cover browser uploads, Workshop uploads or other clones.
 
+The only GIF exceptions are the four reviewed README banners in `docs/banners/`. Both the hooks and the ZIP builder check their SHA-256 digests against `checksums.json` in that directory. Do not replace them with personal artwork or regenerate checksums to bypass review.
+
 ## Checks
 
 Run from the project root with [uv](https://docs.astral.sh/uv/) and Python 3.11 or later. The image and audio tests use separate dependencies; no personal assets or game files are required.

@@ -1,53 +1,69 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/banners/autumn-still.gif">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/banners/spring-still.gif">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banners/autumn.gif">
+  <img src="docs/banners/spring.gif" width="100%" alt="剃发的琵琶法师把琴搁在膝上，隔海望向故都。春日，案头是一张白纸；秋夜，法师已老，纸上写满了一门的故事。">
+</picture>
+
 <h1 align="center">盛者必衰 · Josha Hissui</h1>
 
-<p align="center">
-  <em>Jōsha Hissui — The Impermanence of All Things</em><br>
-  以《平家物语》为灵感，记录你在《十字军之王 III》中的一门兴亡。
-</p>
-
-<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
+<p align="center"><em>来客将琵琶横在膝上，问我想听哪一代先人的事。我把一张白纸放在他面前。</em></p>
 
 <p align="center">
-  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="模组版本"></a>
+  <a href="CHANGELOG.md"><img src="docs/badges/version.svg" alt="模组版本"></a>
   <a href="#快速安装"><img src="docs/badges/ck3.svg" alt="支持的 CK3 版本"></a>
   <a href="#五种结局"><img src="docs/badges/endings.svg" alt="5 种结局"></a>
   <a href="#文学与视听"><img src="docs/badges/passages.svg" alt="60 则摘句"></a>
 </p>
 
-<p align="center"><a href="#快速安装">快速安装</a> &nbsp;·&nbsp; <a href="#宗族兴亡录">宗族兴亡录</a> &nbsp;·&nbsp; <a href="#五种结局">五种结局</a> &nbsp;·&nbsp; <a href="#文学与视听">文学与视听</a> &nbsp;·&nbsp; <a href="#兼容与排错">兼容与排错</a> &nbsp;·&nbsp; <a href="#开发与验证">开发与验证</a> &nbsp;·&nbsp; <a href="LICENSE.md">许可协议</a></p>
+<p align="center">
+  以《平家物语》为灵感，在《十字军之王 III》中写下你这一门的兴亡。
+</p>
+
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
+
+<p align="center"><a href="#快速安装">快速安装</a> &nbsp;·&nbsp; <a href="#宗族兴亡录">怎么玩</a> &nbsp;·&nbsp; <a href="#文学与视听">文学与视听</a> &nbsp;·&nbsp; <a href="#兼容与排错">常见问题</a> &nbsp;·&nbsp; <a href="#开发与验证">参与开发</a> &nbsp;·&nbsp; <a href="LICENSE.md">许可协议</a></p>
 
 ---
 
-> 来客将琵琶横在膝上，问我想听哪一代先人的事。我把一张白纸放在他面前。
+**王冠旁落，一门的故事就讲完了吗？** 继承人手里只剩一郡，可海峡对岸的远亲还守着一个王国。琵琶法师把两边都记进了同一卷。
 
-祖父打下的王国传到第三代，王冠旁落，故都也已易主。可海峡对岸的两个分家还各自握着一片领地。此时合卷，还是让下一代把故都夺回来？
-
-这部**宗族兴亡录**从你开卷的那一天写起。你可以从任意有宗族的角色开始，不限地图、文化或历史家族。琵琶法师只记录发生过的事，不会为了应验书名，替你安排一场败仗。
+从你开卷的那一天起，兴亡录便跟着整个宗族走，分家也不例外。它记下你打过的仗，却不会为了应验书名，替你安排一场败仗。等到可以收笔时，你可以选定[五种结局](#五种结局)中的一种，也可以把下一页留给后人。写完终章，游戏仍会继续。
 
 ## 快速安装
 
-**只玩宗族挑战、阅读加载提示，不需要 Python、音乐或图片。** 以下为 Windows 本地安装步骤，游戏版本以 CK3 1.21.2 为准。
+**CK3 1.21.x · Windows**。无需 Python 或自备素材，即可体验宗族挑战和文学加载提示。不依赖《东方王朝》或 Shogunate。
 
-1. 关闭游戏和 Paradox Launcher。将干净发行包解压到固定位置，例如 `C:\Mods\JoushaHissui`。包含 `common/` 和 `events/` 的目录就是 Mod 根目录。
-2. 发行包已带有使用原版背景的 `descriptor.mod`。**仅在首次从源码安装时**，把 [distribution/descriptor.mod](distribution/descriptor.mod) 复制到项目根目录，文件名仍为 `descriptor.mod`。不要覆盖已有的本地配置。
-3. 将根目录的 `descriptor.mod` 复制到 Windows「文档」下的 `Paradox Interactive\Crusader Kings III\mod` 目录，副本改名为 `JoushaHissui.mod`。
-4. 在**副本**末尾另起一行写入实际项目路径，使用正斜杠。例如：
+<details>
+<summary><strong>继续旧存档？无需重装，先看这里</strong></summary>
+
+保留原安装目录、启动器注册文件名、私人素材和播放集顺序。不要用干净发行包覆盖现有安装，也不要同时启用两份。旧档若提示缺少更名前的 Mod，先核对当前启用的条目是否指向原目录。读档后打开「回顾一门兴亡」，核对开卷日期，再另存新档。
+
+</details>
+
+### 首次安装
+
+1. **找到 Mod 根目录。** 关闭 CK3 和启动器。在 GitHub 选择 **Code → Download ZIP**，解压后把含有 `common/` 和 `events/` 的那一层目录放到固定位置，例如 `C:\Mods\JoushaHissui`。
+2. **检查根目录有没有 `descriptor.mod`。** 没有就把 [distribution/descriptor.mod](distribution/descriptor.mod) 复制到根目录。打包工具生成的 ZIP 已经带有这个文件，已有配置不要覆盖。
+3. **让启动器找到它。** 把根目录的 `descriptor.mod` 复制到 Windows「文档」下的 `Paradox Interactive\Crusader Kings III\mod`，将**副本**改名为 `JoushaHissui.mod`。在副本末尾另起一行，写入实际的 Mod 根目录，路径用正斜杠：
 
    ```text
    path="C:/Mods/JoushaHissui"
    ```
 
-5. 打开启动器，在「所有已安装 Mod」中找到 **盛者必衰 | Josha Hissui**，加入当前播放集并启用。进入游戏，打开 **决议 → 开启盛者必衰 → 请琵琶法师入座**。
+4. **启用 Mod。** 在启动器「所有已安装 Mod」中找到 **盛者必衰 | Josha Hissui**，加入当前播放集并启用。若同时使用《东方王朝》或 Shogunate，把本 Mod 排在它下方。
 
-看到「琵琶初响」就表示兴亡录已开卷。英文界面的开启决议叫 **Begin Josha Hissui**。只想阅读加载提示，可以跳过游戏内决议。
+### 开启第一卷
 
-**继续旧存档？** 保留原来的安装目录、注册文件名、素材和播放集顺序。不要用干净发行包覆盖私人版，也不要同时启用两份。事件 ID 与宗族变量不变。更名前保存的旧档可能提示缺少旧文件名；请先核对启用的 Mod，进入游戏后回顾一门兴亡，确认无误再另存新档。
+选择任意有宗族的角色，不限地图或文化。打开 **决议 → 开启盛者必衰 → 请琵琶法师入座**。看到「琵琶初响」，兴亡录就已开卷。只想读加载画面上的文学摘句，可以跳过这项决议。
 
 ## 宗族兴亡录
 
-### 一部兴亡录，记谁的故事？
+> 今夜，琵琶法师把先前的一段重弹了一遍。指法未变，听来却已不同。
+>
+> ——「无常之兆」
 
-记录跟着**整个宗族**走，包括分家。继承人只剩一个伯爵领时，远亲手里的王国仍算一门的基业。同宗继位会接着写；换到别的宗族，旧记录不会跟过去。多人同宗共用一卷，任何一位同宗玩家都能为它收笔。
+继位或兵败后，打开 **决议 → 回顾一门兴亡**，就能把开卷、鼎盛和当下的家业放在一起看。回顾不花费资源，没有冷却时间，也不会多算一年。
 
 | 篇章 | 游戏中发生了什么 |
 | --- | --- |
@@ -56,17 +72,12 @@
 | 无常之兆 | 主君离世、同宗争位、兵败或失地等变故第一次出现。从此，后人都与变故前的鼎盛时期相比。 |
 | 一门离都 | 连续两次年度清点发现故都已不归本族统治。日后若能收复，卷中会同时留下离都和归来的记录。 |
 
-### 何时收笔？
-
-随时打开 **决议 → 回顾一门兴亡**，无需花费，也没有冷却时间。
-
-- **看家业**：在首页对照起始、鼎盛和当下的实力，查看故都、鼎盛主位、最大辖区和失地比例。
-- **看转机**：进入「变故与结局」，查看发生过的危机、故都归属和各条结局已连续满足的年数。回顾会刷新现状，但多点几次不会多算一年。
-- **续写或结算**：满足条件后，可以选「就以此为终章」，也可以合卷继续玩。局势变了，可选结局也会变。结算只结束这部兴亡录，不会结束游戏。
-- **另起一卷**：在回顾首页选择「中止这部兴亡录」并确认，不判结局。下次开启时，从当时的家业重新记起。
+- **换了继承人，记录还在吗？** 同宗继位接着写，换到其他宗族则不会带走旧卷。多人同宗共用一卷，任何一位同宗玩家都能收笔。
+- **离结局还差几年？** 在「变故与结局」中查看历次危机、故都归属和连续达标年数。可以暂且合卷，但局势一变，今天能选的结局也可能消失。
+- **怎么收笔或重开？** 达成条件后选择「就以此为终章」。若想不判结局就重开，在回顾首页选择「中止这部兴亡录」并确认。下次开卷时，从那一天的家业重新记起。
 
 <details>
-<summary>规则详解：领地怎么算？什么才算鼎盛、失都和重大危机？</summary>
+<summary><strong>规则详解：领地怎么算？什么才算鼎盛、失都和重大危机？</strong></summary>
 
 **宗族版图**按伯爵及以上有地领主的辖郡计算。同宗国王治下的同宗公爵也算一位领主，但其领地不会重复相加。「互不统属的辖区」看封臣关系，不看族谱上有几个分家。
 
@@ -92,7 +103,7 @@
 失去王冠后，仍有机会从故土之外重建家业。也可以试着守住鼎盛，让等着讲述衰亡的琵琶法师一直等下去。
 
 <details>
-<summary>展开查看全部结局名称与达成条件（含剧透）</summary>
+<summary><strong>展开查看全部结局名称与达成条件（含剧透）</strong></summary>
 
 下表中的「剩余」指当前辖郡占鼎盛辖郡的比例。「连续」按年度清点次数计算，收笔时还会再检查一次。
 
@@ -110,26 +121,34 @@
 
 ## 文学与视听
 
-### 军记物语选读
+进入剧本或读取存档时，加载画面会显示一则附有书名与卷章的军记摘句。游戏刚启动时不显示。切换游戏语言即可阅读日文原文、简中或英文译文。
 
-进入剧本或读取存档时，加载画面会显示一则军记文学摘句，附书名和卷章。启动初始化页不显示摘句。切换游戏语言即可阅读日文原文、简中或英文译文。
+<details>
+<summary><strong>查看三部军记物语的选文与底本</strong></summary>
 
 选文来自[《保元物语》](sources/hogen.json)（15 则）、[《平治物语》](sources/heiji.json)（15 则）和[《平家物语》](sources/heike.json)（30 则），共 60 则，分配到游戏的 151 个加载提示位。兴亡录中的事件则是为玩家宗族创作的故事。
 
 底本为丸冈桂、松下大三郎共编的[《國文大觀》第八卷](https://dl.ndl.go.jp/pid/991360)（板仓屋书房，1904 年）。引文档案保留卷章、影印图号、原文、译文与核验标记。[查看馆藏与公版标记](https://dl.ndl.go.jp/api/iiif/991360/manifest.json)。
 
+</details>
+
 ### 自定义背景与音乐（可选）
 
-以下操作需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)。关闭游戏与启动器，在项目根目录打开 PowerShell。首次运行时，uv 会为脚本准备 Python 3.11+ 和相应依赖。
+以下均为可选功能。先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，关闭游戏和启动器，在 Mod 根目录打开 PowerShell。首次运行时，uv 会准备 Python 3.11+ 和相应依赖。
 
-**可选：右下角文学提示与固定首图。** 将下方路径换成自己 CK3 安装目录下包含 `gui/` 的 `game` 文件夹。在首次设置固定首图前或 CK3 更新后运行。脚本只读取游戏原文件，在本地生成界面。已有可用界面无需重建。不运行也能使用原版排版的文学提示与随机背景。
+<details>
+<summary><strong>把摘句移到右下角，或为固定首图生成界面</strong></summary>
+
+将下方路径换成自己 CK3 安装目录下包含 `gui/` 的 `game` 文件夹。在首次设置固定首图前或 CK3 更新后运行。脚本只读取游戏原文件，在本地生成界面。已有可用界面无需重建。不运行也能使用原版排版的文学提示与随机背景。
 
 ```powershell
 uv run --no-project python tools/build_gui.py --game "D:\SteamLibrary\steamapps\common\Crusader Kings III\game"
 ```
 
+</details>
+
 <details>
-<summary>设置固定启动首图和随机加载背景</summary>
+<summary><strong>设置固定启动首图和随机加载背景</strong></summary>
 
 1. 把图片放入 `assets/revise/`，可使用子目录。仅当该目录不存在时才读取 `assets/loading/`，两处图片不会混用。支持 PNG、JPEG、WebP、BMP 和 TIFF。
 2. 如需固定启动首图，将它放在所用素材目录的顶层，命名为 `平家一门.png`，另备至少一张不同的图片供剧本和读档使用。没有指定首图时，启动和读档共用随机图库。
@@ -158,7 +177,7 @@ uv run tools/build_screens.py --remove
 </details>
 
 <details>
-<summary>将本地音乐加入 CK3 原生播放器</summary>
+<summary><strong>将本地音乐加入 CK3 原生播放器</strong></summary>
 
 准备一个独立于项目的专辑目录，放入有权使用、可直接播放的 FLAC、MP3、WAV、OGG、M4A 等文件。脚本递归扫描整个目录，不按艺术家筛选，不下载音乐，也不解密 NCM。
 
@@ -181,7 +200,7 @@ uv run tools/build.py "$HOME\Music\CK3-OST" --install
 - 每个文件取第一条音轨。OGG Vorbis 直接复制，其他容器中的 Vorbis 只换封装，其余用 FFmpeg `libvorbis -q:a 6` 转码。不主动调整采样率、声道或增益。
 - 曲名优先取 `title`，否则取去掉「艺术家 - 」前缀的文件名。按盘号、曲号和相对文件名自然排序。缺少盘号时，参考 [PCCG-02079 双碟曲目表](https://vgmdb.net/album/115421) 识别第二碟的 13 首曲目。
 - 采样率、声道数与解码 PCM 相同的文件只保留一份。同名不同音频会提示复核。解码失败、静音、格式不符或时长相差超过 0.25 秒会跳过；过短、过长或音量异常的曲目会提示试听。
-- `.work/tracks.json` 保存探测结果、散列与音量。请勿手改 `.work/`、`music/heike2021/` 或生成的 `heike2021_*.txt`、`heike2021_l_*.yml`。
+- `.work/tracks.json` 保存探测结果、散列与音量。请勿手改此文件、`music/heike2021/` 或生成的 `heike2021_*.txt`、`heike2021_l_*.yml`。
 
 </details>
 
@@ -190,7 +209,7 @@ uv run tools/build.py "$HOME\Music\CK3-OST" --install
 
 ## 兼容与排错
 
-不依赖东方王朝或 Shogunate。与其中之一搭配时，将 **盛者必衰放在它下方**，让本 Mod 后加载。其他整体替换音乐或加载图库的 Mod 也要注意加载顺序。
+若还启用了整体替换音乐或加载图库的 Mod，先检查播放集顺序。
 
 | 现象 | 优先检查 |
 | --- | --- |
@@ -204,9 +223,10 @@ uv run tools/build.py "$HOME\Music\CK3-OST" --install
 
 ## 开发与验证
 
-可独立使用的原创 Python 工具与测试采用 [MIT](LICENSES/MIT.txt) 许可，原创指南和徽章采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 许可。**这两份许可不适用于整个 Mod**，也不涵盖玩法脚本、文学译文或第三方素材。署名和复用条件见[许可协议](LICENSE.md)。
+[贡献指南](CONTRIBUTING.md) · [测试命令](CONTRIBUTING.md#checks) · [本机 Git 隐私检查](CONTRIBUTING.md#local-git-privacy-checks)
 
-本项目为非官方、非商业 Mod，与 Paradox Interactive 无隶属关系，未获其背书。[第三方声明](THIRD_PARTY_NOTICES.md) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+<details>
+<summary><strong>项目结构、本机同步与打包</strong></summary>
 
 **本机游玩和发行共用一个项目。** 玩法文件直接在当前目录修改。版本号、名称、标签和兼容的 CK3 版本只改 [distribution/descriptor.mod](distribution/descriptor.mod)。关闭游戏和启动器后运行：
 
@@ -216,8 +236,6 @@ uv run --no-project python tools/build_release.py --sync-local
 
 这条命令同步本机描述文件、Windows 启动器注册和版本徽章，再在 `dist/` 生成干净的 ZIP，不处理素材或存档。只想打包时去掉 `--sync-local`。分享前须核对内容和授权，不要发布工作目录或私有 Git 历史。
 
-提交标题与正文、标签注释、GitHub Release 标题与发布说明统一使用英文。版本标签采用 `vMAJOR.MINOR.PATCH` 格式。玩家指南和游戏内文本继续维护英、中、日三语版本。
-
 | 要调整的内容 | 入口 |
 | --- | --- |
 | 决议与叙事 | [开启和回顾](common/decisions/heike_decisions.txt) · [事件与选项](events/heike_chronicle.txt) · [简中文本](localization/simp_chinese/heike_chronicle_l_simp_chinese.yml) |
@@ -225,8 +243,10 @@ uv run --no-project python tools/build_release.py --sync-local
 | 结局平衡 | [数值阈值](common/script_values/heike_values.txt) · [结局条件](common/scripted_triggers/heike_outcomes.txt) |
 | 文学与视听 | [引文档案](sources/) · [提示生成](tools/build_tips.py) · [加载背景](tools/build_screens.py) · [音乐导入](tools/build.py) |
 
+</details>
+
 <details>
-<summary>重新生成三语提示、运行离线测试</summary>
+<summary><strong>重新生成三语提示与运行测试</strong></summary>
 
 引文的影印图号对应数字馆藏图像，不是书内印刷页码。对照底本后才能设置 `verified: true`。生成脚本会拒绝重复或未核验的条目，但不能代替人工校勘。
 
@@ -234,8 +254,10 @@ uv run --no-project python tools/build_release.py --sync-local
 # 更新引文后重新生成三语加载提示
 uv run --no-project python tools/build_tips.py
 
-# 分别检查结局边界、背景生成与移除、音频导入
+# 检查结局、界面、打包、背景和音乐导入
 uv run --no-project python tests/test_chronicle.py
+uv run --no-project python tests/test_gui.py
+uv run --no-project python tests/test_release.py
 uv run tests/test_screens.py
 uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py
 ```
@@ -245,7 +267,7 @@ uv run --no-project --with ffmpeg-binaries==1.1.0 python tests/test_build.py
 </details>
 
 <details>
-<summary>游戏内检查清单与日志查询</summary>
+<summary><strong>游戏内检查清单与日志查询</strong></summary>
 
 先用只启用本 Mod 的播放集和独立测试存档，再分别搭配日常播放集、东方王朝或 Shogunate 复测。
 
@@ -262,3 +284,13 @@ Select-String -LiteralPath "$ck3\logs\error.log" -Pattern 'heike|JoushaHissui|LO
 ```
 
 </details>
+
+## 许可与致谢
+
+可独立使用的原创 Python 工具与测试采用 [MIT](LICENSES/MIT.txt) 许可，原创指南和徽章采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 许可。**这两份许可不适用于整个 Mod**，也不涵盖玩法脚本、文学译文或第三方素材。署名和复用条件见[许可协议](LICENSE.md)。
+
+本项目为非官方、非商业 Mod，与 Paradox Interactive 无隶属关系，未获其背书。 [第三方声明](THIRD_PARTY_NOTICES.md) · [更新记录](CHANGELOG.md)
+
+---
+
+<p align="center"><em>琵琶再响时，我也成了故事里的先人。</em></p>

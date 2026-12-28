@@ -114,6 +114,12 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(badge.read_bytes(), previous)
         self.assertFalse((self.base / 'JoushaHissui.mod').exists())
 
+    def test_private_replacement_for_banner_is_not_packaged(self):
+        target = self.root / 'docs/banners/spring.gif'
+        target.write_bytes(target.read_bytes() + b'private note')
+        with self.assertRaisesRegex(ValueError, 'Unapproved README banner'):
+            release.build(self.root)
+
     def test_private_or_malformed_descriptor(self):
         public = self.template.read_bytes()
         for field in (b'path = "C:/local"', b'replace_path="gfx"', b'picture="thumbnail.png"',

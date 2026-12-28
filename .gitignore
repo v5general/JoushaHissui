@@ -19,6 +19,10 @@
 *.jpeg
 *.webp
 *.gif
+!/docs/banners/spring.gif
+!/docs/banners/autumn.gif
+!/docs/banners/spring-still.gif
+!/docs/banners/autumn-still.gif
 *.bmp
 *.tif
 *.tiff

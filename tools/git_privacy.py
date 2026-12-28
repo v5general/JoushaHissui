@@ -1,5 +1,7 @@
 """Local Git privacy checks. Run with `install` in a trusted source checkout."""
 import argparse
+import hashlib
+import json
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -74,21 +76,29 @@ def entries(snapshot):
 
 def check_snapshots(snapshots, paths):
     seen = set()
+    approved = {}
     with subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as reader:
         try:
             for snapshot in snapshots:
                 files = list(entries(snapshot))
+                sums = next((oid for _, oid, path in files if path == b'docs/banners/checksums.json'), None)
+                if snapshot == 'index' and not sums:
+                    # The staged diff omits unchanged files, unlike a full commit tree.
+                    sums = b':docs/banners/checksums.json'
                 # Before the packaging split, descriptor.mod was the only public
                 # descriptor. Still inspect its contents like any other blob.
                 legacy = snapshot != 'index' and not any(name == b'distribution/descriptor.mod' for _, _, name in files)
                 for mode, oid, raw_name in files:
                     name = os.fsdecode(raw_name)
                     location = f'{snapshot[:10]}: {name!r}'
-                    if not mode.startswith(b'100') or (private_name(name) and not (legacy and name == 'descriptor.mod')):
+                    banner = re.fullmatch(r'docs/banners/(spring|autumn)(-still)?\.gif', name)
+                    if not mode.startswith(b'100') or (private_name(name) and not banner and not (legacy and name == 'descriptor.mod')):
                         raise ValueError(f'{location}: private path or unsupported file type')
-                    if oid in seen:
+                    # Do not reuse a text verdict for an image or a different banner slot.
+                    key = (oid, name, sums) if banner else oid
+                    if key in seen:
                         continue
-                    seen.add(oid)
+                    seen.add(key)
                     reader.stdin.write(oid + b'\n')
                     reader.stdin.flush()
                     header = reader.stdout.readline().split()
@@ -97,7 +107,15 @@ def check_snapshots(snapshots, paths):
                     data = reader.stdout.read(int(header[2]))
                     if reader.stdout.read(1) != b'\n':
                         raise ValueError(f'{location}: incomplete Git object')
-                    check_text(data, paths, location)
+                    if banner:
+                        if not sums:
+                            raise ValueError(f'{location}: missing banner checksums')
+                        if sums not in approved:
+                            approved[sums] = json.loads(git('cat-file', 'blob', sums.decode()))
+                        if hashlib.sha256(data).hexdigest() != approved[sums].get(Path(name).name):
+                            raise ValueError(f'{location}: unapproved README banner')
+                    else:
+                        check_text(data, paths, location)
         finally:
             reader.stdin.close()
 
