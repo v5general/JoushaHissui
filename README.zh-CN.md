@@ -14,7 +14,7 @@
   <a href="#文学与视听"><img src="docs/badges/passages.svg" alt="60 则摘句"></a>
 </p>
 
-<p align="center"><a href="#快速安装">快速安装</a> &nbsp;·&nbsp; <a href="#宗族兴亡录">宗族兴亡录</a> &nbsp;·&nbsp; <a href="#五种结局">五种结局</a> &nbsp;·&nbsp; <a href="#文学与视听">文学与视听</a> &nbsp;·&nbsp; <a href="#兼容与排错">兼容与排错</a> &nbsp;·&nbsp; <a href="#开发与验证">开发与验证</a></p>
+<p align="center"><a href="#快速安装">快速安装</a> &nbsp;·&nbsp; <a href="#宗族兴亡录">宗族兴亡录</a> &nbsp;·&nbsp; <a href="#五种结局">五种结局</a> &nbsp;·&nbsp; <a href="#文学与视听">文学与视听</a> &nbsp;·&nbsp; <a href="#兼容与排错">兼容与排错</a> &nbsp;·&nbsp; <a href="#开发与验证">开发与验证</a> &nbsp;·&nbsp; <a href="LICENSE.md">许可协议</a></p>
 
 ---
 
@@ -202,7 +202,9 @@ uv run tools/build.py 'C:\Music\ExampleAlbum' --install
 
 ## 开发与验证
 
-本项目为非官方、非商业 Mod，与 Paradox Interactive 无隶属关系，未获其背书。[授权状态](LICENSE.md) · [第三方声明](THIRD_PARTY_NOTICES.md) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
+可独立使用的原创 Python 工具与测试采用 [MIT](LICENSES/MIT.txt) 许可，原创指南和徽章采用 [CC BY 4.0](LICENSES/CC-BY-4.0.txt) 许可。**这两份许可不适用于整个 Mod**，也不涵盖玩法脚本、文学译文或第三方素材。署名和复用条件见[许可协议](LICENSE.md)。
+
+本项目为非官方、非商业 Mod，与 Paradox Interactive 无隶属关系，未获其背书。[第三方声明](THIRD_PARTY_NOTICES.md) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
 **本机游玩和发行共用一个项目。** 玩法文件直接在当前目录修改。版本号、名称、标签和兼容的 CK3 版本只改 [distribution/descriptor.mod](distribution/descriptor.mod)。关闭游戏和启动器后运行：
 

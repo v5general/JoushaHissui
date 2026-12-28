@@ -13,7 +13,7 @@
   <a href="#literature-and-media"><img src="docs/badges/passages.svg" alt="60 passages"></a>
 </p>
 
-<p align="center"><a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#the-dynasty-chronicle">The dynasty chronicle</a> &nbsp;·&nbsp; <a href="#five-endings">Five endings</a> &nbsp;·&nbsp; <a href="#literature-and-media">Literature and media</a> &nbsp;·&nbsp; <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp; <a href="#development">Development</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#the-dynasty-chronicle">The dynasty chronicle</a> &nbsp;·&nbsp; <a href="#five-endings">Five endings</a> &nbsp;·&nbsp; <a href="#literature-and-media">Literature and media</a> &nbsp;·&nbsp; <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp; <a href="#development">Development</a> &nbsp;·&nbsp; <a href="LICENSE.md">Licenses</a></p>
 
 ---
 
@@ -201,7 +201,9 @@ Neither All Under Heaven nor Shogunate is required. If you use either, place **J
 
 ## Development
 
-Unofficial, non-commercial mod. Not affiliated with or endorsed by Paradox Interactive. [Licensing status](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+Original, separable Python tools and tests use [MIT](LICENSES/MIT.txt). Original guides and badge artwork use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). **Neither license covers the mod as a whole**, its gameplay scripts, literary translations or third-party assets. See [Licenses](LICENSE.md) for attribution and reuse terms.
+
+This unofficial, non-commercial mod is not affiliated with or endorsed by Paradox Interactive. [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 **One checkout for play and distribution.** Edit the gameplay files in place. Change the mod version, name, tags and supported CK3 version only in [distribution/descriptor.mod](distribution/descriptor.mod). Close CK3 and its launcher, then run:
 

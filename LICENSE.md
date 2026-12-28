@@ -1,20 +1,24 @@
-# Licensing status
+# Jōsha Hissui — Licenses
 
-**Private project. No public license has been granted.** Neither a version tag nor a locally built ZIP authorizes publication or redistribution. This notice does not change any rights you already have under applicable law or separate agreements.
+Copyright © 2026 v5general
 
-## Proposals for rights holder review
+The licenses below apply **by component**, not to the repository or the playable Crusader Kings III mod as a whole. They cover only original material that the project authors have the right to license.
 
-Neither proposal is in force. Adoption requires an explicit decision by the relevant rights holders, a review of the covered files and publication of the applicable license and attribution notices.
+| Material | License | When sharing |
+| --- | --- | --- |
+| Original, separable Python code in `tools/build*.py` and `tests/test*.py` | [MIT](LICENSES/MIT.txt) | Include the copyright and permission notices in all copies or substantial portions. |
+| Original prose in `README.md`, `README.zh-CN.md`, `README.ja.md`, `CONTRIBUTING.md` and `CHANGELOG.md`, and original artwork in `docs/badges/*.svg` | [Creative Commons Attribution 4.0 International](LICENSES/CC-BY-4.0.txt) (`CC-BY-4.0`) | Credit the creators, link to the source and license, retain applicable notices and indicate changes. |
 
-| Material | Proposed scope |
-| --- | --- |
-| Python tools and tests (`tools/build*.py`, `tests/test*.py`) | [MIT](https://opensource.org/license/mit) for original, separable tooling code only. Excludes third-party data, game content, dependencies and generated output. |
-| Documentation and graphics (`README*.md`, contributor guide, changelog, `docs/badges/*.svg`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for original prose and graphics only. Excludes quoted material, trademarks and third-party artwork. |
+Both licenses permit commercial reuse of the material they cover. Neither grants rights to the game, third-party assets or the mod as a whole. The full texts linked above govern.
 
-## Outside both proposals
+Example credit for adapted documentation:
 
-- The CK3 mod itself: `common/`, `events/`, `localization/`, descriptors and game-specific content. The proposals do not license the mod for commercial use or redistribution.
-- Literary sources in `sources/`, their translations and generated tips. The status of the historical edition does not determine the rights in modern translations.
-- Game files, GUI layouts, media, track metadata and third-party software. No rights in these materials are offered here.
+> Adapted from [Jōsha Hissui — The Impermanence of All Things](https://github.com/v5general/JoushaHissui) by v5general, © 2026, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: translated and abridged.
 
-See [Third-party notices](THIRD_PARTY_NOTICES.md) for the applicable game terms, sources and local-only materials.
+## Game content and other exclusions
+
+- **CK3 mod:** The gameplay scripts in `common/` and `events/`, `localization/`, descriptors, game-specific layouts and generated mod content are not covered by the licenses above. You may install and play the original mod for personal, non-commercial use with a lawfully obtained copy of CK3. No general right to redistribute the playable mod is granted here. The [Paradox User Agreement, especially §5](https://legal.paradoxplaza.com/eula?locale=en), applies separately.
+- **Literature:** The public-domain Japanese texts cited in `sources/` remain in the public domain. Neither license covers the modern translations, editorial data or excerpts reproduced from other works.
+- **Third parties:** No rights are granted in Paradox files, game-derived GUI, trademarks, quoted material, track metadata, music, screenshots, third-party artwork, dependencies or other third-party content, including material embedded in otherwise covered files.
+
+All other rights in original project material are reserved. Nothing here limits rights you have under applicable law, the public domain or a separate license. See [Third-party notices](THIRD_PARTY_NOTICES.md) for sources and terms.

@@ -14,7 +14,7 @@
   <a href="#軍記と演出"><img src="docs/badges/passages.svg" alt="軍記から 60 節"></a>
 </p>
 
-<p align="center"><a href="#導入手順">導入手順</a> &nbsp;·&nbsp; <a href="#一門の盛衰">一門の盛衰</a> &nbsp;·&nbsp; <a href="#五つの結末">五つの結末</a> &nbsp;·&nbsp; <a href="#軍記と演出">軍記と演出</a> &nbsp;·&nbsp; <a href="#互換性と対処法">互換性と対処法</a> &nbsp;·&nbsp; <a href="#開発と検証">開発と検証</a></p>
+<p align="center"><a href="#導入手順">導入手順</a> &nbsp;·&nbsp; <a href="#一門の盛衰">一門の盛衰</a> &nbsp;·&nbsp; <a href="#五つの結末">五つの結末</a> &nbsp;·&nbsp; <a href="#軍記と演出">軍記と演出</a> &nbsp;·&nbsp; <a href="#互換性と対処法">互換性と対処法</a> &nbsp;·&nbsp; <a href="#開発と検証">開発と検証</a> &nbsp;·&nbsp; <a href="LICENSE.md">ライセンス</a></p>
 
 ---
 
@@ -202,7 +202,9 @@ All Under Heaven や Shogunate は必須ではありません。どちらかと�
 
 ## 開発と検証
 
-本作は非公式・非営利の Mod です。Paradox Interactive との提携や同社の公認はありません。[ライセンスの状況](LICENSE.md) · [第三者の権利](THIRD_PARTY_NOTICES.md) · [貢献ガイド](CONTRIBUTING.md) · [変更履歴](CHANGELOG.md)
+独立して利用できる自作の Python ツールとテストには [MIT](LICENSES/MIT.txt) を、独自に作成したガイドとバッジには [CC BY 4.0](LICENSES/CC-BY-4.0.txt) を適用します。**いずれも Mod 全体には適用されません。** ゲーム内のスクリプト、軍記の翻訳、第三者の素材も対象外です。クレジット表記と再利用の条件は[ライセンス](LICENSE.md)をご覧ください。
+
+本作は非公式・非営利の Mod です。Paradox Interactive との提携や同社の公認はありません。[第三者の権利](THIRD_PARTY_NOTICES.md) · [貢献ガイド](CONTRIBUTING.md) · [変更履歴](CHANGELOG.md)
 
 **プレイと配布に同じ作業フォルダーを使います。** ゲーム内容はその場で編集します。バージョン、名前、タグ、対応する CK3 のバージョンは [distribution/descriptor.mod](distribution/descriptor.mod) だけで変更します。ゲームとランチャーを終了してから実行してください。
 

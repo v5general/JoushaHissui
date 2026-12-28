@@ -1,6 +1,8 @@
 # Contributing to Jōsha Hissui
 
-This repository and its history are private. Keep changes in the private review process. Submit only material you have permission to contribute, identify its source and flag any uncertain rights. See [Licensing status](LICENSE.md) and [Third-party notices](THIRD_PARTY_NOTICES.md).
+Submit only material you have permission to contribute. Identify its source and flag any uncertain rights. Read the [component licenses](LICENSE.md) and [third-party notices](THIRD_PARTY_NOTICES.md) before submitting changes.
+
+By contributing original, separable Python code to the tools or tests, you agree to license it under MIT. Original contributions to the covered guides and badge artwork are under CC BY 4.0. Neither license automatically covers gameplay scripts, translations or game assets. Discuss permissions for those changes with the maintainer before submitting them.
 
 ## Making changes
 
@@ -26,6 +28,6 @@ Report what changed, which checks ran and any untested behavior. For gameplay ch
 
 ## Preparing a release candidate
 
-Inspect the ZIP in `dist/` in a clean directory. Check that its root descriptor matches `distribution/descriptor.mod` and that the mod works with stock backgrounds and no imported music. Review the archive contents and rights before requesting a publication decision.
+Inspect the ZIP in `dist/` in a clean directory. Check that it includes `LICENSE.md`, both texts in `LICENSES/` and `THIRD_PARTY_NOTICES.md`. Its root descriptor must match `distribution/descriptor.mod`, and the mod must work with stock backgrounds and no imported music. Review the archive contents and rights before requesting a publication decision.
 
 Never upload the working directory, private Git history, a repository snapshot or a launcher copy with local assets. `.gitignore` does not control launcher uploads. Building the allowlisted ZIP neither publishes it nor grants permission to do so.
