@@ -102,7 +102,7 @@ def build(root, game):
                 if current == data:
                     continue
                 if not current.startswith(marker) and not (
-                    name == SAVE and hashlib.sha256(current).hexdigest() == LEGACY_SAVE
+                    name == SAVE and hashlib.sha256(current.replace(b'\r\n', b'\n')).hexdigest() == LEGACY_SAVE
                 ):
                     raise ValueError(f'Refusing to overwrite a custom GUI: {dst}')
                 backup = Path(folder) / f'{index}.old'
@@ -124,7 +124,7 @@ def main():
         build(ROOT, args.game)
     except (OSError, ValueError) as error:
         parser.error(str(error))
-    print('Local loading tip layout and startup template ready.')
+    print('Local loading tips and startup template ready. Existing fixed startup layouts refreshed.')
 
 
 if __name__ == '__main__':

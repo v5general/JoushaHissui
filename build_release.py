@@ -27,7 +27,7 @@ FILES = (
     'LICENSE.md', 'THIRD_PARTY_NOTICES.md', 'CONTRIBUTING.md', 'CHANGELOG.md',
     'docs/badges/ck3.svg', 'docs/badges/endings.svg',
     'docs/badges/passages.svg', 'docs/badges/version.svg',
-    'build.py', 'build_gui.py', 'build_release.py', 'build_screens.py', 'build_tips.py',
+    'build.py', 'build_descriptor.py', 'build_gui.py', 'build_release.py', 'build_screens.py', 'build_tips.py',
     'test_build.py', 'test_chronicle.py', 'test_gui.py', 'test_release.py', 'test_screens.py',
 )
 

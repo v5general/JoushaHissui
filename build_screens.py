@@ -5,7 +5,6 @@
 """Build CK3 loading screens from assets/revise, or assets/loading if revise is absent."""
 
 import argparse
-import ctypes
 import hashlib
 import re
 import sys
@@ -14,6 +13,8 @@ from contextlib import ExitStack
 from pathlib import Path
 
 from PIL import Image, ImageOps
+
+from build_descriptor import launcher_directory, registration, targets_root
 
 ROOT = Path(__file__).resolve().parent
 SCREENS = 'gfx/interface/illustrations/loading_screens'
@@ -101,10 +102,7 @@ def _stage(source, stage, first, startup):
 def _installed():
     if sys.platform != 'win32':
         return None
-    docs = ctypes.create_unicode_buffer(260)
-    if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, docs) != 0:
-        raise OSError('Cannot locate Windows Documents')
-    return Path(docs.value) / 'Paradox Interactive/Crusader Kings III/mod/JoushaHissui.mod'
+    return registration(ROOT, launcher_directory())
 
 
 def _descriptor_edits(root, installed, enable):
@@ -120,10 +118,8 @@ def _descriptor_edits(root, installed, enable):
     for path in paths:
         old = path.read_bytes()
         text = old.decode('utf-8-sig')
-        if path == installed:
-            targets = re.findall(r'(?m)^[ \t]*path[ \t]*=[ \t]*"([^"\r\n]+)"', text)
-            if len(targets) != 1 or Path(targets[0]).resolve() != root:
-                raise ValueError(f'Refusing to edit an unrelated descriptor: {path}')
+        if path == installed and not targets_root(old, root):
+            raise ValueError(f'Refusing to edit an unrelated descriptor: {path}')
         newline = '\r\n' if '\r\n' in text else '\n'
         text = re.sub(r'(?m)^[ \t]*replace_path[ \t]*=[ \t]*"' + re.escape(SCREENS)
                       + r'"[ \t]*(?:\r?\n|$|(?=#))', '', text)

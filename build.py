@@ -5,7 +5,6 @@
 """Build the local CK3 music pack from a separate, read-only audio library."""
 
 import argparse
-import ctypes
 import hashlib
 import json
 import re
@@ -16,6 +15,8 @@ import tempfile
 from pathlib import Path
 
 from ffmpeg import FFMPEG_PATH, FFPROBE_PATH
+
+from build_descriptor import launcher_directory, registration as launcher_registration
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = Path('C:/Music/CK3-OST')
@@ -220,10 +221,8 @@ def build(root, source):
 
 
 def install(root, directory):
-    path = directory / 'JoushaHissui.mod'
+    path = launcher_registration(root, directory)
     line = f'path="{root.as_posix()}"'
-    if path.exists() and line not in path.read_text('utf-8-sig').splitlines():
-        raise ValueError(f'Refusing to replace an unrelated descriptor: {path}')
     descriptor = root / 'descriptor.mod'
     if not descriptor.exists():
         shutil.copyfile(root / 'distribution/descriptor.mod', descriptor)
@@ -238,10 +237,7 @@ def main():
     args = parser.parse_args()
     report = build(ROOT, args.source.resolve())
     if args.install:
-        docs = ctypes.create_unicode_buffer(260)
-        if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, docs) != 0:
-            raise OSError('Cannot locate Windows Documents')
-        print(install(ROOT, Path(docs.value) / 'Paradox Interactive/Crusader Kings III/mod'))
+        print(install(ROOT, launcher_directory()))
     rows = report['tracks']
     print(f"Valid: {len(rows)}; reused: {sum(r['status'] == 'cached' for r in rows)}; "
           f"skipped: {len(report['skipped'])}; warnings: {sum(bool(r['warnings']) for r in rows)}. See .work/report.json")

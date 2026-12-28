@@ -84,6 +84,18 @@ class ScreenTest(unittest.TestCase):
         self.assertEqual(self.descriptor.read_bytes(), self.project)
         self.assertEqual(self.installed.read_bytes(), self.external)
 
+    @patch.object(screens, 'SIZE', (64, 36))
+    def test_existing_registration_keeps_its_name_and_loses_override_on_removal(self):
+        previous = self.installed.rename(self.base / 'previous-name.mod')
+        Image.new('RGB', (16, 9), 'green').save(self.source / 'scene.png')
+        with patch.object(screens, 'ROOT', self.root), patch.object(screens, 'launcher_directory', return_value=self.base), \
+                patch.object(screens.sys, 'platform', 'win32'):
+            screens.build(self.root, screens._installed())
+            self.assertIn(screens.SCREENS, previous.read_text('utf-8'))
+            screens.build(self.root, screens._installed(), remove=True)
+        self.assertEqual(previous.read_bytes(), self.external)
+        self.assertFalse(self.installed.exists())
+
     def test_empty_invalid_and_repeated_import(self):
         self.assertEqual(screens.build(self.root, self.installed), 2)
         (self.source / 'broken.png').write_bytes(b'not a png')

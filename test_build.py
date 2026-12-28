@@ -116,6 +116,19 @@ class ImportTest(unittest.TestCase):
         self.assertIn('picture="thumbnail.png"', installed.read_text('utf-8'))
         self.assertEqual(template.read_bytes(), public)
 
+    def test_reinstall_reuses_existing_registration_and_rejects_duplicates(self):
+        directory = self.pack.parent / 'mod'
+        directory.mkdir()
+        previous = directory / 'previous-name.mod'
+        previous.write_text(f'path = "{self.pack.as_posix()}"', 'utf-8-sig')
+        current = directory / 'JoushaHissui.mod'
+        self.assertEqual(build.install(self.pack, directory), previous)
+        self.assertFalse(current.exists())
+        self.assertIn('Josha Hissui', previous.read_text('utf-8'))
+        shutil.copyfile(previous, current)
+        with self.assertRaisesRegex(ValueError, 'Multiple launcher'):
+            build.install(self.pack, directory)
+
     def test_no_audio_and_install(self):
         (self.src / '会员.ncm').touch()
         self.signal('silent.flac', 0)
