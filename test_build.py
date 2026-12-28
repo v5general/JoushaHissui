@@ -122,7 +122,8 @@ class ImportTest(unittest.TestCase):
         previous = directory / 'previous-name.mod'
         previous.write_text(f'path = "{self.pack.as_posix()}"', 'utf-8-sig')
         current = directory / 'JoushaHissui.mod'
-        self.assertEqual(build.install(self.pack, directory), previous)
+        alias = self.pack / '..' / self.pack.name
+        self.assertEqual(build.install(alias, directory), previous)
         self.assertFalse(current.exists())
         self.assertIn('Josha Hissui', previous.read_text('utf-8'))
         shutil.copyfile(previous, current)

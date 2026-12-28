@@ -19,6 +19,7 @@ def targets_root(data, root):
 
 
 def registration(root, directory):
+    root = root.resolve()
     default = directory / 'JoushaHissui.mod'
     matches = [p for p in directory.glob('*.mod') if p.is_file() and targets_root(p.read_bytes(), root)]
     if len(matches) > 1:
