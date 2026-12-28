@@ -7,8 +7,8 @@
 <p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 
 <p align="center">
-  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="Mod v2.0.0"></a>
-  <a href="#quick-start"><img src="docs/badges/ck3.svg" alt="CK3 1.21.x"></a>
+  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="Mod version"></a>
+  <a href="#quick-start"><img src="docs/badges/ck3.svg" alt="Supported CK3 version"></a>
   <a href="#five-endings"><img src="docs/badges/endings.svg" alt="5 endings"></a>
   <a href="#literature-and-media"><img src="docs/badges/passages.svg" alt="60 passages"></a>
 </p>
@@ -152,7 +152,7 @@ Restore the game's or another mod's backgrounds without deleting your source ima
 uv run build_screens.py --remove
 ```
 
-For a private launcher cover, put `thumbnail.png` (1024 × 1024) in the project root and add `picture="thumbnail.png"` to both local descriptors, not the distribution template.
+For a private launcher cover, put `thumbnail.png` (1024 × 1024) in the project root. Add `picture="thumbnail.png"` to the root `descriptor.mod` only, then [sync the installation](#development).
 
 </details>
 
@@ -203,7 +203,13 @@ Neither All Under Heaven nor Shogunate is required. If you use either, place **J
 
 Unofficial, non-commercial mod. Not affiliated with or endorsed by Paradox Interactive. [Licensing status](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-`uv run --no-project python build_release.py` writes a clean candidate to `dist/` from an explicit file list. Review its contents and permissions before sharing. Never publish the working directory or the private Git history.
+**One checkout for play and distribution.** Edit the gameplay files in place. Change the mod version, name, tags and supported CK3 version only in [distribution/descriptor.mod](distribution/descriptor.mod). Close CK3 and its launcher, then run:
+
+```powershell
+uv run --no-project python build_release.py --sync-local
+```
+
+This updates the local descriptor, Windows launcher registration and version badges, then builds a clean ZIP in `dist/`. It leaves local media and saves alone. Omit `--sync-local` to package only. Review rights before sharing; never upload the working directory or private Git history.
 
 Write commit subjects and bodies, annotated tag messages, and GitHub release titles and notes in English. Use `vMAJOR.MINOR.PATCH` for release tags. Keep the player guides and in-game text in all three languages.
 

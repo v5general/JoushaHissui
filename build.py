@@ -12,11 +12,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 
 from ffmpeg import FFMPEG_PATH, FFPROBE_PATH
 
-from build_descriptor import launcher_directory, registration as launcher_registration
+from build_descriptor import TEMPLATE, apply_edits, launcher_directory, local_edits, registration as launcher_registration
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = Path('C:/Music/CK3-OST')
@@ -221,12 +222,11 @@ def build(root, source):
 
 
 def install(root, directory):
+    root = root.resolve()
     path = launcher_registration(root, directory)
-    line = f'path="{root.as_posix()}"'
-    descriptor = root / 'descriptor.mod'
-    if not descriptor.exists():
-        shutil.copyfile(root / 'distribution/descriptor.mod', descriptor)
-    save(path, descriptor.read_text('utf-8').rstrip() + '\n' + line + '\n')
+    with ExitStack() as undo:
+        apply_edits(local_edits(root, path, (root / TEMPLATE).read_bytes()), undo)
+        undo.pop_all()
     return path
 
 

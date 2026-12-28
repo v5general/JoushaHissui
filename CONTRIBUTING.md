@@ -7,7 +7,7 @@ This repository and its history are private. Keep changes in the private review 
 - Write commit subjects and bodies, annotated tag messages, release titles and release notes in English. Use `vMAJOR.MINOR.PATCH` for release tags. Record changes under **Unreleased** in [the changelog](CHANGELOG.md).
 - Keep player guides and gameplay text aligned in English, Simplified Chinese and Japanese. Preserve existing event IDs, saved variables and localization keys. Save CK3 localization as UTF-8 with BOM.
 - Edit literary passages in `sources/*.json`, not the generated tips. Check the cited scan before setting `verified` to `true`, then regenerate all three languages with `uv run --no-project python build_tips.py`.
-- Edit `distribution/descriptor.mod` for distribution defaults. Keep the active `descriptor.mod`, launcher registration, game-derived GUI, local media, generated media files, logs and saves out of Git.
+- Edit shared metadata only in `distribution/descriptor.mod`. With CK3 and the launcher closed, run `uv run --no-project python build_release.py --sync-local` to update the working descriptor, Windows registration, version badges and clean ZIP together. Commit badge changes with the template. Keep active descriptors, game-derived GUI, local media, generated media files, logs and saves out of Git.
 
 ## Checks
 

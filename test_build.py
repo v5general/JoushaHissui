@@ -17,7 +17,9 @@ class ImportTest(unittest.TestCase):
         self.pack, self.src = base / 'pack', base / 'input'
         self.src.mkdir()
         self.pack.mkdir()
-        shutil.copyfile(build.ROOT / 'distribution/descriptor.mod', self.pack / 'descriptor.mod')
+        (self.pack / 'distribution').mkdir()
+        shutil.copyfile(build.ROOT / build.TEMPLATE, self.pack / build.TEMPLATE)
+        shutil.copyfile(self.pack / build.TEMPLATE, self.pack / 'descriptor.mod')
 
     def signal(self, name, frequency, rate=44100, channels=2, title='曲名', number=1, disc=1):
         path = self.src / name
@@ -100,11 +102,10 @@ class ImportTest(unittest.TestCase):
                          ['the beginning', 'requiem phases', 'Gion shoja (inst)'])
         self.check_pack(rows)
 
-    def test_source_checkout_uses_public_defaults_only_for_first_install(self):
+    def test_source_checkout_keeps_local_cover_on_upgrade(self):
         descriptor = self.pack / 'descriptor.mod'
-        template = self.pack / 'distribution/descriptor.mod'
-        template.parent.mkdir()
-        descriptor.rename(template)
+        template = self.pack / build.TEMPLATE
+        descriptor.unlink()
         public = template.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
         template.write_bytes(public)
         directory = self.pack.parent / 'mod'
@@ -125,7 +126,7 @@ class ImportTest(unittest.TestCase):
         alias = self.pack / '..' / self.pack.name
         self.assertEqual(build.install(alias, directory), previous)
         self.assertFalse(current.exists())
-        self.assertIn('Josha Hissui', previous.read_text('utf-8'))
+        self.assertIn((self.pack / build.TEMPLATE).read_text('utf-8').strip(), previous.read_text('utf-8'))
         shutil.copyfile(previous, current)
         with self.assertRaisesRegex(ValueError, 'Multiple launcher'):
             build.install(self.pack, directory)
@@ -141,11 +142,11 @@ class ImportTest(unittest.TestCase):
         launcher = build.install(self.pack, directory)
         self.assertEqual(launcher, directory / 'JoushaHissui.mod')
         registered = launcher.read_text('utf-8')
-        self.assertIn(f'path="{self.pack.as_posix()}"', registered)
+        self.assertIn(f'path="{self.pack.resolve().as_posix()}"', registered)
         build.install(self.pack, directory)
         launcher.write_text(registered.rstrip('\n'), 'utf-8')
         build.install(self.pack, directory)
-        self.assertEqual(launcher.read_text('utf-8'), registered)
+        self.assertEqual(launcher.read_text('utf-8'), registered.rstrip('\n'))
         launcher.write_text('path="other"', 'utf-8')
         with self.assertRaises(ValueError):
             build.install(self.pack, directory)

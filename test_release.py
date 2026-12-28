@@ -1,8 +1,10 @@
 """Check the actual public package and dirty-installation boundaries in temporary trees."""
 import os
+import re
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -23,7 +25,8 @@ class ReleaseTest(unittest.TestCase):
 
     def test_clean_install_and_rebuild(self):
         archive = release.build(self.root)
-        self.assertEqual(archive, self.root / 'dist/JoushaHissui-2.0.0.zip')
+        version = re.search(rb'version="([^"]+)"', self.template.read_bytes())[1].decode()
+        self.assertEqual(archive, self.root / f'dist/JoushaHissui-{version}.zip')
         self.assertFalse((self.root / 'descriptor.mod').exists())
         with ZipFile(archive) as package:
             self.assertCountEqual(package.namelist(), [f'JoushaHissui/{name}' for name in
@@ -64,6 +67,51 @@ class ReleaseTest(unittest.TestCase):
         for name, data in local.items():
             self.assertEqual((self.root / name).read_bytes(), data)
 
+    def sync(self):
+        with patch.object(release.sys, 'platform', 'win32'), patch.object(release, 'launcher_directory', return_value=self.base):
+            return release.build(self.root, sync_local=True)
+
+    def test_one_edit_updates_installed_mod_and_package_without_leaking_local_settings(self):
+        project = self.root / 'descriptor.mod'
+        launcher = self.base / 'previous-name.mod'
+        original = self.template.read_bytes()
+        override = b'replace_path="gfx/interface/illustrations/loading_screens"\n'
+        project.write_bytes(override + original + b'picture="thumbnail.png"\n')
+        path = f'path = "{self.root.as_posix()}"'.encode()
+        launcher.write_bytes(b'\xef\xbb\xbf' + (override + original).replace(b'\n', b'\r\n') + b'remote_file_id="123"\r\n' + path)
+        self.template.write_bytes(b'version="8.3.2"\ntags={ "Events" }\nname="New name"\nsupported_version="1.42.*"\n')
+        archive = self.sync()
+        self.assertEqual(archive.name, 'JoushaHissui-8.3.2.zip')
+        with ZipFile(archive) as package:
+            self.assertEqual(package.read('JoushaHissui/descriptor.mod'), self.template.read_bytes())
+            for badge, label in [('version', b'v8.3.2'), ('ck3', b'1.42.x')]:
+                self.assertEqual(package.read(f'JoushaHissui/docs/badges/{badge}.svg').count(label), 3)
+        for local in (project, launcher):
+            data = local.read_bytes()
+            for field in self.template.read_bytes().splitlines():
+                self.assertIn(field, data)
+            self.assertIn(override.rstrip(), data)
+            self.assertEqual(data.count(b'picture="thumbnail.png"'), 1)
+        self.assertTrue(launcher.read_bytes().endswith(b'remote_file_id="123"\r\n' + path))
+        self.assertTrue(launcher.read_bytes().startswith(b'\xef\xbb\xbf'))
+        self.assertFalse((self.base / 'JoushaHissui.mod').exists())
+        snapshot = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in (project, launcher)}
+        self.assertEqual(archive.read_bytes(), self.sync().read_bytes())
+        self.assertEqual(snapshot, {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in snapshot})
+
+    def test_sync_rolls_back_existing_files_and_new_registration_if_packaging_fails(self):
+        project = self.root / 'descriptor.mod'
+        project.write_bytes(b'name="Before"\n')
+        badge = self.root / 'docs/badges/version.svg'
+        previous = badge.read_bytes()
+        self.template.write_bytes(re.sub(rb'^version="[^"]+"', b'version="8.3.2"', self.template.read_bytes()))
+        (self.root / 'sources/heike.json').unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing regular'):
+            self.sync()
+        self.assertEqual(project.read_bytes(), b'name="Before"\n')
+        self.assertEqual(badge.read_bytes(), previous)
+        self.assertFalse((self.base / 'JoushaHissui.mod').exists())
+
     def test_private_or_malformed_descriptor(self):
         public = self.template.read_bytes()
         for field in (b'path = "C:/local"', b'replace_path="gfx"', b'picture="thumbnail.png"',
@@ -71,7 +119,7 @@ class ReleaseTest(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.template.write_bytes(public + b'\n' + field)
                 release.build(self.root)
-        self.template.write_bytes(public.replace(b'2.0.0', b'../../local'))
+        self.template.write_bytes(re.sub(rb'^version="[^"]+"', b'version="../../local"', public))
         with self.assertRaises(ValueError):
             release.build(self.root)
 

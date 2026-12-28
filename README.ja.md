@@ -8,8 +8,8 @@
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
 
 <p align="center">
-  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="Mod v2.0.0"></a>
-  <a href="#導入手順"><img src="docs/badges/ck3.svg" alt="CK3 1.21.x"></a>
+  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="Mod のバージョン"></a>
+  <a href="#導入手順"><img src="docs/badges/ck3.svg" alt="対応する CK3 のバージョン"></a>
   <a href="#五つの結末"><img src="docs/badges/endings.svg" alt="5 つの結末"></a>
   <a href="#軍記と演出"><img src="docs/badges/passages.svg" alt="軍記から 60 節"></a>
 </p>
@@ -153,7 +153,7 @@ EXIF の向きと縦横比を保って 3840 × 2160 に収め、必要なら黒�
 uv run build_screens.py --remove
 ```
 
-個人用の表紙は `thumbnail.png`（1024 × 1024）をルートに置き、ローカルの両方の設定に `picture="thumbnail.png"` を追加します。配布用テンプレートは変更しません。
+個人用の表紙は `thumbnail.png`（1024 × 1024）をルートに置きます。ルートの `descriptor.mod` だけに `picture="thumbnail.png"` を追加し、[ローカル設定を同期](#開発と検証)します。
 
 </details>
 
@@ -204,7 +204,13 @@ All Under Heaven や Shogunate は必須ではありません。どちらかと�
 
 本作は非公式・非営利の Mod です。Paradox Interactive との提携や同社の公認はありません。[ライセンスの状況](LICENSE.md) · [第三者の権利](THIRD_PARTY_NOTICES.md) · [貢献ガイド](CONTRIBUTING.md) · [変更履歴](CHANGELOG.md)
 
-`uv run --no-project python build_release.py` で指定ファイルだけを収めた配布候補を `dist/` に作成します。共有前に内容と権利を確認してください。作業フォルダーや非公開の Git 履歴は公開しないでください。
+**プレイと配布に同じ作業フォルダーを使います。** ゲーム内容はその場で編集します。バージョン、名前、タグ、対応する CK3 のバージョンは [distribution/descriptor.mod](distribution/descriptor.mod) だけで変更します。ゲームとランチャーを終了してから実行してください。
+
+```powershell
+uv run --no-project python build_release.py --sync-local
+```
+
+ローカルの設定、Windows のランチャー登録、バージョンバッジを同期し、`dist/` に配布用 ZIP を作成します。素材とセーブには触れません。ZIP だけを作る場合は `--sync-local` を省きます。共有前に内容と権利を確認し、作業フォルダーや非公開の Git 履歴は公開しないでください。
 
 コミットの件名と本文、タグの注釈、GitHub リリースのタイトルとリリースノートは英語で記述します。バージョンタグは `vMAJOR.MINOR.PATCH` 形式とし、プレイヤー向けガイドとゲーム内テキストは引き続き英語・簡体字中国語・日本語の 3 言語で提供します。
 

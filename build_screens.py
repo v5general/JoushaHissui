@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
-from build_descriptor import launcher_directory, registration, targets_root
+from build_descriptor import TEMPLATE, apply_edits, launcher_directory, registration, targets_root
 
 ROOT = Path(__file__).resolve().parent
 SCREENS = 'gfx/interface/illustrations/loading_screens'
@@ -112,7 +112,7 @@ def _descriptor_edits(root, installed, enable):
         if not enable:
             paths.clear()
         else:
-            paths[0] = root / 'distribution/descriptor.mod'
+            paths[0] = root / TEMPLATE
     if installed is not None and installed.exists():
         paths.append(installed)
     for path in paths:
@@ -127,17 +127,10 @@ def _descriptor_edits(root, installed, enable):
             text = f'replace_path="{SCREENS}"{newline}' + text
         new = text.encode('utf-8-sig' if old.startswith(b'\xef\xbb\xbf') else 'utf-8')
         if new != old:
-            if path == root / 'distribution/descriptor.mod':
+            if path == root / TEMPLATE:
                 yield project, None, new
             else:
                 yield path, old, new
-
-
-def _replace(path, data):
-    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
-        temp = Path(folder) / path.name
-        temp.write_bytes(data)
-        temp.replace(path)
 
 
 def _current(pool):
@@ -237,12 +230,7 @@ def build(root, installed, remove=False, *, first=None):
             else:
                 _swap(startup_gui, None, work / 'old.gui', undo)
                 _swap(startup_texture, None, work / 'old.dds', undo)
-            for path, old, new in edits:
-                _replace(path, new)
-                if old is None:
-                    undo.callback(path.unlink)
-                else:
-                    undo.callback(_replace, path, old)
+            apply_edits(edits, undo)
             if remove:
                 _swap(pool, None, work / 'old', undo)
             undo.pop_all()

@@ -1,12 +1,16 @@
 """Package the public CK3 mod and its sources, never the local installation."""
+import argparse
 import re
+import sys
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
+from build_descriptor import TEMPLATE, apply_edits, launcher_directory, local_edits, public_fields, registration
+
 ROOT = Path(__file__).resolve().parent
 MOD = 'JoushaHissui'
-TEMPLATE = 'distribution/descriptor.mod'
 
 # Never glob a working installation, even under common/ or localization/.
 FILES = (
@@ -56,29 +60,37 @@ def read_source(root, name):
     return data
 
 
-def release_version(descriptor):
-    # Accept only the public template shape, not extra launcher or override keys.
-    match = re.fullmatch(
-        r'\s*version\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"\s*'
-        r'tags\s*=\s*\{(?:\s*"[A-Za-z ]+")+\s*\}\s*'
-        r'name\s*=\s*"[^"\\/\r\n]+"\s*'
-        r'supported_version\s*=\s*"[0-9.]+\*?"\s*',
-        descriptor.decode('utf-8-sig'))
-    if not match:
-        raise ValueError(f'Unsafe or invalid {TEMPLATE}: expected only version, tags, name and supported_version')
-    return match[1]
+def _badge_edits(root, version, supported):
+    for name, pattern, label in (
+        ('version', rb'v\d+\.\d+\.\d+', 'v' + version),
+        ('ck3', rb'(?<=CK3: )\d+(?:\.(?:x|\d+))*|(?<=>)\d+(?:\.(?:x|\d+))*(?=</text>)', supported.replace('*', 'x')),
+    ):
+        filename = f'docs/badges/{name}.svg'
+        old = read_source(root, filename)
+        new, count = re.subn(pattern, label.encode(), old)
+        if count != 3:
+            raise ValueError(f'Expected a title, label and visible version in {filename}')
+        if old != new:
+            yield root / filename, old, new
 
 
-def build(root):
+def build(root, *, sync_local=False):
     root = root.resolve()
     descriptor = read_source(root, TEMPLATE)
-    version = release_version(descriptor)
+    fields = public_fields(descriptor)
+    version = fields['version'].strip('"')
+    edits = []
+    if sync_local:
+        installed = registration(root, launcher_directory()) if sys.platform == 'win32' else None
+        edits.extend(local_edits(root, installed, descriptor))
+        edits.extend(_badge_edits(root, version, fields['supported_version'].strip('"')))
     dist = checked_path(root, 'dist')
     dist.mkdir(exist_ok=True)
     target = checked_path(root, f'dist/{MOD}-{version}.zip')
     # Replace only a complete ZIP. ZipInfo fixes the time at the ZIP epoch; use
     # stored entries and explicit permissions so host metadata never leaks in.
-    with tempfile.TemporaryDirectory(dir=dist) as stage:
+    with tempfile.TemporaryDirectory(dir=dist) as stage, ExitStack() as undo:
+        apply_edits(edits, undo)
         archive = Path(stage) / target.name
         with ZipFile(archive, 'w') as output:
             for name in sorted((*FILES, 'descriptor.mod')):
@@ -88,11 +100,16 @@ def build(root):
                 entry.external_attr = 0o100644 << 16
                 output.writestr(entry, data)
         archive.replace(target)
+        undo.pop_all()
     return target
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sync-local', action='store_true',
+                        help='Also refresh the local descriptor, Windows registration and README badges')
+    args = parser.parse_args()
     try:
-        print(build(ROOT))
+        print(build(ROOT, sync_local=args.sync_local))
     except (OSError, ValueError) as error:
         raise SystemExit(f'Release not built: {error}') from error

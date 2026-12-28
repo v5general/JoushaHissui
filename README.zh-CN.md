@@ -8,8 +8,8 @@
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 
 <p align="center">
-  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="模组 v2.0.0"></a>
-  <a href="#快速安装"><img src="docs/badges/ck3.svg" alt="CK3 1.21.x"></a>
+  <a href="distribution/descriptor.mod"><img src="docs/badges/version.svg" alt="模组版本"></a>
+  <a href="#快速安装"><img src="docs/badges/ck3.svg" alt="支持的 CK3 版本"></a>
   <a href="#五种结局"><img src="docs/badges/endings.svg" alt="5 种结局"></a>
   <a href="#文学与视听"><img src="docs/badges/passages.svg" alt="60 则摘句"></a>
 </p>
@@ -153,7 +153,7 @@ uv run build_screens.py --first "月下一门.png"
 uv run build_screens.py --remove
 ```
 
-如需私人封面，将 `thumbnail.png`（1024 × 1024）放在项目根目录，并在两份本地描述文件中加入 `picture="thumbnail.png"`，不要修改发行模板。
+如需私人封面，将 `thumbnail.png`（1024 × 1024）放在项目根目录，只在根目录的 `descriptor.mod` 中加入 `picture="thumbnail.png"`，再[同步本机配置](#开发与验证)。
 
 </details>
 
@@ -204,7 +204,13 @@ uv run build.py 'C:\Music\ExampleAlbum' --install
 
 本项目为非官方、非商业 Mod，与 Paradox Interactive 无隶属关系，未获其背书。[授权状态](LICENSE.md) · [第三方声明](THIRD_PARTY_NOTICES.md) · [贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md)
 
-运行 `uv run --no-project python build_release.py`，按文件白名单在 `dist/` 生成候选包。分享前须核对包内容和授权。不要发布本地工作目录或私有 Git 历史。
+**本机游玩和发行共用一个项目。** 玩法文件直接在当前目录修改。版本号、名称、标签和兼容的 CK3 版本只改 [distribution/descriptor.mod](distribution/descriptor.mod)。关闭游戏和启动器后运行：
+
+```powershell
+uv run --no-project python build_release.py --sync-local
+```
+
+这条命令同步本机描述文件、Windows 启动器注册和版本徽章，再在 `dist/` 生成干净的 ZIP，不处理素材或存档。只想打包时去掉 `--sync-local`。分享前须核对内容和授权，不要发布工作目录或私有 Git 历史。
 
 提交标题与正文、标签注释、GitHub Release 标题与发布说明统一使用英文。版本标签采用 `vMAJOR.MINOR.PATCH` 格式。玩家指南和游戏内文本继续维护英、中、日三语版本。
 
