@@ -105,7 +105,8 @@ class ImportTest(unittest.TestCase):
         template = self.pack / 'distribution/descriptor.mod'
         template.parent.mkdir()
         descriptor.rename(template)
-        public = template.read_bytes()
+        public = template.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+        template.write_bytes(public)
         directory = self.pack.parent / 'mod'
         installed = build.install(self.pack, directory)
         self.assertEqual(descriptor.read_bytes(), public)

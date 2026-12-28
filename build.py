@@ -226,7 +226,7 @@ def install(root, directory):
         raise ValueError(f'Refusing to replace an unrelated descriptor: {path}')
     descriptor = root / 'descriptor.mod'
     if not descriptor.exists():
-        save(descriptor, (root / 'distribution/descriptor.mod').read_text('utf-8'))
+        shutil.copyfile(root / 'distribution/descriptor.mod', descriptor)
     save(path, descriptor.read_text('utf-8').rstrip() + '\n' + line + '\n')
     return path
 
