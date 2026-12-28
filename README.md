@@ -1,232 +1,242 @@
-# 盛者必衰 · Josha Hissui
+<h1 align="center">Jōsha Hissui — The Impermanence of All Things</h1>
 
-**Jōsha Hissui — The Impermanence of All Things**  
-《十字军之王 III》宗族叙事与挑战 Mod
+<p align="center">
+  A dynasty chronicle for Crusader Kings III, inspired by <em>The Tale of the Heike</em>.
+</p>
 
-`v2.0.0`  `CK3 1.21.* · Florin`  `简体中文 / 日本語 / English`
+<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 
-> 来客将琵琶横在膝上，问我想听哪一代先人的事。我把一张白纸放在他面前。
+<p align="center">
+  <a href="descriptor.mod"><img src="docs/badges/version.svg" alt="Mod v2.0.0"></a>
+  <a href="#quick-start"><img src="docs/badges/ck3.svg" alt="CK3 1.21.x"></a>
+  <a href="#five-endings"><img src="docs/badges/endings.svg" alt="5 endings"></a>
+  <a href="#literature-and-media"><img src="docs/badges/passages.svg" alt="60 passages"></a>
+</p>
 
-祖父打下的王国传到第三代，王冠旁落，故都也已易主。可海峡对岸的两个分家还各自握着一片领地。此时合卷，还是让下一代把故都夺回来？
+<p align="center"><a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="#the-dynasty-chronicle">The dynasty chronicle</a> &nbsp;·&nbsp; <a href="#five-endings">Five endings</a> &nbsp;·&nbsp; <a href="#literature-and-media">Literature and media</a> &nbsp;·&nbsp; <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp; <a href="#development">Development</a></p>
 
-《盛者必衰》以《平家物语》为灵感，把你在 CK3 中的经历写成一部**跨越数代的宗族兴亡录**。你可以从任意有宗族的角色开始，不限地图、文化或历史家族。琵琶法师只记录发生过的事，不会为了应验书名，替你安排一场败仗。
+---
 
-[快速安装](#快速安装) · [宗族兴亡录](#宗族兴亡录) · [五种结局](#五种结局) · [文学与视听](#文学与视听) · [兼容与排错](#兼容与排错) · [开发与验证](#开发与验证)
+> The visitor lays his biwa across his knees and asks which ancestor I wish to hear about. I lay a blank sheet before him.
 
-## 快速安装
+Three generations after your grandfather won the crown, another family wears it. The old capital is gone, but two cadet branches still hold land across the strait. Do you close the book here, or give your heirs a chance to take the city back?
 
-**只玩宗族挑战、阅读加载提示，不需要 Python、音乐或图片。** 以下为 Windows 本地安装步骤，游戏版本以 CK3 1.21.2 为准。
+**Josha Hissui** follows your entire dynasty across generations. Start with any character who belongs to a dynasty, on any map, in any culture. The biwa player records what happens. He won't start a war or kill a ruler to give the story a tragic ending.
 
-1. 关闭游戏和 Paradox Launcher。下载并解压仓库，或用 Git 克隆。将包含 `descriptor.mod` 的目录放在固定位置，例如 `C:\Mods\JoushaHissui`。
-2. **首次安装且没有自备背景时**，用文本编辑器打开项目中的 [descriptor.mod](descriptor.mod)，删除下面这一行并保存。仓库不含本地图库，保留这行会让 Mod 替换原版图库。
+## Quick start
+
+**The chronicle and literary loading tips work without Python, music or images.** These instructions cover a local installation on Windows for CK3 1.21.2 (Florin).
+
+1. Close CK3 and the Paradox Launcher. Clone the repository or extract the ZIP. Give the folder containing `descriptor.mod` a permanent home, such as `C:\Mods\JoushaHissui`.
+2. **On a fresh install without custom backgrounds**, open [descriptor.mod](descriptor.mod) in a text editor and remove the following line. It replaces the game's loading screens, but the repository doesn't include a set of images.
 
    ```text
    replace_path="gfx/interface/illustrations/loading_screens"
    ```
 
-3. 将处理好的 `descriptor.mod` **复制**到 Windows「文档」下的 `Paradox Interactive\Crusader Kings III\mod` 目录，副本改名为 `heike_music.mod`。这是沿用的启动器文件名，包含整套玩法。
-4. 在**副本**末尾另起一行写入实际项目路径，使用正斜杠。例如：
+3. **Copy** the edited `descriptor.mod` to `Paradox Interactive\Crusader Kings III\mod` under your Windows Documents folder. Rename the copy `heike_music.mod`. This legacy filename registers the whole mod, including the chronicle.
+4. Append a new line to **the copy** pointing to your actual mod folder. Use forward slashes:
 
    ```text
    path="C:/Mods/JoushaHissui"
    ```
 
-5. 打开启动器，在「所有已安装 Mod」中找到 **盛者必衰**，加入当前播放集并启用。进入游戏，打开 **决议 → 开启盛者必衰 → 请琵琶法师入座**。
+5. In the launcher, find **盛者必衰** under **All installed mods**. Add it to your active playset and enable it. In game, choose **Decisions → Begin Josha Hissui → Invite the biwa player**.
 
-看到「琵琶初响」就表示兴亡录已开卷。英文界面的开启决议叫 **Begin Josha Hissui**。只想阅读加载提示，可以跳过游戏内决议。
+**The First Note** marks the start of your chronicle. If you only want the loading tips, skip the decision.
 
-旧版用户若已注册同一路径的 `heike_music.mod`，无需重复安装。更新后请核对图库设置。若英文播放器仍显示旧分类名，用原来的完整音源目录重新运行一次[音乐导入](#自定义背景与音乐可选)即可。
+Already using `heike_music.mod` at the same path? Keep your existing registration and check the loading screen setting in both files. If the English music category still has its old name, [import your complete music folder](#custom-backgrounds-and-music) again.
 
-## 宗族兴亡录
+## The dynasty chronicle
 
-### 一部兴亡录，记谁的故事？
+### Whose story is it?
 
-记录跟着**整个宗族**走，包括分家。继承人只剩一个伯爵领时，远亲手里的王国仍算一门的基业。同宗继位会接着写；换到别的宗族，旧记录不会跟过去。多人同宗共用一卷，任何一位同宗玩家都能为它收笔。
+The record belongs to **the dynasty, including its cadet branches**. Your heir may be down to a single county while a distant cousin still rules a kingdom. Both count. A successor of the same dynasty picks up the story; switching dynasties leaves the record behind. In multiplayer, members of the same dynasty share one chronicle and any of them can end it.
 
-| 篇章 | 游戏中发生了什么 |
+| Chapter | What the chronicle records |
 | --- | --- |
-| 琵琶初响 | 记下开卷日期、辖郡、领主、最高头衔等级、核心兵力和宗族威望等级。 |
-| 荣华之极 | 宗族达到鼎盛，记下这一年的实力、主位与故都。开卷时已足够强盛也能直接进入此章。 |
-| 无常之兆 | 主君离世、同宗争位、兵败或失地等变故第一次出现。从此，后人都与变故前的鼎盛时期相比。 |
-| 一门离都 | 连续两次年度清点发现故都已不归本族统治。日后若能收复，卷中会同时留下离都和归来的记录。 |
+| The First Note | The starting date, counties, rulers, highest landed rank, core troops and dynasty splendour. |
+| The Height of Splendour | Your dynasty's strength, principal title and capital at its peak. A powerful dynasty can reach this chapter on day one. |
+| Signs of Change | The first crisis after the peak, such as a ruler's death, a succession struggle, a defeat or a loss of land. The last peak before the crisis becomes the benchmark for future generations. |
+| The Flight from the Capital | Two consecutive annual counts find the old capital outside dynastic rule. If you retake it, the record remembers both the flight and the return. |
 
-### 何时收笔？
+### When do you close the book?
 
-随时打开 **决议 → 回顾一门兴亡**，无需花费，也没有冷却时间。
+Choose **Decisions → Review the Rise and Fall of Our Line** at any time. There is no cost or cooldown.
 
-- **看家业**：首页并排对照起始、鼎盛和当下的实力，查看故都、鼎盛主位、最大辖区和失地比例。
-- **看转机**：进入「变故与结局」，查看发生过的危机、故都归属和各条结局已连续满足的年数。回顾会刷新现状，但多点几次不会多算一年。
-- **续写或结算**：满足条件后，可以选「就以此为终章」，也可以合卷继续玩。局势变了，可选结局也会变。结算只结束这部兴亡录，不会结束游戏。
-- **另起一卷**：在回顾首页选择「中止这部兴亡录」并确认，不判结局。下次开启时，从当时的家业重新记起。
+- **Compare generations.** The first page shows the dynasty at the start, at its peak and today. Check the old capital, principal title, largest realm and share of territory lost.
+- **Look for a turning point.** Open **Crises and Endings** to review past events, control of the capital and consecutive years towards each ending. Reviewing updates the figures without adding a year.
+- **Finish or carry on.** When an ending is available, choose **Let this be the final chapter** or keep playing. Today's ending may no longer be available next year. Finishing the chronicle doesn't end your campaign.
+- **Start afresh.** Select **Abandon the Chronicle** on the first page and confirm. No ending is awarded. A new chronicle starts from the dynasty's circumstances on the day you open it.
 
 <details>
-<summary>规则详解：领地怎么算？什么才算鼎盛、失都和重大危机？</summary>
+<summary>Counting land, reaching a peak and recognising a major crisis</summary>
 
-**宗族版图**按伯爵及以上有地领主的辖郡计算。同宗国王治下的同宗公爵也算一位领主，但其领地不会重复相加。「互不统属的辖区」看封臣关系，不看族谱上有几个分家。
+**Territory.** The census counts landed rulers of count rank or higher. A duke serving a king of the same dynasty counts as a ruler, but their counties count only once. Separate realms follow the chain of allegiance, not the number of houses in the family tree.
 
-**一门的核心**是最大辖区的统治者，不一定是玩家。鼎盛时，这位统治者的首都和主头衔分别成为故都和鼎盛主位。核心兵力也只看最大辖区；最高实封等级则看全宗族（2 伯爵、3 公爵、4 国王、5 皇帝、6 霸主）。等级为 0 只表示没有合格的实封领主。
+**The political centre** is the ruler of the largest such realm, not necessarily your character. At the peak, that ruler's capital and primary title become the old capital and principal title. Core troops come from the largest realm alone. The highest landed rank is dynasty-wide: 2 count, 3 duke, 4 king, 5 emperor, 6 hegemon. Zero means no qualifying landed ruler, not extinction.
 
-**鼎盛**满足以下任一条件即可：
+**The peak** requires either:
 
-- 至少一位国王或更高等级的实封领主，全族统治至少 20 郡；
-- 最高实封至少为公爵，全族有至少 3 位符合条件的领主，共统治至少 15 郡。
+- a king or higher and at least 20 counties across the dynasty; or
+- a duke or higher, at least three qualifying landed rulers and at least 15 counties.
 
-首次变故前，若仍满足鼎盛条件，且辖郡数与最高等级都不低于原记录、至少一项提高，就用当次清点的整组数据更新鼎盛记录。不同年份的最佳数字不会拼在一起。
+Before the first crisis, a new count replaces the peak if it still qualifies, neither rank nor county count has fallen and at least one has risen. All figures come from that one count, never from a mix of different years.
 
-**变故**包括鼎盛主君或主位持有者离世、内战、同宗争位、作为主战方战败、主位旁落、失去故都，以及相较鼎盛失去至少 25% 的辖郡或 40% 的核心兵力。单次败仗、丧主或兵损不会直接判定衰亡。
+**Crises** include the death of the ruler recorded at the peak or the holder of the principal title, civil war, a dynastic claimant's challenge, defeat as a war leader, loss of the principal title or capital, and a drop of at least 25% in counties or 40% in core troops from the peak. One defeat, death or military setback cannot by itself trigger a downfall ending.
 
-**重大危机**指鼎盛主位旁落、确认离都，或辖郡较鼎盛减少至少 40%。只有故都郡的持有者和所有上级都不属本宗，才算失去故都。迁都、短暂的军事占领，或把故都封给仍受本族统治的外姓封臣，都不算离都。
+**A major crisis** means losing the principal title, confirmed flight from the capital or a loss of at least 40% of peak counties. The capital is lost only when neither its holder nor any liege above them belongs to the dynasty. Moving court, temporary occupation and granting the county to an outsider who remains under dynastic rule do not count.
 
-**年度清点**每宗族每年最多一次。没有玩家扮演该宗族时，战争与死亡仍可能留痕，但不做年度清点。漏掉完整一年会重置连续计数，不会补算。回顾时若条件已不成立，对应计数也会清零。最后一位族人死亡时只记绝嗣日期，不授予政治结局。
+**Annual counts** happen at most once per dynasty per year. With no player in the dynasty, wars and deaths can still leave a mark, but annual counts pause. Missing a full year resets consecutive counts; there is no catch-up. A review can reset a streak if its conditions no longer hold. When the last living member dies, the chronicle records the date of extinction without awarding a political ending.
 
 </details>
 
-## 五种结局
+## Five endings
 
-失去王冠后，仍有机会从故土之外重建家业。也可以试着守住鼎盛，让等着讲述衰亡的琵琶法师一直等下去。
+You can lose the crown and build a new power base in exile. Or keep the realm intact for so long that the biwa player gives up waiting for your fall.
 
 <details>
-<summary>展开查看全部结局名称与达成条件（含剧透）</summary>
+<summary>Reveal ending names and requirements (spoilers)</summary>
 
-下表中的「剩余」指当前辖郡占鼎盛辖郡的比例。「连续」按年度清点次数计算，收笔时还会再检查一次。
+Shares refer to counties held now as a percentage of peak counties unless stated otherwise. Years are consecutive annual counts. Conditions are checked again when you finish.
 
-| 结局 | 连续 | 达成条件 |
+| Ending | Years | Requirements |
 | --- | ---: | --- |
-| 盛者必衰 | 3 年 | 故都不在手中，剩余 ≤20%，且没有王级及以上实封。结算时须已确认离都。宗族尚存但全失领地也可达成。 |
-| 一门离散 | 3 年 | 鼎盛主位旁落，至少有两个互不统属的辖区，最大辖区不超过**当前**总辖郡的一半。若同时能结算「盛者必衰」，后者优先。 |
-| 荣华的残照 | 3 年 | 仍有领地，剩余 ≤50%，且最高等级下降或已确认离都而未收复。不能同时处于衰亡或离散状态。 |
-| 抗拒无常之人 | 5 年 | 经历重大危机后，辖郡恢复至鼎盛的 80% 以上（含），最高等级不低于鼎盛，且不再离散。 |
-| 琵琶法师的败北 | 30 年 | 从未发生重大危机，守住故都与鼎盛主位，最高等级不低于鼎盛，剩余 ≥80%。 |
+| The Mighty Must Fall | 3 | The old capital is lost, at most 20% remains and nobody holds a landed kingdom or higher. Flight must be confirmed by the time you finish. A surviving but landless dynasty qualifies. |
+| A House Scattered | 3 | The principal title is lost. At least two separate realms remain and the largest holds at most half of **current** counties. The Mighty Must Fall takes precedence if both are available. |
+| The Afterglow of Glory | 3 | Some land remains, but no more than 50%. Rank has fallen or flight is confirmed and the capital is still lost. Neither downfall nor fragmentation conditions apply. |
+| Those Who Defy Impermanence | 5 | After a major crisis, recover at least 80% of peak counties, regain at least the peak rank and cease to meet the fragmentation conditions. |
+| The Biwa Player’s Defeat | 30 | Never suffer a major crisis. Keep the capital, principal title, at least the peak rank and at least 80% of peak counties. |
 
-例如，鼎盛时有 30 郡，后来只剩 18 郡，就已遭遇重大危机。若重整到 24 郡，恢复原有最高等级且不再离散，连续保持 5 次年度清点，就能以「抗拒无常之人」收笔。
+For example, falling from 30 counties to 18 is a major crisis. Return to 24, recover your peak rank and keep the dynasty from fragmenting for five consecutive counts to earn **Those Who Defy Impermanence**.
 
 </details>
 
-## 文学与视听
+## Literature and media
 
-### 军记物语选读
+### Tales of war
 
-进入剧本或读取存档时，画面右下角会显示一则军记文学摘句，附书名和卷章。启动初始化页不显示摘句。切换游戏语言即可阅读日文原文、简中或英文译文。
+When you start a scenario or load a save, a passage appears in the lower right with its book and chapter. The initial startup screen stays clear. Switch the game language to read the classical Japanese or the Simplified Chinese and English translations.
 
-选文来自[《保元物语》](sources/hogen.json)（15 则）、[《平治物语》](sources/heiji.json)（15 则）和[《平家物语》](sources/heike.json)（30 则），共 60 则，分配到游戏的 151 个加载提示位。兴亡录中的事件则是为玩家宗族创作的故事。
+The 151 loading tip slots draw on 60 passages: 15 from [The Tale of Hōgen](sources/hogen.json), 15 from [The Tale of Heiji](sources/heiji.json) and 30 from [The Tale of the Heike](sources/heike.json). The chronicle events are original stories written for your dynasty.
 
-底本为丸冈桂、松下大三郎共编的[《國文大觀》第八卷](https://dl.ndl.go.jp/pid/991360)（板仓屋书房，1904 年）。引文档案保留卷章、影印图号、原文、译文与核验标记。[查看馆藏与公版标记](https://dl.ndl.go.jp/api/iiif/991360/manifest.json)。
+The source is [Kokubun Taikan, vol. 8](https://dl.ndl.go.jp/pid/991360), edited by Maruoka Katsura and Matsushita Daisaburō (Itakuraya Shobō, 1904). Each entry records the chapter, scan number, original text, translations and verification status. [Library record and public domain notice](https://dl.ndl.go.jp/api/iiif/991360/manifest.json).
 
-### 自定义背景与音乐（可选）
+### Custom backgrounds and music
 
-以下操作需要 [uv](https://docs.astral.sh/uv/getting-started/installation/)。关闭游戏与启动器，在项目根目录打开 PowerShell。首次运行时，uv 会为脚本准备 Python 3.11+ 和相应依赖。
+Both are optional. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), close the game and launcher, then open PowerShell in the project root. On first run, uv prepares Python 3.11+ and the script's dependencies.
 
 <details>
-<summary>设置固定启动首图和随机加载背景</summary>
+<summary>Set a fixed startup image and a rotating set of loading screens</summary>
 
-1. 把图片放入 `assets/revise/`，可使用子目录。仅当该目录不存在时才读取 `assets/loading/`，两处图片不会混用。支持 PNG、JPEG、WebP、BMP 和 TIFF。
-2. 如需固定启动首图，将它放在所用素材目录的顶层，命名为 `平家一门.png`，另备至少一张不同的图片供剧本和读档使用。没有指定首图时，启动和读档共用随机图库。
-3. 运行以下命令。成功后，脚本会自动更新项目描述文件和指向本项目的启动器副本。
+1. Put PNG, JPEG, WebP, BMP or TIFF files under `assets/revise/`. Subfolders are included. Only if that directory is absent will the script use `assets/loading/`. It never mixes the two.
+2. For a fixed startup image, name it `平家一门.png` at the top of the active image folder. Supply at least one other distinct image for scenarios and saves. Without a designated image, startup and loading share the same random pool.
+3. Run the command below. On success, the script updates the project descriptor and any installed copy pointing to this folder.
 
 ```powershell
 uv run build_screens.py
 ```
 
-也可以用相对于素材目录的路径指定首图。每次重建都要带上这个参数：
+To choose another startup image, give its path relative to the active image folder. Repeat the option on every rebuild:
 
 ```powershell
 uv run build_screens.py --first "月下一门.png"
 ```
 
-图片按 EXIF 方向等比缩放到 3840 × 2160，必要时补黑边，输出 DXT1 DDS。首图和它的重复图不会进入随机图库，其余图片去重后等权抽取，可能连续出现同一张。没有可用随机图时，脚本以状态码 `2` 退出，保留上次成果。
+The script respects EXIF orientation, fits images into 3840 × 2160 with black padding where needed and writes DXT1 DDS files. The startup image and its duplicates stay out of the random pool. Other unique images have equal weight and may repeat. If the pool would be empty, the script exits with code `2` and keeps the previous build.
 
-恢复原版或其他 Mod 的加载背景，保留本地原图：
+Restore the game's or another mod's backgrounds without deleting your source images:
 
 ```powershell
 uv run build_screens.py --remove
 ```
 
-启动器封面另用项目根目录的 `thumbnail.png`（1024 × 1024）。它不参与加载图轮换，启动器也可能仍显示默认图标。
+The launcher cover is a separate `thumbnail.png` (1024 × 1024) in the project root. The launcher may still show its default icon.
 
 </details>
 
 <details>
-<summary>将本地音乐加入 CK3 原生播放器</summary>
+<summary>Import local music into the native CK3 player</summary>
 
-准备一个独立于项目的专辑目录，放入有权使用、可直接播放的 FLAC、MP3、WAV、OGG、M4A 等文件。脚本递归扫描整个目录，不按艺术家筛选，不下载音乐，也不解密 NCM。
+Use a dedicated album folder outside the project. Supply independently playable files you have permission to use, such as FLAC, MP3, WAV, OGG or M4A. The script scans subfolders without filtering by artist. It does not download music or decrypt NCM files.
+
+Use the first command after the quick start. Use the second instead to register `heike_music.mod` during import. Replace the example folder with your own.
 
 ```powershell
-# 已完成快速安装：将示例路径换成实际音源目录
 uv run build.py 'C:\Music\ExampleAlbum'
 
-# 尚未注册到启动器：导入时一并创建 heike_music.mod
 uv run build.py 'C:\Music\ExampleAlbum' --install
 ```
 
-省略目录时默认扫描 `C:\Music\CK3-OST`。检查命令输出的 `Valid` 数量和 `.work/report.json` 中跳过的文件与警告。首次没有可用曲目时，播放器不会出现空专辑；状态码 `2` 也可能表示参数错误。
+The default source is `C:\Music\CK3-OST`. Check `Valid` and review skips and warnings in `.work/report.json`. A first import with no usable tracks won't create an empty album. Exit code `2` can mean no valid tracks or invalid arguments.
 
-进入游戏后，在原生音乐播放器里勾选独立分类或单曲。音乐参与游戏自动选曲，允许事件打断；列表顺序不代表实际播放顺序。不会替换主菜单音乐。
+In the native player, enable the category or individual tracks. Events can interrupt automatic playback. The list order doesn't force playback order, and the main menu music is unchanged.
 
-**更新曲库时始终提供完整目录。** 重跑相同命令会复用未变的曲目。只要本次有有效曲目，脚本就按本次结果重建清单，移除缺失或损坏的旧曲目；全部无效时保留上次成果。源文件不会被修改。
+**Always supply the full library when updating.** Unchanged tracks are reused. If any valid tracks are found, the new list replaces the old one, dropping missing or damaged tracks. If none are valid, the previous build stays intact. Source files are never modified.
 
-- 每个文件取第一条音轨。OGG Vorbis 直接复制，其他容器中的 Vorbis 只换封装，其余用 FFmpeg `libvorbis -q:a 6` 转码。不主动调整采样率、声道或增益。
-- 曲名优先取 `title`，否则取去掉「艺术家 - 」前缀的文件名。按盘号、曲号和相对文件名自然排序。缺少盘号时，参考 [PCCG-02079 双碟曲目表](https://vgmdb.net/album/115421) 识别第二碟的 13 首曲目。
-- 采样率、声道数与解码 PCM 相同的文件只保留一份。同名不同音频会提示复核。解码失败、静音、格式不符或时长相差超过 0.25 秒会跳过；过短、过长或音量异常的曲目会提示试听。
-- `.work/tracks.json` 保存探测结果、散列与音量。请勿手改 `.work/`、`music/heike2021/` 或生成的 `heike2021_*.txt`、`heike2021_l_*.yml`。
+- Only the first audio stream is used. OGG Vorbis is copied, Vorbis in other containers is remuxed, and other audio is encoded with FFmpeg `libvorbis -q:a 6`. The script does not request a new sample rate, channel count or gain.
+- Titles come from `title` or the filename without its `Artist - ` prefix. Sorting uses disc number, track number and natural relative filename order. Missing disc tags use the [PCCG-02079 track list](https://vgmdb.net/album/115421) to identify the 13 tracks on disc two.
+- Matching sample rate, channel count and decoded PCM indicate a duplicate. Different recordings with the same title get a warning. Decode failures, silence, format mismatches and duration differences over 0.25 seconds are skipped. Unusual length or volume prompts a listening check.
+- `.work/tracks.json` stores probe results, hashes and levels. Don't edit `.work/`, `music/heike2021/`, `heike2021_*.txt` or `heike2021_l_*.yml` by hand.
 
 </details>
 
 > [!IMPORTANT]
-> 仓库不附带原声带、截图或封面。请只使用有权使用的本地素材，不要把这些文件随项目打包或上传创意工坊。`.gitignore` 不能阻止启动器上传文件。
+> The repository includes no soundtrack, screenshots or cover art. Use only local assets you have permission to use. Do not bundle them with the mod or upload them to the Steam Workshop. `.gitignore` cannot prevent launcher uploads.
 
-## 兼容与排错
+## Compatibility
 
-不依赖东方王朝或 Shogunate。与其中之一搭配时，将 **盛者必衰放在它下方**，让本 Mod 后加载。其他整体替换音乐或加载图库的 Mod 也要注意加载顺序。
+Neither All Under Heaven nor Shogunate is required. If you use either, place **盛者必衰 below it** in the playset so it loads later. Check the order of any mods that replace entire music or loading screen directories.
 
-| 现象 | 优先检查 |
+| Symptom | What to check |
 | --- | --- |
-| 启动器找不到 Mod | 检查外部文件是否叫 `heike_music.mod`，而非 `.mod.txt`。项目移动后要更新 `path`；脚本不会覆盖指向其他目录的同名文件。 |
-| 找不到开启决议 | 确认播放集已启用、玩家角色有宗族。若同宗已开卷，决议会变成「回顾一门兴亡」。 |
-| 背景空白或不轮换 | 没有自备图库时，检查两个描述文件中的 `replace_path`。有图库时，确认随机池未空，固定首图没有与其他 Mod 的 `gui/preload/frontend_loadingscreen.gui` 冲突。 |
-| 文学提示被覆盖 | 检查其他 Mod 是否替换了 `LOADING_TIP_*` 或 `gui/frontend_loadingscreen_savegame.gui`。 |
-| 播放器没有新分类 | 先看导入报告是否有有效曲目，再检查加载顺序和其他 Mod 对音乐定义、分类的覆盖。 |
+| The launcher can't find the mod | The external file must be `heike_music.mod`, not `.mod.txt`. Update `path` after moving the folder. The scripts will not overwrite a descriptor pointing elsewhere. |
+| No decision to begin | Enable the playset and choose a character with a dynasty. If someone has already started the chronicle, look for **Review the Rise and Fall of Our Line** instead. |
+| Blank or unchanging backgrounds | Without custom images, check `replace_path` in both descriptors. Otherwise check the random pool and look for conflicts with `gui/preload/frontend_loadingscreen.gui`. |
+| Missing literary passages | Check for other mods replacing `LOADING_TIP_*` or `gui/frontend_loadingscreen_savegame.gui`. |
+| No music category | Confirm valid tracks in the report, then check load order and overrides of music definitions or categories. |
 
-**卸载**：从播放集移除本 Mod，移走「文档」下的外部 `heike_music.mod`。无需修改游戏安装目录。
+**To uninstall**, remove the mod from the playset and move the external `heike_music.mod` out of the Documents mod folder. Leave the game installation alone.
 
-## 开发与验证
+## Development
 
-| 要调整的内容 | 入口 |
+| Area | Files |
 | --- | --- |
-| 决议与叙事 | [开启和回顾](common/decisions/heike_decisions.txt) · [事件与选项](events/heike_chronicle.txt) · [简中文本](localization/simp_chinese/heike_chronicle_l_simp_chinese.yml) |
-| 宗族统计 | [年度与战争事件](common/on_action/heike_chronicle.txt) · [领地清点](common/scripted_effects/heike_census.txt) · [篇章推进](common/scripted_effects/heike_chronicle.txt) |
-| 结局平衡 | [数值阈值](common/script_values/heike_values.txt) · [结局条件](common/scripted_triggers/heike_outcomes.txt) |
-| 文学与视听 | [引文档案](sources/) · [提示生成](build_tips.py) · [加载背景](build_screens.py) · [音乐导入](build.py) |
+| Decisions and narrative | [Decisions](common/decisions/heike_decisions.txt) · [Events](events/heike_chronicle.txt) · [English text](localization/english/heike_chronicle_l_english.yml) |
+| Dynasty records | [Annual and wartime hooks](common/on_action/heike_chronicle.txt) · [Census](common/scripted_effects/heike_census.txt) · [Chapters](common/scripted_effects/heike_chronicle.txt) |
+| Balance | [Thresholds](common/script_values/heike_values.txt) · [Endings](common/scripted_triggers/heike_outcomes.txt) |
+| Literature and media | [Sources](sources/) · [Tips](build_tips.py) · [Backgrounds](build_screens.py) · [Music](build.py) |
 
 <details>
-<summary>重新生成三语提示、运行离线测试</summary>
+<summary>Rebuild the tips in all three languages and run offline tests</summary>
 
-引文的影印图号对应数字馆藏图像，不是书内印刷页码。对照底本后才能设置 `verified: true`。生成脚本会拒绝重复或未核验的条目，但不能代替人工校勘。
+Scan numbers refer to digital images, not printed pages. Set `verified: true` only after checking the original. The generator rejects duplicates and unverified entries but cannot proofread quotations.
 
 ```powershell
-# 更新引文后重新生成三语加载提示
+# Regenerate all three languages after editing the sources
 uv run --no-project python build_tips.py
 
-# 分别检查结局边界、背景生成与移除、音频导入
+# Test ending thresholds, background installation and removal, and audio import
 uv run --no-project python test_chronicle.py
 uv run test_screens.py
 uv run --no-project --with ffmpeg-binaries==1.1.0 python test_build.py
 ```
 
-结局测试读取实际触发器，不模拟游戏引擎。背景和音乐测试使用临时目录，不会将测试素材安装到游戏中。
+The ending tests read the actual triggers without simulating the game engine. The image and audio tests use temporary folders and don't install test assets.
 
 </details>
 
 <details>
-<summary>游戏内检查清单与日志查询</summary>
+<summary>In-game checks and log search</summary>
 
-先用只启用本 Mod 的播放集和独立测试存档，再分别搭配日常播放集、东方王朝或 Shogunate 复测。
+Start with a separate test save and only this mod enabled. Repeat with your usual playset, All Under Heaven and Shogunate separately.
 
-- [ ] 开卷、另存、读档、同宗继位后，起始日期一致。反复回顾不增加年度计数。中止再开卷不继承旧危机。
-- [ ] 分别检查暂时兵损、失都与收复、分裂、全失地但仍可操作、复兴和长期稳定。绝嗣后不弹出政治结局。
-- [ ] 检查启动首图、读档随机图、加载提示和进度条。切换简中、日语、英语后按游戏提示重启核对。
-- [ ] 在原生播放器中核对分类、曲数、曲名和顺序，试听首尾曲，测试暂停、切歌、自动播放和分类开关。
+- [ ] Start, save, reload and pass the title to a dynastic heir. The start date must persist. Repeated reviews must not add years. Abandon and restart to clear past crises.
+- [ ] Check temporary military losses, loss and recovery of the capital, fragmentation, a playable landless dynasty, restoration and long stability. Extinction must not grant a political ending.
+- [ ] Check the startup image, random backgrounds, tips and progress bar. Restart as prompted when switching among English, Simplified Chinese and Japanese.
+- [ ] Check category, count, titles and ordering in the native player. Try the first and last tracks, pause, skip, automatic playback and category toggles.
 
-退出后检查本轮 `error.log`：
+After exiting, search the latest `error.log`:
 
 ```powershell
 $ck3 = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Paradox Interactive\Crusader Kings III'

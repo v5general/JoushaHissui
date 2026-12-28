@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="121" height="24" viewBox="0 0 121 24" role="img" aria-label="Passages: 60">
+  <title>Passages: 60</title>
+  <clipPath id="edge"><rect width="121" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#edge)">
+    <rect width="121" height="24" fill="#293343"/>
+    <rect x="87" width="34" height="24" fill="#2A645F"/>
+  </g>
+  <path d="M8 5Q5 3 1 4v9q4-1 7 1 3-2 7-1V4q-4-1-7 1v9" transform="translate(6 4) scale(.94)" fill="none" stroke="#F2E4C8" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+    <text x="53.5" y="16">Passages</text>
+    <text x="104" y="16" font-weight="bold">60</text>
+  </g>
+</svg>
