@@ -32,7 +32,7 @@ DISC_TWO = {
 NAMES = {
     'simp_chinese': '平家物语 — 盛者必衰',
     'japanese': '平家物語 — 盛者必衰',
-    'english': 'The Heike Story — The Impermanence of All Things',
+    'english': 'Jōsha Hissui — The Impermanence of All Things',
 }
 AUDIO = 'flac mp3 wav wave ogg oga opus m4a m4b aac aif aiff wma ape wv alac mp4 webm mka ac3 dts'.split()
 
