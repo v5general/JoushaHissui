@@ -41,7 +41,7 @@ Three generations after your grandfather won the crown, another family wears it.
    path="C:/Mods/JoushaHissui"
    ```
 
-5. In the launcher, find **盛者必衰** under **All installed mods**. Add it to your active playset and enable it. In game, choose **Decisions → Begin Josha Hissui → Invite the biwa player**.
+5. Under **All installed mods**, add **Josha Hissui** to your active playset and enable it. The launcher displays the same Japanese title in every language. To find it, copy the [name from `descriptor.mod`](descriptor.mod#L9) without the quotation marks and paste it into the search box. In game, choose **Decisions → Begin Josha Hissui → Invite the biwa player**.
 
 **The First Note** marks the start of your chronicle. If you only want the loading tips, skip the decision.
 
@@ -186,7 +186,7 @@ In the native player, enable the category or individual tracks. Events can inter
 
 ## Compatibility
 
-Neither All Under Heaven nor Shogunate is required. If you use either, place **盛者必衰 below it** in the playset so it loads later. Check the order of any mods that replace entire music or loading screen directories.
+Neither All Under Heaven nor Shogunate is required. If you use either, place **Josha Hissui** below it in the playset so it loads later. Check the order of any mods that replace entire music or loading screen directories.
 
 | Symptom | What to check |
 | --- | --- |
